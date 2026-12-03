@@ -386,11 +386,17 @@ function ApprovalTimeline() {
 const hotelFilterLabels = ['Лучшее', 'Ближе к офису', 'Ранний заезд', 'Завтрак', 'Оценка гостей • 8', 'Коворкинг'];
 function Hotels({ go, selected, setSelected }: { go: (s: Screen) => void; selected: boolean[]; setSelected: (v: boolean[]) => void }) {
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const mapScroll = useRef<HTMLDivElement>(null);
+  const syncMap = (element: HTMLDivElement) => {
+    const progress = Math.min(1, Math.max(0, element.scrollTop / 227));
+    element.style.setProperty('--map-progress', String(progress));
+  };
+  useEffect(() => { if (mapScroll.current) syncMap(mapScroll.current); }, []);
   const toggle = (index: number) => setSelected(selected.map((value, i) => i === index ? !value : value));
   return <div className="screen hotels-screen"><div className="hotel-top-panel"><StatusBar />
     <TripSearchHeader hotels onBack={() => go('trip')} />
     <div className="filters" aria-label="Фильтры отелей"><button aria-label="Все фильтры" onClick={() => setFiltersOpen(true)}><span className="hotel-filter-icon"><AssetIcon file="b0589.png" /></span></button>{hotelFilterLabels.map((label, index) => <button key={label} aria-pressed={selected[index]} onClick={() => toggle(index)}>{label}{index === 0 && <AssetIcon file="feaa1.svg" />}</button>)}</div></div>
-    <div className="hotel-browser-scroll" data-scroll="hotel-list"><div className="map"><img src={A+'d4240.png'} /><span><AssetIcon file="8b178.svg" /> На карте</span></div>
+    <div ref={mapScroll} className="hotel-browser-scroll" data-scroll="hotel-list" data-local-edge="true" onScroll={event => syncMap(event.currentTarget)}><div className="map"><img src={A+'d4240.png'} alt="Карта отелей Казани" /><span><AssetIcon file="8b178.svg" /> На карте</span></div>
     <main className="hotel-list">
 
       <HotelCard image="b8038.png" title="Апартаменты на Гашека" label="Рекомендуем" />

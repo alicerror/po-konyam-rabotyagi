@@ -169,3 +169,18 @@
 .toast { top:auto; bottom:max(32px,env(safe-area-inset-bottom)); pointer-events:none; }
 @keyframes toast-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 @keyframes toast-out { to { opacity:0; transform:translateY(8px); } }
+
+/* Map, label and pin recede together as the hotel sheet moves upward. */
+.hotel-browser-scroll { --map-progress:0; }
+.hotel-browser-scroll .map {
+  transform-origin:50% 0;
+  transform:translateY(calc(var(--map-progress) * -48px)) scale(calc(1 - var(--map-progress) * .07));
+  will-change:transform;
+}
+.hotel-browser-scroll .map::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:#000; opacity:calc(var(--map-progress) * .18);
+}
+@media (prefers-reduced-motion:reduce) {
+  .hotel-browser-scroll .map { transform:none; will-change:auto; }
+}
