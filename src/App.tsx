@@ -4,6 +4,7 @@ import { Caption, Paragraph } from './Typography';
 import { ScrollEffects, Toast } from './ScrollEffects';
 import { rooms, getRoom, ticketBundles, flightDuration, type RoomId } from './tripData';
 import { DynamicIsland } from './DynamicIsland';
+import { DeviceFrame } from './DeviceFrame';
 
 
 type Screen =
@@ -510,5 +511,5 @@ export function App() {
     reviewLux: <Review go={go} hotel="lux" />,
     sentLux: <Sent go={go} hotel="lux" />,
   };
-  return <FlowContext.Provider value={flow}><ScrollEffects screen={screen} leaving={leaving}>{pages[screen]}{toast && <Toast key={toast} message={toast} dismiss={dismissToast} />}</ScrollEffects></FlowContext.Provider>;
+  return <FlowContext.Provider value={flow}><DeviceFrame><ScrollEffects screen={screen} leaving={leaving}>{pages[screen]}{toast && <Toast key={toast} message={toast} dismiss={dismissToast} />}</ScrollEffects></DeviceFrame></FlowContext.Provider>;
 }
