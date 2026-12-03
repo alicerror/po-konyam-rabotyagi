@@ -8,13 +8,6 @@ export function DocumentsHint({ onOpen, onDismiss }: { onOpen: () => void; onDis
   </button>;
 }
 
-export function StepChip({ step }: { step: 1 | 2 }) {
-  return <span className="flow-step-chip">
-    <span className="flow-step-copy"><img src={`${import.meta.env.BASE_URL}assets/documents/hint-route.svg`} width="12" height="12" alt="" />{step === 1 ? 'Шаг первый' : 'Шаг второй'}</span>
-    <HintOutline />
-  </span>;
-}
-
 function HintOutline({ file = 'hint-draw.svg' }: { file?: string }) {
   const mask = useId().replace(/:/g, '');
   const base = `${import.meta.env.BASE_URL}assets/documents/`;

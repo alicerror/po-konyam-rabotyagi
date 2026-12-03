@@ -30,7 +30,6 @@ export function PrototypeStage({children}: {children: ReactNode}) {
         <div className="field-shepherd"><span /></div>
       </>}
     </div>
-    <div className="stage-wordmark">ПО КОНЯМ,<br/><span>РАБОТЯГИ</span><small>Собрали поездки за вас.</small></div>
     <div className="stage-phone-space"><div className="stage-phone">{children}</div></div>
     <div className="stage-controls" aria-label="Оформление прототипа">
       <div className="stage-switch" role="group" aria-label="Фон"><button aria-pressed={scene==='field'} onClick={()=>choose('field')}>Поле</button><button aria-pressed={scene==='orbit'} onClick={()=>choose('orbit')}>Орбита</button></div>
