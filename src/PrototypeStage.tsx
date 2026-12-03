@@ -15,7 +15,7 @@ export function PrototypeStage({children}: {children: ReactNode}) {
   const [scene,setScene] = useState<'orbit'|'field'>(() => { try { return localStorage.getItem('prototype-scene') === 'field' ? 'field' : 'orbit'; } catch { return 'orbit'; } });
   const [paused,setPaused] = useState(false);
   const [scale,setScale] = useState(.86);
-  useEffect(() => { const resize=()=>setScale(Math.max(.72,Math.min(.86,(window.innerHeight-100)/920))); resize();window.addEventListener('resize',resize);return()=>window.removeEventListener('resize',resize); },[]);
+  useEffect(() => { const resize=()=>setScale(Math.max(.6,Math.min(.86,(window.innerHeight-100)/920))); resize();window.addEventListener('resize',resize);return()=>window.removeEventListener('resize',resize); },[]);
   const choose=(value:'orbit'|'field')=>{setScene(value);try{localStorage.setItem('prototype-scene',value);}catch{/* Storage is optional. */}};
   return <div className={`prototype-stage stage-${scene}${paused?' stage-paused':''}`} style={{'--phone-scale':scale} as CSSProperties}>
     <div className="stage-scenery" aria-hidden="true">
