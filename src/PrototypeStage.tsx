@@ -37,23 +37,48 @@ function WorkersField() {
   </div>)}</>;
 }
 
+type StageScene = 'field'|'workers'|'team'|'faces';
+const sceneOptions: {value:StageScene; label:string}[] = [
+  {value:'field',label:'Поле'}, {value:'workers',label:'Работяги'},
+  {value:'team',label:'Команда'}, {value:'faces',label:'Лица'},
+];
+
+function TeamField({faces}: {faces:boolean}) {
+  const [people] = useState(() => {
+    const slots = [
+      {side:0,x:26,y:17},{side:0,x:71,y:35},{side:0,x:23,y:57},{side:0,x:66,y:79},
+      {side:1,x:63,y:20},{side:1,x:27,y:47},{side:1,x:70,y:74},
+    ];
+    const identities = [1,2,3,4,5,6,7];
+    for(let i=identities.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[identities[i],identities[j]]=[identities[j],identities[i]];}
+    return slots.map((slot,i)=>({...slot,id:identities[i],style:{
+      left:`${slot.x+Math.random()*8-4}%`,top:`${slot.y+Math.random()*6-3}%`,
+      '--idle-duration':`${6+Math.random()*5}s`, '--idle-delay':`${-Math.random()*12}s`,
+      backgroundImage:`url("${import.meta.env.BASE_URL}assets/stage/team/person-${String(identities[i]).padStart(2,'0')}.png")`,
+    } as CSSProperties}));
+  });
+  return <>{[0,1].map(side=><div className={`field-side field-side-${side} personal-field`} key={side}>
+    {people.filter(person=>person.side===side).map(person=><div key={person.id} data-person={person.id} className={`team-sprite ${faces?'team-face':'team-body'}`} style={person.style} />)}
+  </div>)}</>;
+}
+
 export function PrototypeStage({children}: {children: ReactNode}) {
-  const [scene,setScene] = useState<'field'|'workers'>(() => { try { return localStorage.getItem('prototype-scene') === 'workers' ? 'workers' : 'field'; } catch { return 'field'; } });
+  const [scene,setScene] = useState<StageScene>(() => { try { const saved=localStorage.getItem('prototype-scene'); return sceneOptions.find(option=>option.value===saved)?.value ?? 'field'; } catch { return 'field'; } });
   const [paused,setPaused] = useState(false);
   const [scale,setScale] = useState(.86);
   useEffect(() => { const resize=()=>setScale(Math.max(.6,Math.min(.86,(window.innerHeight-100)/920))); resize();window.addEventListener('resize',resize);return()=>window.removeEventListener('resize',resize); },[]);
-  const choose=(value:'field'|'workers')=>{setScene(value);try{localStorage.setItem('prototype-scene',value);}catch{/* Storage is optional. */}};
+  const choose=(value:StageScene)=>{setScene(value);try{localStorage.setItem('prototype-scene',value);}catch{/* Storage is optional. */}};
   return <div className={`prototype-stage stage-${scene}${paused?' stage-paused':''}`} style={{'--phone-scale':scale} as CSSProperties}>
     <div className="stage-scenery" aria-hidden="true">
         <div className="field-haze" />
         {Array.from({length:65},(_,i)=><svg key={i} className="field-wheat" viewBox="0 0 20 64" style={{left:`${(i*37)%100}%`,bottom:`${3+(i*13)%42}%`,height:`${20+(i*7)%45}px`,animationDelay:`-${i%8}s`,opacity:.08+(i%4)*.025}}><path d="M10 64V8M10 42L3 35M10 35L17 28M10 28L3 21M10 21L16 14M10 14L7 7" fill="none" stroke="currentColor" strokeWidth="2" /></svg>)}
         {scene==='field' ? <>{horses.map(i=><div className="field-runner" key={i} style={{'--i':i} as CSSProperties}><Horse /></div>)}
         <div className="field-shepherd"><span /></div>
-      </> : <WorkersField />}
+      </> : scene==='workers' ? <WorkersField /> : <TeamField faces={scene==='faces'} />}
     </div>
     <div className="stage-phone-space"><div className="stage-phone">{children}</div></div>
     <div className="stage-controls" aria-label="Оформление прототипа">
-      <div className="stage-switch" role="group" aria-label="Фон"><button aria-pressed={scene==='field'} onClick={()=>choose('field')}>Поле</button><button aria-pressed={scene==='workers'} onClick={()=>choose('workers')}>Работяги</button></div>
+      <div className="stage-switch" role="group" aria-label="Фон">{sceneOptions.map(option=><button key={option.value} aria-pressed={scene===option.value} onClick={()=>choose(option.value)}>{option.label}</button>)}</div>
       <button className="stage-pause" aria-pressed={paused} onClick={()=>setPaused(!paused)}>{paused?'Продолжить':'Пауза'}</button>
     </div>
   </div>;
