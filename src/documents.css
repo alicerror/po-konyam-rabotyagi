@@ -117,3 +117,4 @@
 .hotel-search-favorite[aria-pressed=true] { opacity:1; }
 .sent-actions { display:flex; align-items:center; justify-content:space-between; height:56px; padding-right:16px; }
 .sent-actions > button:last-child { width:44px; height:44px; display:grid; place-items:center; background:transparent; }
+.document-issued-dot { width:8px; height:8px; flex:0 0 8px; border-radius:50%; background:#00b92d; opacity:.75; }
