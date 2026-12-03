@@ -11,15 +11,18 @@ function Horse() {
   </svg>;
 }
 
-function WorkersField() {
+function WorkersField({personalized=false}: {personalized?:boolean}) {
   // Irregular positions persist through prototype interactions; refresh makes a new field.
-  const [routes] = useState(() => Array.from({length:6}, () => {
-    const x0=8+Math.random()*56, x1=8+Math.random()*56, x2=8+Math.random()*56;
+  const [routes] = useState(() => Array.from({length:personalized?7:6}, () => {
+    const reverse=Math.random()>.5;
+    const x0=personalized?(reverse?76:5)+Math.random()*15:8+Math.random()*56;
+    const x1=personalized?(reverse?5:76)+Math.random()*15:8+Math.random()*56;
+    const x2=personalized?30+Math.random()*40:8+Math.random()*56;
     return {
       '--x0': `${x0}%`, '--x1': `${x1}%`, '--x2': `${x2}%`,
       '--face0': x1>=x0?1:-1, '--face1': x2>=x1?1:-1, '--face2': x0>=x2?1:-1,
-      '--y0': `${25 + Math.random()*50}%`, '--y1': `${25 + Math.random()*50}%`, '--y2': `${25 + Math.random()*50}%`,
-      '--duration': `${64 + Math.random()*40}s`, '--delay': `${-Math.random()*80}s`,
+      '--y0': `${15 + Math.random()*65}%`, '--y1': `${15 + Math.random()*65}%`, '--y2': `${15 + Math.random()*65}%`,
+      '--duration': `${(personalized?48:64) + Math.random()*24}s`, '--delay': `${-Math.random()*80}s`,
     } as CSSProperties;
   }));
   const [scenes] = useState(() => {
@@ -31,8 +34,11 @@ function WorkersField() {
     return ['employer','employer','carriage','plough','hay-rest'].map((kind,i)=>({kind,...slots[i],
       style:{left:`${slots[i].x + Math.random()*6-3}%`,top:`${slots[i].y + Math.random()*6-3}%`} as CSSProperties}));
   });
-  return <>{[0,1].map(side=><div className={`field-side field-side-${side}`} key={side}>
-    {[0,1,2].map(i=><div className="worker-wanderer" key={i} style={routes[side*3+i]}><div className="worker-facing"><div className="worker-rider" /></div></div>)}
+  return <>{personalized && <>
+    {routes.map((route,i)=><div className="worker-wanderer personal-rider" key={i} data-person={i+1} style={route}><div className="worker-facing"><div className="worker-rider" style={{backgroundImage:`url("${import.meta.env.BASE_URL}assets/stage/team/rider-${String(i+1).padStart(2,'0')}.png")`}} /></div></div>)}
+    {horses.slice(0,6).map(i=><div className="field-runner team-loose-horse" key={i} style={{'--i':i} as CSSProperties}><Horse /></div>)}
+  </>}{[0,1].map(side=><div className={`field-side field-side-${side}`} key={side}>
+    {!personalized && [0,1,2].map(i=><div className="worker-wanderer" key={i} style={routes[side*3+i]}><div className="worker-facing"><div className="worker-rider" /></div></div>)}
     {scenes.filter(scene=>scene.side===side).map((scene,i)=><div key={i} className={`field-vignette ${scene.kind}`} style={scene.style}><div className="vignette-art" /></div>)}
   </div>)}</>;
 }
@@ -43,7 +49,7 @@ const sceneOptions: {value:StageScene; label:string}[] = [
   {value:'team',label:'Команда'}, {value:'faces',label:'Лица'},
 ];
 
-function TeamField({faces}: {faces:boolean}) {
+function FacesField() {
   const [people] = useState(() => {
     const slots = [
       {side:0,x:26,y:17},{side:0,x:71,y:35},{side:0,x:23,y:57},{side:0,x:66,y:79},
@@ -54,11 +60,11 @@ function TeamField({faces}: {faces:boolean}) {
     return slots.map((slot,i)=>({...slot,id:identities[i],style:{
       left:`${slot.x+Math.random()*8-4}%`,top:`${slot.y+Math.random()*6-3}%`,
       '--idle-duration':`${6+Math.random()*5}s`, '--idle-delay':`${-Math.random()*12}s`,
-      backgroundImage:`url("${import.meta.env.BASE_URL}assets/stage/team/person-${String(identities[i]).padStart(2,'0')}.png")`,
+      backgroundImage:`url("${import.meta.env.BASE_URL}assets/stage/team/face-${String(identities[i]).padStart(2,'0')}.png")`,
     } as CSSProperties}));
   });
   return <>{[0,1].map(side=><div className={`field-side field-side-${side} personal-field`} key={side}>
-    {people.filter(person=>person.side===side).map(person=><div key={person.id} data-person={person.id} className={`team-sprite ${faces?'team-face':'team-body'}`} style={person.style} />)}
+    {people.filter(person=>person.side===side).map(person=><div key={person.id} data-person={person.id} className="team-sprite team-face" style={person.style} />)}
   </div>)}</>;
 }
 
@@ -74,7 +80,7 @@ export function PrototypeStage({children}: {children: ReactNode}) {
         {Array.from({length:65},(_,i)=><svg key={i} className="field-wheat" viewBox="0 0 20 64" style={{left:`${(i*37)%100}%`,bottom:`${3+(i*13)%42}%`,height:`${20+(i*7)%45}px`,animationDelay:`-${i%8}s`,opacity:.08+(i%4)*.025}}><path d="M10 64V8M10 42L3 35M10 35L17 28M10 28L3 21M10 21L16 14M10 14L7 7" fill="none" stroke="currentColor" strokeWidth="2" /></svg>)}
         {scene==='field' ? <>{horses.map(i=><div className="field-runner" key={i} style={{'--i':i} as CSSProperties}><Horse /></div>)}
         <div className="field-shepherd"><span /></div>
-      </> : scene==='workers' ? <WorkersField /> : <TeamField faces={scene==='faces'} />}
+      </> : scene==='faces' ? <FacesField /> : <WorkersField key={scene} personalized={scene==='team'} />}
     </div>
     <div className="stage-phone-space"><div className="stage-phone">{children}</div></div>
     <div className="stage-controls" aria-label="Оформление прототипа">
