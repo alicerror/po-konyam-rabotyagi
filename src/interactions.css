@@ -8,7 +8,7 @@
 @keyframes toast-in { from { opacity:0; transform:translateY(-18px); } to { opacity:1; transform:translateY(0); } }
 @keyframes toast-out { to { opacity:0; transform:translateY(-18px); } }
 .ticket-picker { overflow:hidden; }
-.ticket-carousel { display:flex; gap:12px; overflow-x:auto; overflow-y:hidden; padding:16px 20px 2px 0; margin:16px -20px -2px 0; scroll-snap-type:x proximity; scrollbar-width:none; }
+.ticket-carousel { display:flex; gap:12px; overflow-x:auto; overflow-y:hidden; padding:16px 20px 2px; margin:16px -20px -2px; scroll-padding-inline:20px; scroll-snap-type:x proximity; scrollbar-width:none; }
 .ticket-picker .ticket-carousel .ticket-card { flex:0 0 332px; margin:0; scroll-snap-align:start; }
 .ticket-card[role=button]:focus-visible { outline:2px solid var(--action); outline-offset:-2px; }
 .ticket-card { text-align:left; }
