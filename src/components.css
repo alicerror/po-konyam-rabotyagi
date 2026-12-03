@@ -169,7 +169,7 @@ button:focus-visible { outline:2px solid var(--action); outline-offset:3px; }
 .cover-actions { right:14px; gap:12px; }
 .cover-actions .iconbox { background:#ffffff1a; }
 .dots { left:153px; bottom:24px; }
-.hotel-detail main { position:relative; background:#000; border-radius:24px 24px 0 0; padding:20px 16px 32px; }
+.hotel-detail main { position:relative; background:#1C1C1E; border-radius:24px 24px 0 0; padding:20px 16px 32px; }
 .hotel-title h1 { font-size:32px; line-height:36px; letter-spacing:.24px; font-weight:600; }
 .hotel-title > span { font-size:14px; line-height:16px; padding:4px 8px; }
 .tags { margin:20px -4px; overflow-x:auto; scrollbar-width:none; }
@@ -179,8 +179,8 @@ button:focus-visible { outline:2px solid var(--action); outline-offset:3px; }
 .location p { margin:8px 0 20px; font-size:16px; line-height:20px; letter-spacing:.38px; }
 .location > img { display:block; border-radius:12px; }
 .location ul { margin:20px 0 0; padding:0; }
-.location li { display:flex; align-items:center; gap:8px; margin:12px 0 0; font-size:18px; line-height:22px; white-space:nowrap; }
-.location li small { font-size:13px; }
+.location li { display:flex; align-items:center; gap:8px; margin:12px 0 0; font:var(--body-large); white-space:nowrap; }
+.location li small { display:block; flex-shrink:0; font:var(--body-small); letter-spacing:.16px; }
 .rooms { padding:20px; }
 .room-scroll { margin-top:20px; gap:20px; overflow-x:auto; scrollbar-width:none; }
 .room-photo { display:block; position:relative; width:224px; height:148px; overflow:hidden; border-radius:12px; }
@@ -209,3 +209,6 @@ button:focus-visible { outline:2px solid var(--action); outline-offset:3px; }
 .comment > small { font-size:14px; line-height:18px; }
 .comment textarea { height:60px; display:block; padding:0 16px 0 0; line-height:20px; letter-spacing:.38px; }
 .comment > .asset-icon { position:absolute; right:20px; bottom:20px; }
+
+/* Reserve the bottom action once on every submission confirmation. */
+.sent-screen main, .sent-lux main { height:calc(100% - 240px); padding-bottom:24px; }

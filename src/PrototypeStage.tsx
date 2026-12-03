@@ -1,91 +1,85 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { createFieldActors, stepField, type FieldObstacle } from './field-motion';
 import './prototype-stage.css';
 
-const horses = Array.from({ length: 7 }, (_, i) => i);
-function Horse() {
-  return <svg className="stage-horse" viewBox="0 0 40 32" shapeRendering="crispEdges" aria-hidden="true">
-    <path fill="currentColor" d="M28 4h3V1h2v4h3v3h3v6h-7v6h-5v3H12v-3H8v-5H5v5H2v-9h5v2h17V8h4z" />
-    <path fill="#171719" d="M33 8h2v2h-2zM27 5h3v10h-3z" />
-    <g className="horse-legs-a" fill="currentColor"><path d="M10 20h4v6h-3v4H6v-3h4zM25 20h4v5h4v3h-6v-3h-2z" /></g>
-    <g className="horse-legs-b" fill="currentColor"><path d="M15 20h3v7h3v3h-6zM23 20h3v7h-4v3h-4v-3h5z" /></g>
-  </svg>;
+const extraJobs=['watering','raking','wheelbarrow','grain','harvest'];
+const workers=Array.from({length:17},(_,i)=>({
+  id:i+1, job:i>=12?extraJobs[i-12]:i<7?'rider':i===7||i===11?'sower':i===9?'hay':'plough',
+  asset:import.meta.env.BASE_URL+'assets/stage/team/'+(i<7?'rider':'job')+'-'+String(i+1).padStart(2,'0')+'.png',
+}));
+function LivingField({active,paused}:{active:boolean;paused:boolean}) {
+  const field=useRef<HTMLDivElement>(null);
+  const elements=useRef<(HTMLDivElement|null)[]>([]);
+  const actors=useRef<ReturnType<typeof createFieldActors>>([]);
+  useEffect(()=>{
+    const root=field.current;if(!root)return;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width: 500px)');
+    let frame=0,last=0,width=0,height=0,phoneLeft=0,phoneRight=0;
+    const phone=root.closest('.prototype-stage')?.querySelector('.stage-phone-space');
+    const paint=()=>actors.current.forEach((a,i)=>{
+      const el=elements.current[i];if(!el)return;
+      el.style.transform='translate('+Math.round(a.x)+'px,'+Math.round(a.y)+'px)';
+      el.style.setProperty('--facing',String(a.facing));
+    });
+    const resize=()=>{
+      const w=root.clientWidth,h=root.clientHeight;
+      const area=root.getBoundingClientRect(),device=phone?.getBoundingClientRect();
+      const left=device?device.left-area.left:w/2-150,right=device?device.right-area.left:w/2+150;
+      if(w===width&&h===height&&left===phoneLeft&&right===phoneRight)return;
+      width=w;height=h;
+      phoneLeft=left;phoneRight=right;
+      const size=width<850?68:width<1200?86:104;
+      root.style.setProperty('--actor-size',size+'px');
+      actors.current=createFieldActors(workers.map(w=>w.job==='plough'?size*1.15:size),width,height,Math.random,{left,right});
+      paint();
+    };
+    let obstacles:FieldObstacle[]=[],measuredAt=-Infinity;
+    const measureObstacles=(now:number)=>{
+      if(now-measuredAt<150)return;measuredAt=now;
+      const area=root.getBoundingClientRect();
+      obstacles=Array.from(document.querySelectorAll<HTMLElement>('.guide-panel, .page-corner, .stage-pause')).filter(el=>el.getBoundingClientRect().width>0).map(el=>{
+        const r=el.getBoundingClientRect();return {left:r.left-area.left-10,right:r.right-area.left+10,top:r.top-area.top-10,bottom:r.bottom-area.top+10};
+      });
+    };
+    const tick=(now:number)=>{
+      const dt=last?Math.min((now-last)/1000,.035):0;last=now;
+      measureObstacles(now);stepField(actors.current,width,height,dt,Math.random,obstacles);paint();frame=requestAnimationFrame(tick);
+    };
+    const sync=()=>{cancelAnimationFrame(frame);last=0;if(active&&!paused&&!reduced.matches&&!mobile.matches&&!document.hidden)frame=requestAnimationFrame(tick);};
+    const observer=new ResizeObserver(()=>{resize();measuredAt=-Infinity;measureObstacles(performance.now());stepField(actors.current,width,height,0,Math.random,obstacles);paint();sync();});observer.observe(root);if(phone)observer.observe(phone);
+    document.querySelectorAll('.guide-panel, .page-corner, .stage-pause').forEach(el=>observer.observe(el));
+    reduced.addEventListener('change',sync);mobile.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
+    // Preserve positions when pausing or folding the field.
+    width=root.clientWidth;height=root.clientHeight;
+    const area=root.getBoundingClientRect(),device=phone?.getBoundingClientRect();
+    phoneLeft=device?device.left-area.left:width/2-150;phoneRight=device?device.right-area.left:width/2+150;
+    const size=width<850?68:width<1200?86:104;
+    root.style.setProperty('--actor-size',size+'px');
+    if(actors.current.length!==workers.length)actors.current=createFieldActors(workers.map(w=>w.job==='plough'?size*1.15:size),width,height,Math.random,{left:phoneLeft,right:phoneRight});
+    measureObstacles(performance.now());stepField(actors.current,width,height,0,Math.random,obstacles);paint();sync();
+    return()=>{cancelAnimationFrame(frame);observer.disconnect();reduced.removeEventListener('change',sync);mobile.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync);};
+  },[active,paused]);
+  return <div ref={field} className="living-field">{workers.map((worker,i)=><div ref={el=>{elements.current[i]=el;}} key={worker.id} className={'field-actor job-'+worker.job} data-person={worker.id} data-job={worker.job}>
+    <div className="actor-facing"><div className="actor-art" style={{backgroundImage:'url("'+worker.asset+'")',animationDelay:'-'+i*.137+'s'}} /></div>
+  </div>)}</div>;
 }
-
-function WorkersField({personalized=false}: {personalized?:boolean}) {
-  // Irregular positions persist through prototype interactions; refresh makes a new field.
-  const [routes] = useState(() => Array.from({length:personalized?7:6}, () => {
-    const reverse=Math.random()>.5;
-    const x0=personalized?(reverse?76:5)+Math.random()*15:8+Math.random()*56;
-    const x1=personalized?(reverse?5:76)+Math.random()*15:8+Math.random()*56;
-    const x2=personalized?30+Math.random()*40:8+Math.random()*56;
-    return {
-      '--x0': `${x0}%`, '--x1': `${x1}%`, '--x2': `${x2}%`,
-      '--face0': x1>=x0?1:-1, '--face1': x2>=x1?1:-1, '--face2': x0>=x2?1:-1,
-      '--y0': `${15 + Math.random()*65}%`, '--y1': `${15 + Math.random()*65}%`, '--y2': `${15 + Math.random()*65}%`,
-      '--duration': `${(personalized?48:64) + Math.random()*24}s`, '--delay': `${-Math.random()*80}s`,
-    } as CSSProperties;
-  }));
-  const [scenes] = useState(() => {
-    const slots = [
-      {side:0,x:10,y:28},{side:0,x:54,y:45},{side:0,x:16,y:73},{side:0,x:58,y:66},
-      {side:1,x:18,y:26},{side:1,x:53,y:48},{side:1,x:12,y:64},{side:1,x:55,y:78},
-    ];
-    for (let i=slots.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [slots[i],slots[j]]=[slots[j],slots[i]]; }
-    return ['employer','employer','carriage','plough','hay-rest'].map((kind,i)=>({kind,...slots[i],
-      style:{left:`${slots[i].x + Math.random()*6-3}%`,top:`${slots[i].y + Math.random()*6-3}%`} as CSSProperties}));
-  });
-  return <>{personalized && <>
-    {routes.map((route,i)=><div className="worker-wanderer personal-rider" key={i} data-person={i+1} style={route}><div className="worker-facing"><div className="worker-rider" style={{backgroundImage:`url("${import.meta.env.BASE_URL}assets/stage/team/rider-${String(i+1).padStart(2,'0')}.png")`}} /></div></div>)}
-    {horses.slice(0,6).map(i=><div className="field-runner team-loose-horse" key={i} style={{'--i':i} as CSSProperties}><Horse /></div>)}
-  </>}{[0,1].map(side=><div className={`field-side field-side-${side}`} key={side}>
-    {!personalized && [0,1,2].map(i=><div className="worker-wanderer" key={i} style={routes[side*3+i]}><div className="worker-facing"><div className="worker-rider" /></div></div>)}
-    {scenes.filter(scene=>scene.side===side).map((scene,i)=><div key={i} className={`field-vignette ${scene.kind}`} style={scene.style}><div className="vignette-art" /></div>)}
-  </div>)}</>;
-}
-
-type StageScene = 'field'|'workers'|'team'|'faces';
-const sceneOptions: {value:StageScene; label:string}[] = [
-  {value:'field',label:'Поле'}, {value:'workers',label:'Работяги'},
-  {value:'team',label:'Команда'}, {value:'faces',label:'Лица'},
-];
-
-function FacesField() {
-  const [people] = useState(() => {
-    const slots = [
-      {side:0,x:26,y:17},{side:0,x:71,y:35},{side:0,x:23,y:57},{side:0,x:66,y:79},
-      {side:1,x:63,y:20},{side:1,x:27,y:47},{side:1,x:70,y:74},
-    ];
-    const identities = [1,2,3,4,5,6,7];
-    for(let i=identities.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[identities[i],identities[j]]=[identities[j],identities[i]];}
-    return slots.map((slot,i)=>({...slot,id:identities[i],style:{
-      left:`${slot.x+Math.random()*8-4}%`,top:`${slot.y+Math.random()*6-3}%`,
-      '--idle-duration':`${6+Math.random()*5}s`, '--idle-delay':`${-Math.random()*12}s`,
-      backgroundImage:`url("${import.meta.env.BASE_URL}assets/stage/team/face-${String(identities[i]).padStart(2,'0')}.png")`,
-    } as CSSProperties}));
-  });
-  return <>{[0,1].map(side=><div className={`field-side field-side-${side} personal-field`} key={side}>
-    {people.filter(person=>person.side===side).map(person=><div key={person.id} data-person={person.id} className="team-sprite team-face" style={person.style} />)}
-  </div>)}</>;
-}
-
-export function PrototypeStage({children}: {children: ReactNode}) {
-  const [scene,setScene] = useState<StageScene>(() => { try { const saved=localStorage.getItem('prototype-scene'); return sceneOptions.find(option=>option.value===saved)?.value ?? 'field'; } catch { return 'field'; } });
-  const [paused,setPaused] = useState(false);
-  const [scale,setScale] = useState(.86);
-  useEffect(() => { const resize=()=>setScale(Math.max(.6,Math.min(.86,(window.innerHeight-100)/920))); resize();window.addEventListener('resize',resize);return()=>window.removeEventListener('resize',resize); },[]);
-  const choose=(value:StageScene)=>{setScene(value);try{localStorage.setItem('prototype-scene',value);}catch{/* Storage is optional. */}};
-  return <div className={`prototype-stage stage-${scene}${paused?' stage-paused':''}`} style={{'--phone-scale':scale} as CSSProperties}>
+export function PrototypeStage({children}:{children:ReactNode}) {
+  const [universe,setUniverse]=useState(()=>{try{return localStorage.getItem('prototype-universe')==='true';}catch{return false;}});
+  const [paused,setPaused]=useState(false);
+  const [scale,setScale]=useState(.86);
+  useEffect(()=>{const resize=()=>setScale(Math.max(.6,Math.min(.86,(innerHeight-100)/920)));resize();window.addEventListener('resize',resize);return()=>window.removeEventListener('resize',resize);},[]);
+  const toggle=()=>setUniverse(value=>{try{localStorage.setItem('prototype-universe',String(!value));}catch{/* Optional preference. */}return !value;});
+  return <div className={'prototype-stage '+(universe?'universe-open':'universe-closed')+(paused?' stage-paused':'')} style={{'--phone-scale':scale} as CSSProperties}>
     <div className="stage-scenery" aria-hidden="true">
-        <div className="field-haze" />
-        {Array.from({length:65},(_,i)=><svg key={i} className="field-wheat" viewBox="0 0 20 64" style={{left:`${(i*37)%100}%`,bottom:`${3+(i*13)%42}%`,height:`${20+(i*7)%45}px`,animationDelay:`-${i%8}s`,opacity:.08+(i%4)*.025}}><path d="M10 64V8M10 42L3 35M10 35L17 28M10 28L3 21M10 21L16 14M10 14L7 7" fill="none" stroke="currentColor" strokeWidth="2" /></svg>)}
-        {scene==='field' ? <>{horses.map(i=><div className="field-runner" key={i} style={{'--i':i} as CSSProperties}><Horse /></div>)}
-        <div className="field-shepherd"><span /></div>
-      </> : scene==='faces' ? <FacesField /> : <WorkersField key={scene} personalized={scene==='team'} />}
+      <div className="field-haze" />
+      {Array.from({length:150},(_,i)=><svg key={i} className="field-wheat" shapeRendering="crispEdges" viewBox="0 0 16 48" style={{left:((i*61.803)%100)+'%',top:(2+(i*37.719)%93)+'%',height:(22+(i*7)%27)+'px',animationDelay:'-'+i%9+'s',opacity:.07+(i%5)*.02}}><path d="M7 47V6h2v41zM5 5h2v4H5zM3 12h4v3H5v-1H3zM9 9h4v3h-2v2H9zM2 20h3v2h2v3H5v-2H2zM9 17h5v3h-2v2H9zM2 29h3v2h2v3H5v-2H2zM9 26h5v3h-2v2H9z" fill="currentColor" /></svg>)}
+      <LivingField active={universe} paused={paused} />
     </div>
     <div className="stage-phone-space"><div className="stage-phone">{children}</div></div>
-    <div className="stage-controls" aria-label="Оформление прототипа">
-      <div className="stage-switch" role="group" aria-label="Фон">{sceneOptions.map(option=><button key={option.value} aria-pressed={scene===option.value} onClick={()=>choose(option.value)}>{option.label}</button>)}</div>
-      <button className="stage-pause" aria-pressed={paused} onClick={()=>setPaused(!paused)}>{paused?'Продолжить':'Пауза'}</button>
-    </div>
+    <button className="page-corner" aria-label={universe?'Вернуть обычный фон':'Открыть rabotyagi universe'} aria-pressed={universe} onClick={toggle}>
+      <span className="corner-copy"><span>непаханное поле</span><strong>rabotyagi universe</strong><span className="corner-hint">{universe?'свернуть мир ↗':'раскрыть поле ↙'}</span></span>
+      <span className="corner-fold" aria-hidden="true" />
+    </button>
+    {universe&&<button className="stage-pause" aria-pressed={paused} onClick={()=>setPaused(value=>!value)}>{paused?'Продолжить движение':'Пауза'}</button>}
   </div>;
 }

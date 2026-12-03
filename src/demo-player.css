@@ -1,0 +1,56 @@
+.submitted-trip .screen-content > .card:last-of-type:not(.allowance) {padding:20px}
+.submitted-trip .screen-content > .card:has(> h3) {padding:20px}
+.submitted-trip .screen-content > .card > h3 {margin:0 0 12px}
+
+.demo-pointer {position:fixed;z-index:160;width:44px;height:44px;pointer-events:none;transform:translate(-50%,-50%);transition:left .3s ease-out,top .3s ease-out}
+.demo-pointer span {display:block;width:100%;height:100%;border-radius:50%;background:rgb(255 255 255 / 65%);box-shadow:0 0 0 1px rgb(255 255 255 / 85%)}
+.demo-pointer-tap {animation:demo-tap .3s ease-out}
+@keyframes demo-tap {0%,100% {transform:scale(1)} 40% {transform:scale(.82)} 75% {transform:scale(1.04)}}
+body:has(.guide-auto) .tap-cursor {display:none!important}
+@media(prefers-reduced-motion:reduce) {.demo-pointer {transition:none}.demo-pointer-tap {animation:none}}
+
+.guide-panel {position:fixed;left:24px;bottom:24px;z-index:200;display:flex;flex-direction:column;gap:24px;width:300px;box-sizing:border-box;padding:20px;border-radius:24px;background:#29292c;color:white;font-family:var(--font-display);animation:guide-rise .55s cubic-bezier(.2,.7,.25,1) both}
+.guide-person {display:flex;align-items:center;gap:20px}
+.guide-person img {width:96px;height:110px;object-fit:contain;object-position:center bottom;border-radius:0;image-rendering:pixelated}
+.guide-person>span {font:500 18px/22px var(--font-display);letter-spacing:.18px}
+.guide-caption {display:flex;flex-direction:column;gap:20px;animation:guide-copy .24s ease-out both}
+.guide-caption>span {font:400 14px/18px var(--font-display);color:#9299a2}
+.guide-caption p {font:400 18px/24px var(--font-display);margin:0;letter-spacing:.16px;white-space:pre-line}
+.guide-modes {display:flex;gap:4px;padding:4px;background:#ffffff0d;border-radius:16px}
+.guide-modes button {flex:1;min-height:44px;padding:8px 6px;border:0;border-radius:12px;background:transparent;color:#a5a5ab;font:500 14px/18px var(--font-display);white-space:nowrap;cursor:pointer;transition:background .22s,color .22s}
+.guide-modes button[aria-pressed=true] {background:#ffdd2d;color:#333}
+.demo-input-shield {position:fixed;inset:0;z-index:150;cursor:default}
+@keyframes guide-rise {from{opacity:0;transform:translateY(70px)} to{opacity:1;transform:translateY(0)}}
+@keyframes guide-copy {from{opacity:.25;transform:translateY(4px)} to{opacity:1;transform:translateY(0)}}
+@media (min-width:701px) and (max-width:1100px) {.guide-panel {width:250px;left:16px;bottom:16px}.guide-modes button{font-size:12px}}
+@media(max-width:700px) {
+ .guide-panel {position:relative;left:auto;bottom:auto;width:calc(100% - 32px);margin:0 16px 20px}
+ body:has(.guide-panel) .prototype-stage {padding-bottom:24px}
+ .guide-auto {position:fixed;left:16px;bottom:8px;margin:0;gap:24px}
+ .guide-auto .guide-person img {width:48px;height:52px;border-radius:0}
+ .guide-auto .guide-person>span {font-size:16px;line-height:20px}
+ .guide-auto .guide-caption {gap:20px}
+ .guide-auto .guide-caption p {font-size:16px;line-height:20px}
+}
+@media(max-width:500px) {
+ body:has(.guide-auto) .device-frame > .app-shell,
+ body:has(.guide-auto) .app-shell .screen {height:calc(100dvh - 300px);min-height:0}
+ body:has(.guide-auto) .prototype-stage {min-height:100dvh;padding:0 0 300px}
+}
+@media(prefers-reduced-motion:reduce) {.guide-panel,.guide-caption {animation:none}.guide-modes button {transition:none}}
+
+/* The guide, speech bubble and mode switch are three separate objects. */
+.guide-panel {background:transparent;padding:0;box-shadow:none;border:0;gap:24px}
+.guide-person {order:1;justify-content:flex-start;padding-left:20px;pointer-events:none}
+.guide-person img {width:156px;height:164px}
+.guide-caption {order:0;position:relative;background:#29292c;border-radius:24px;padding:20px;gap:20px}
+.guide-caption::after {content:'';position:absolute;bottom:-9px;left:60px;width:18px;height:18px;background:#29292c;transform:rotate(45deg);border-radius:3px}
+.guide-modes {order:2;background:#29292c;flex-shrink:0}
+@media(max-width:700px) {
+ .guide-auto {display:grid;grid-template-columns:68px minmax(0,1fr);gap:20px}
+ .guide-auto .guide-person {grid-column:1;grid-row:1;padding:0;align-self:end}
+ .guide-auto .guide-person img {width:68px;height:94px}
+ .guide-auto .guide-caption {grid-column:2;grid-row:1}
+ .guide-auto .guide-caption::after {left:-7px;bottom:24px}
+ .guide-auto .guide-modes {grid-column:1 / -1;grid-row:2}
+}

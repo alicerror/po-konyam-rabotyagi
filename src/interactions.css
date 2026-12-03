@@ -27,7 +27,9 @@
 .switch { height:44px; display:flex; align-items:center; }
 .switch .asset-icon { width:52px; height:32px; }
 .primary { height:auto; min-height:56px; }
-.primary:active, .secondary:active { filter:brightness(.88); }
+@media (hover:hover) and (pointer:fine) { .primary:active, .secondary:active { filter:brightness(.88); } }
+.app-shell button, .app-shell [role=button] { -webkit-tap-highlight-color:transparent; }
+body:has(.guide-auto) .app-shell :focus-visible { outline:none; }
 .primary:disabled { opacity:.45; cursor:default; }
 .optional button { height:auto; }
 .optional button > .optional-copy, .optional small, .housing-none > span:not(.iconbox) { white-space:normal; overflow:visible; text-overflow:clip; }
@@ -195,3 +197,8 @@
 .switch.on .switch-track { background:#50a5ff; }
 .switch.on .switch-thumb { transform:translateX(20px); }
 @media (prefers-reduced-motion:reduce) { .switch .switch-track,.switch .switch-thumb { transition:none; } }
+
+/* Process status sits above the city, without covering its title. */
+.trip-draft-badge.is-submitted {background:linear-gradient(90deg,#ff7406,#ff9606);top:-8px;transform:translateY(-50%) rotate(-2deg)}
+.screen:not(.hotels-screen) > .trip-search.trip-search-submitted {height:104px;padding-top:20px}
+.screen.scroll-screen:has(> .trip-search-submitted) > .screen-content {height:calc(100% - 166px)}

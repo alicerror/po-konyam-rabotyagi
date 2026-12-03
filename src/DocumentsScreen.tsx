@@ -26,13 +26,15 @@ function UnfoldingTicket() {
 }
 
 type Props = {
+  directViewer?: boolean;
+  onViewerClose?: () => void;
   chrome: ReactNode;
   message: (text: string) => void;
   renderSheet: (children: ReactNode, close: () => void) => ReactNode;
 };
-export function DocumentsScreen({ chrome, message, renderSheet }: Props) {
+export function DocumentsScreen({ chrome, message, renderSheet, directViewer = false, onViewerClose }: Props) {
   const root = useRef<HTMLDivElement>(null);
-  const [viewer, setViewer] = useState(false);
+  const [viewer, setViewer] = useState(directViewer);
   useLayoutEffect(() => {
     const background = Array.from(root.current?.children ?? []).filter(node => !node.classList.contains('document-modal-root')) as HTMLElement[];
     background.forEach(node => { node.inert = viewer; });
@@ -45,7 +47,7 @@ export function DocumentsScreen({ chrome, message, renderSheet }: Props) {
   const close = () => {
     if (closing) return;
     setClosing(true);
-    window.setTimeout(() => { setViewer(false); setClosing(false); }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
+    window.setTimeout(() => { setViewer(false); setClosing(false); onViewerClose?.(); }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
   };
   async function share() {
     try {
@@ -61,7 +63,7 @@ export function DocumentsScreen({ chrome, message, renderSheet }: Props) {
   const unavailable = () => message('Этот документ пока не добавлен');
   return <div ref={root} className="screen documents-screen">
     {chrome}
-    <main className="documents-scroll">
+    <main className="documents-scroll" hidden={directViewer}>
       <div className="documents-panel">
         <span className="documents-grabber" aria-hidden="true" />
         <div className="documents-body" data-scroll="documents" data-local-edge="true" onScroll={event => { event.currentTarget.classList.toggle('is-scrolled', event.currentTarget.scrollTop > 2); }}>

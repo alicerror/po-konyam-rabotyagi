@@ -1,7 +1,7 @@
 /* Full text roles from DESIGN-GUIDE §4 and the selected Figma instances.
    Line heights are proportional; Figma tracking is explicitly in px.
    Keep this after screen styles so partial overrides cannot split a role. */
-.hero-copy h1 { font:700 30px/1.266667 var(--font-display); letter-spacing:.72px; }
+.hero-copy h1 { font:600 30px/1.266667 var(--font-display); letter-spacing:.72px; }
 .trip-form h2,.confirm-sheet h2,.sheet-title h2,.justify-screen h1,
 .review-screen h1,.sent-screen h1,.documents-panel h1,.hotel-filter-sheet h2 {
   font:var(--title-form); letter-spacing:var(--title-form-tracking);

@@ -16,9 +16,9 @@
   --title-large-tracking:.24px;
   --title-medium:600 22px/1.181818 var(--font-display);
   --title-medium-tracking:-.24px;
-  --title-form:700 24px/1.083333 var(--font-display);
+  --title-form:600 24px/1.083333 var(--font-display);
   --title-form-tracking:.24px;
-  --title-result:700 28px/1.142857 var(--font-display);
+  --title-result:600 28px/1.142857 var(--font-display);
   --title-result-tracking:.24px;
   --title-small:700 18px/1.222222 var(--font-display);
   --title-small-tracking:.18px;

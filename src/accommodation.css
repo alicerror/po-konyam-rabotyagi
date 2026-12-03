@@ -1,0 +1,62 @@
+.hotel-details-link{display:block;padding:0;background:none;text-align:left;font:inherit;color:inherit}
+.accommodation-cancel-action{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 20px;min-height:56px;border-radius:16px;color:#f52222;background:#f522221a;font:var(--button-large)}
+.housing-cancelled small{display:block;margin-top:2px;color:var(--secondary);font:var(--body-small);letter-spacing:.32px}
+.hotel-details-link.action{color:var(--action);font:var(--body-small);margin-top:4px}
+.sheet.accommodation-sheet{padding:0 0 20px;border-radius:24px 24px 0 0;background:var(--sheet);height:calc(100% - 98px);max-height:calc(100% - 98px);overflow-y:auto;display:flex;flex-direction:column;gap:24px;text-align:left}
+.accommodation-cover{width:100%;height:110px;flex:none;object-fit:cover;object-position:center}
+.accommodation-section{padding:0 20px;display:flex;flex-direction:column;gap:20px}
+.accommodation-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.accommodation-sheet h2,.accommodation-confirm h2,.accommodation-edit h2{font:var(--title-form);letter-spacing:-.24px;margin:0}
+.accommodation-heading h2{max-width:280px}
+.accommodation-heading>button{width:44px;height:44px;flex:none;border-radius:50%;background:var(--surface);display:grid;place-items:center}
+.accommodation-info{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.accommodation-info p{max-width:184px;margin:0;font:400 16px/20px var(--font-display);letter-spacing:.38px;color:var(--secondary)}
+.accommodation-info>span{flex:none;text-align:right;font:500 14px/18px var(--font-display);letter-spacing:.32px}
+.accommodation-info>span{display:flex;flex-direction:column}
+.accommodation-info small,.accommodation-next small{display:block;color:var(--secondary);font:var(--body-small)}
+.accommodation-section>p{color:var(--secondary);font:var(--body-small);letter-spacing:.32px}
+.accommodation-sheet .status-chip{align-self:flex-start;position:static;transform:none;padding:4px 8px;border-radius:12px;font:600 14px/16px var(--font-display);letter-spacing:.32px}
+.accommodation-widgets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 16px}
+.accommodation-widgets button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;border-radius:12px;background:#428bf929;color:var(--action);font:400 13px/14px var(--font-display);letter-spacing:.32px}
+.accommodation-widgets button.negative{background:#f522221a;color:#f52222}
+.accommodation-widgets button:disabled,.accommodation-sheet button:disabled{opacity:.45}
+.accommodation-room{border-top:1px solid #ffffff1a;padding-top:24px;gap:12px}
+.accommodation-room .room-title{margin:0;display:flex;align-items:center;justify-content:space-between}
+.accommodation-room>img{width:100%;height:148px;object-fit:cover;object-position:50% 80%;border-radius:12px}
+.accommodation-section h3,.accommodation-result h3{margin:0;font:var(--title-small);letter-spacing:.18px}
+.accommodation-section p{margin:0}
+.accommodation-confirm{padding:44px 20px 20px;text-align:center}
+.accommodation-confirm p{font:400 16px/20px var(--font-display);margin:8px 0 24px}
+.primary.cancel-hotel{background:var(--surface);color:#f52222}
+.accommodation-confirm .link-btn,.accommodation-edit .link-btn{margin-top:12px;min-height:56px;width:100%}
+.accommodation-result{display:flex;flex-direction:column;gap:16px;padding:32px 16px 0;min-height:100%}
+.accommodation-result .card{padding:20px;display:flex;flex-direction:column;gap:16px;margin:0}
+.accommodation-result .card p{margin:0;font:var(--body-small);letter-spacing:.32px}
+.accommodation-next{display:flex;align-items:center;gap:16px;font:var(--body-large)}
+.accommodation-next .iconbox{flex:none}
+.accommodation-result-actions{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:12px}
+.accommodation-result-actions .link-btn{min-height:56px}
+.sheet.accommodation-edit{padding:44px 20px 20px;display:flex;flex-direction:column;gap:24px;border-radius:24px 24px 0 0}
+.accommodation-edit-heading{display:flex;flex-direction:column;gap:12px}
+.accommodation-edit-heading h2{font:var(--title-form);letter-spacing:var(--title-form-tracking);color:#fff;margin:0}
+.accommodation-edit-heading p{font:400 16px/20px var(--font-display);letter-spacing:.38px;color:var(--secondary);margin:0}
+.accommodation-options{display:flex;flex-direction:column;gap:12px;margin:0}
+.accommodation-options>button{display:flex;gap:12px;align-items:center;padding:20px;border-radius:24px;background:var(--surface);text-align:left;color:#fff;font:var(--body-large);letter-spacing:.18px}
+.accommodation-options>button[aria-pressed=true]{background:rgb(255 255 255 / 16%)}
+.accommodation-options>button>span{min-width:0;display:flex;flex-direction:column;gap:12px}
+.accommodation-options small{display:block;color:var(--secondary);font:var(--body-small);letter-spacing:.32px}
+.accommodation-options img{width:64px;height:64px;flex:none;object-fit:cover;border-radius:12px}
+.accommodation-edit-actions{display:flex;flex-direction:column;gap:12px}
+.accommodation-edit-actions .link-btn{margin:0}
+.hotel-summary .section-title h3{color:#fff;font:var(--subtitle-large);letter-spacing:var(--subtitle-large-tracking)}
+.accommodation-room .room-title b,.hotel-summary .room-title b{font:var(--title-small);letter-spacing:var(--title-small-tracking);color:#fff}
+.hotel-summary .hotel-meta small{display:block;font:var(--body-small);letter-spacing:.32px;color:var(--secondary)}
+
+.accommodation-sheet .status-chip.is-draft{background:var(--action)}
+.sheet.accommodation-sheet.accommodation-full{height:100%;max-height:100%;background:#000;border-radius:0;gap:0}
+.accommodation-full .accommodation-result{min-height:0;flex:1;padding-top:44px}
+.accommodation-next .iconbox{width:42px;height:42px;border-radius:50%}
+.accommodation-result .card p{color:var(--secondary)}
+.sheet.accommodation-confirm,.sheet.accommodation-edit{background:var(--sheet)}
+
+.housing-status-info{flex:none;color:var(--action)}

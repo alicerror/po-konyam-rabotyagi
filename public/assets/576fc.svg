@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="fancy/medium/cross-circle-negative">
+<path id="Vector" d="M19.7782 19.7782C24.0739 15.4824 24.0739 8.51759 19.7782 4.22183C15.4824 -0.0739423 8.51759 -0.0739423 4.22183 4.22183C-0.0739423 8.51759 -0.0739423 15.4824 4.22183 19.7782C8.51759 24.0739 15.4824 24.0739 19.7782 19.7782ZM9.03018 7.19164L12 10.1615L14.9698 7.19167L16.8083 9.03015L13.8385 12L16.8084 14.9698L14.9699 16.8083L12 13.8384L9.03015 16.8083L7.19167 14.9698L10.1616 12L7.19171 9.03012L9.03018 7.19164Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_556)"/>
+<path id="Vector_2" d="M12 10.1615L9.03019 7.19165L7.19172 9.03013L10.1616 12L7.19168 14.9699L9.03016 16.8083L12 13.8385L14.9699 16.8083L16.8084 14.9698L13.8385 12L16.8083 9.03016L14.9699 7.19168L12 10.1615Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint1_linear_0_556)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_556" x1="23.0001" y1="1" x2="0.88747" y2="1.79379" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E53636" stop-opacity="0.45"/>
+<stop offset="1" stop-color="#E55036" stop-opacity="0.3"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_556" x1="16.0871" y1="15.3836" x2="5.63147" y2="6.84013" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E54A36"/>
+<stop offset="1" stop-color="#E53C36" stop-opacity="0.7"/>
+</linearGradient>
+</defs>
+</svg>
