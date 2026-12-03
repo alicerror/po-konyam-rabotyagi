@@ -3,9 +3,6 @@
 .stage-phone-space { width:calc(450px * var(--phone-scale)); height:calc(920px * var(--phone-scale)); position:relative; z-index:2; }
 .stage-phone { zoom:var(--phone-scale); }
 .stage-phone .device-frame { margin:0; }
-.stage-wordmark { position:absolute; left:5vw; top:7vh; color:#aaa9a3; font:600 clamp(14px,1.7vw,26px)/1.15 var(--font-display); letter-spacing:.06em; }
-.stage-wordmark span { color:#e3e1d7; }
-.stage-wordmark small { display:block; font:400 13px/1.5 var(--font-display); letter-spacing:.02em; color:#777773; margin-top:14px; }
 .stage-controls { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); display:flex; gap:12px; align-items:center; z-index:3; font:400 13px/20px var(--font-display); }
 .stage-switch { display:flex; background:#252527; padding:3px; border:1px solid #ffffff0d; border-radius:30px; }
 .stage-controls button { min-height:38px; padding:8px 18px; border-radius:24px; background:transparent; color:#969692; white-space:nowrap; }
@@ -16,13 +13,6 @@
 .horse-legs-a { animation:horse-stride .6s steps(2,end) infinite; transform-origin:20px 20px; }
 .horse-legs-b { animation:horse-stride .6s steps(2,end) -.3s infinite reverse; transform-origin:20px 20px; }
 @keyframes horse-stride { 50% { transform:skewX(24deg) translateY(-1px); } }
-.orbit-line { position:absolute; width:82%; height:57%; left:9%; top:22%; border:1px solid #a4a19629; border-radius:50%; transform:rotate(-18deg); }
-.orbit-track { position:absolute; inset:0; transform:rotate(-18deg); }
-.orbit-runner { position:absolute; inset:0; offset-path:ellipse(41% 29% at 50% 50%); offset-rotate:auto; width:60px; height:48px; opacity:.36; animation:orbit-lap 90s linear infinite; animation-delay:calc(var(--i) * -12.85s); }
-@keyframes orbit-lap { to { offset-distance:100%; } }
-.stage-star { position:absolute; width:28px; height:38px; opacity:.3; animation:star-glow 7s ease-in-out infinite; }
-.stage-star img { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(.35); max-width:none; }
-@keyframes star-glow { 50% { opacity:.1; transform:scale(.88) rotate(5deg); } }
 .field-haze { position:absolute; inset:25% -15% -30%; background:radial-gradient(ellipse at 50% 65%,#44443926,transparent 65%); }
 .field-wheat { position:absolute; width:20px; transform-origin:bottom; animation:wheat-sway 7s ease-in-out infinite alternate; }
 @keyframes wheat-sway { to { transform:skewX(12deg) rotate(3deg); } }
@@ -32,7 +22,40 @@
 .field-shepherd { position:absolute; bottom:9%; left:-90px; animation:field-cross 80s linear -38s infinite; opacity:.55; }
 .field-shepherd span { display:block; width:72px; height:72px; background:url('/assets/island-rider-walk.png') 0 0 / 144px 144px no-repeat; image-rendering:pixelated; filter:grayscale(.85); animation:island-walk .8s steps(1,end) infinite; }
 .stage-paused .stage-scenery *, .stage-paused .stage-scenery *::before { animation-play-state:paused!important; }
-@media (max-width:900px) { .stage-wordmark { left:24px; top:24px; font-size:14px; } .stage-wordmark small { display:none; } }
-@media (max-width:650px) { .stage-wordmark { display:none; } }
-@media (max-width:500px) { .prototype-stage { display:block; min-height:100dvh; padding:0; overflow:visible; background:#000; } .stage-scenery,.stage-wordmark,.stage-controls { display:none; } .stage-phone-space { width:100%; height:auto; } .stage-phone { zoom:1; } }
-@media (prefers-reduced-motion:reduce) { .stage-scenery * { animation:none!important; } .orbit-runner { offset-distance:calc(var(--i) * 14%); } .field-runner { left:calc(var(--i) * 14%); } .field-shepherd { left:12%; } }
+
+/* Two quiet field scenes; characters live beside, never over, the phone. */
+.field-side { position:absolute; top:0; bottom:0; width:max(0px,calc((100% - 450px * var(--phone-scale)) / 2 - 20px)); }
+.field-side-0 { left:0; } .field-side-1 { right:0; }
+.worker-wanderer { position:absolute; width:68px; height:68px; opacity:.43; filter:saturate(.55); animation:worker-roam var(--duration) linear var(--delay) infinite; }
+.worker-facing { width:100%; height:100%; animation:worker-face var(--duration) steps(1,end) var(--delay) infinite; }
+.worker-rider { width:100%; height:100%; background:url('/assets/stage/wandering-riders.png') 0 0 / 200% 200%; image-rendering:pixelated; animation:island-walk .85s steps(1,end) infinite; }
+@keyframes worker-roam {
+  0%,8% { left:var(--x0); top:var(--y0); }
+  38%,46% { left:var(--x1); top:var(--y1); }
+  70%,77% { left:var(--x2); top:var(--y2); }
+  100% { left:var(--x0); top:var(--y0); }
+}
+@keyframes worker-face { 0% { transform:scaleX(1); } 42% { transform:scaleX(-1); } 100% { transform:scaleX(1); } }
+.field-vignette { position:absolute; width:150px; height:150px; opacity:.47; filter:saturate(.5); }
+.vignette-art { width:100%; height:100%; background-image:url('/assets/stage/workers-vignettes.png'); background-size:200% 200%; background-repeat:no-repeat; image-rendering:pixelated; }
+.employer { width:90px; height:90px; top:54%; left:16%; }
+.employer .vignette-art { background-position:0 0; animation:employer-idle 6s ease-in-out infinite; transform-origin:50% 85%; }
+.employer-1 { top:12%; left:65%; transform:scaleX(-1); }
+.carriage { top:68%; left:8%; animation:carriage-journey 95s linear infinite alternate; }
+.carriage .vignette-art { background-position:100% 0; animation:cart-rumble 1.7s ease-in-out infinite, vignette-turn 190s steps(1,end) infinite; }
+.plough { top:56%; left:14%; animation:plough-row 75s linear infinite alternate; }
+.plough .vignette-art { background-position:0 100%; animation:cart-rumble 1.2s ease-in-out infinite, vignette-turn 150s steps(1,end) infinite; }
+.hay-rest { top:76%; left:55%; width:125px; height:125px; }
+.hay-rest .vignette-art { background-position:100% 100%; animation:hay-breathe 6s ease-in-out infinite; transform-origin:bottom; }
+.field-furrows { position:absolute; bottom:6%; left:14%; width:55%; height:40px; opacity:.09; background:repeating-linear-gradient(170deg,transparent 0 11px,#999783 12px 13px,transparent 14px 17px); transform:skewX(-20deg); }
+@keyframes carriage-journey { to { left:58%; top:72%; } }
+@keyframes plough-row { to { left:55%; top:60%; } }
+@keyframes cart-rumble { 50% { transform:translateY(-1px) rotate(.3deg); } }
+@keyframes employer-idle { 50% { transform:rotate(-1deg) translateY(-1px); } }
+@keyframes hay-breathe { 50% { transform:scaleY(.99); } }
+@media (max-width:900px) { .worker-wanderer { width:48px; height:48px; } .field-vignette { width:100px; height:100px; } .employer { width:65px; height:65px; } .hay-rest { left:30%; } }
+@media (max-width:650px) { .field-side { opacity:.6; } .field-vignette { width:75px; height:75px; } }
+@media (max-width:500px) { .prototype-stage { display:block; min-height:100dvh; padding:0; overflow:visible; background:#000; } .stage-scenery,.stage-controls { display:none; } .stage-phone-space { width:100%; height:auto; } .stage-phone { zoom:1; } }
+@media (prefers-reduced-motion:reduce) { .stage-scenery * { animation:none!important; } .field-runner { left:calc(var(--i) * 14%); } .field-shepherd { left:12%; } .worker-wanderer { left:var(--x0); top:var(--y0); } }
+
+@keyframes vignette-turn { 0% { scale:1 1; } 50% { scale:-1 1; } }
