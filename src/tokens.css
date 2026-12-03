@@ -1,0 +1,38 @@
+/* Local font faces: no third-party font downloads or redistribution. */
+@font-face { font-family:'Trip Display'; src:local('SFProDisplay-Regular'),local('SF Pro Display Regular'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Trip Display'; src:local('SFProDisplay-Medium'),local('SF Pro Display Medium'); font-weight:500; font-display:swap; }
+@font-face { font-family:'Trip Display'; src:local('SFProDisplay-Semibold'),local('SF Pro Display Semibold'); font-weight:600; font-display:swap; }
+@font-face { font-family:'Trip Display'; src:local('SFProDisplay-Bold'),local('SF Pro Display Bold'); font-weight:700; font-display:swap; }
+@font-face { font-family:'Trip Text'; src:local('SFProText-Medium'),local('SF Pro Text Medium'); font-weight:500; font-display:swap; }
+:root {
+  --font-display:'Trip Display','SF Pro Display',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --font-text:'Trip Text','SF Pro Text',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --surface:rgb(255 255 255 / 10%); --sheet:#1c1c1e; --footer:#2c2c2e;
+  --accent:#ffdd2d; --on-accent:#333; --action:#428bf9; --icon-active:#50a5ff; --secondary:#9299a2;
+  --space-page:16px; --space-card:20px; --space-section:24px; --space-carousel:12px;
+  --radius-card:24px; --radius-button:16px; --radius-small:12px;
+  --motion-state:220ms; --motion-page:240ms;
+  --title-large:600 32px/36px var(--font-display);
+  --title-medium:600 22px/26px var(--font-display);
+  --subtitle-large:700 20px/24px var(--font-display);
+  --body-large:400 18px/22px var(--font-display);
+  --body-small:400 14px/18px var(--font-display);
+  --button-large:400 18px/20px var(--font-display);
+  --button-medium:400 16px/20px var(--font-display);
+  font-family:var(--font-display); color:#fff;
+}
+.primary { font:var(--button-large); background:var(--accent); color:var(--on-accent); }
+.secondary { font:var(--button-medium); background:var(--surface); }
+.section-title h3 { font:var(--subtitle-large); }
+.home-nav small { font-family:var(--font-text); }
+.card, .ticket-card { background:var(--surface); }
+.chip.fast, .hotel-summary .chip.alert, .status-chip { background:linear-gradient(90deg,#ff7406,#ff9606); }
+.chip.evening { background:linear-gradient(90deg,#367be5,#4e3deb); }
+.chip.light { background:linear-gradient(90deg,#0d9855,#0cbc37); }
+
+@font-face { font-family:'Trip Text'; src:local('SFProText-Semibold'),local('SF Pro Text Semibold'); font-weight:600; font-display:swap; }
+/* Explicit weights from the selected Figma instances; no browser heading defaults. */
+.trip-form h2,.confirm-sheet h2,.sheet-title h2,.justify-screen h1,.review-screen h1,.sent-screen h1 { font-weight:700; }
+.details-content h3,.hotel-card h2,.stages h3,.over-sheet h3,.justify-screen main h3,.room-title b,.room-scroll b,.other-rooms b { font-weight:700; }
+.hotel-title h1,.location h3,.rooms h3 { font-weight:600; }
+.home-trips h2,.home-trip-cards h3 { font-weight:600; }

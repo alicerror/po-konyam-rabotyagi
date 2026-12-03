@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="fancy/medium/briefcase">
+<path id="Vector" d="M8.75 4.66667C8.75 3.378 9.79467 2.33333 11.0833 2.33333H11.6667H16.3333H16.9167C18.2054 2.33333 19.25 3.378 19.25 4.66667V6.41667H18.6667C17.5794 6.41667 16.6658 5.67305 16.4068 4.66667H11.5932C11.3341 5.67305 10.4206 6.41667 9.33333 6.41667H8.75V4.66667Z" fill-rule="evenodd" clip-rule="evenodd" fill="#50A5FF"/>
+<path id="Vector_2" d="M25.6667 12.8333H2.33333V23.9167H21C23.5773 23.9167 25.6667 21.8273 25.6667 19.25V12.8333ZM13.4167 14.5833C12.128 14.5833 11.0833 15.628 11.0833 16.9167V17.5H14.5833C15.872 17.5 16.9167 16.4554 16.9167 15.1667V14.5833H13.4167Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_478)"/>
+<path id="Vector_3" d="M2.33333 12.25C2.33333 9.67267 4.42267 7.58333 7 7.58333H25.6667V12.8333H2.33333V12.25Z" fill="#50A5FF"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_478" x1="24.5" y1="24.4708" x2="3.47021" y2="11.9068" gradientUnits="userSpaceOnUse">
+<stop stop-color="#367BE5" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#367BE5" stop-opacity="0.4"/>
+</linearGradient>
+</defs>
+</svg>

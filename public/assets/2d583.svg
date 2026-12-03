@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="fancy/medium/heart-fill">
+<path id="Vector" d="M12.0014 21.7329L3.3315 14.0601C1.05212 12.0429 0.360595 8.77199 1.62846 6.0048C3.49127 1.93912 8.83637 0.977375 11.9996 4.13739C15.1636 0.978364 20.5085 1.94061 22.3714 6.00653C23.639 8.77302 22.9485 12.043 20.6708 14.061L12.0114 21.7329L12.0112 21.7415L12.0064 21.7373L12.0016 21.7416L12.0014 21.7329Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_176)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_176" x1="9.64285" y1="3.69756" x2="19.2977" y2="21.6233" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.8"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>

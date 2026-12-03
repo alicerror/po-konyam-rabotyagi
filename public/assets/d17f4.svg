@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="24px / tuiIconChat">
+<mask id="mask0_0_270" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16">
+<g id="Mask">
+<path id="Mask_2" d="M0 0.66657H12.4444C14.3774 0.66657 15.9444 2.23357 15.9444 4.16657V15.0555L14.1988 13.1821C13.4632 12.3927 12.4327 11.9444 11.3537 11.9444H3.5C1.567 11.9444 0 10.3774 0 8.44437V0.66657ZM3.5 5.72215C3.5 4.43349 4.54467 3.38882 5.83333 3.38882H12.0556C12.0556 4.67748 11.0109 5.72215 9.72222 5.72215H3.5ZM5.83333 7.27771C4.54467 7.27771 3.5 8.32237 3.5 9.61104H6.61111C7.89978 9.61104 8.94444 8.56637 8.94444 7.27771H5.83333Z" fill-rule="evenodd" clip-rule="evenodd" fill="#428BF9"/>
+<path id="Mask_3" opacity="0.3" d="M3.5 9.61101C3.5 8.32235 4.54467 7.27768 5.83333 7.27768H8.94444C8.94444 8.56635 7.89978 9.61101 6.61111 9.61101H3.5Z" fill="#428BF9"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_270)">
+<path id="Color" d="M0 -0.000144958H16V15.9999H0V-0.000144958Z" fill="#428BF9"/>
+</g>
+</g>
+</svg>

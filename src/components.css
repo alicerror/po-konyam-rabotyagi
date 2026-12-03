@@ -1,0 +1,211 @@
+/* Shared component geometry from the trip prototype, 402 × 874. */
+:root { --surface:#191919; --sheet:#1c1c1e; --action:#428bf9; --secondary:#9299a2; }
+.asset-icon { display:block; flex-shrink:0; }
+button { -webkit-tap-highlight-color:transparent; }
+button:focus-visible { outline:2px solid var(--action); outline-offset:3px; }
+.system-statusbar { padding:0; display:block; flex-shrink:0; height:62px; }
+.system-statusbar > b { position:absolute; left:61.75px; top:21px; font-size:17.67px; line-height:24px; font-weight:590; }
+.system-statusbar .dynamic-island { left:153.5px; top:16px; width:95px; height:36.667px; }
+.light-status .home-status-levels { filter:invert(1); }
+.primary { display:flex; align-items:center; justify-content:center; height:56px; min-height:56px; padding:6px 12px; line-height:20px; letter-spacing:.24px; color:#333; font-weight:400; }
+.secondary { height:44px; padding:6px 12px; line-height:20px; letter-spacing:.24px; background:#333; }
+.icon-action { display:flex; padding:0; background:transparent; align-items:center; justify-content:center; flex-shrink:0; }
+.section-title h3 { font-size:20px; line-height:24px; letter-spacing:.54px; font-weight:700; }
+.section-title a { line-height:22px; letter-spacing:.32px; font-weight:500; }
+.section-icon { width:24px; height:24px; display:grid; place-items:center; }
+.section-icon img { transform:scale(1.5); }
+.card { background:var(--surface); flex-shrink:0; }
+.iconbox { flex:0 0 42px; width:42px; height:42px; border-radius:12px; }
+.iconbox.blue { border-radius:24px; }
+.iconbox img { width:auto; height:auto; }
+.trip-search { height:64px; padding:8px 14px 0 8px; grid-template-columns:32px minmax(0,1fr) 28px; gap:12px; }
+.trip-search > button { padding:0; }
+.trip-search > div { height:56px; padding:8px 12px; background:var(--surface); }
+.trip-search b { gap:8px; line-height:22px; letter-spacing:.18px; }
+.trip-search small { line-height:18px; letter-spacing:.32px; }
+.search-more { display:grid; place-items:center; width:28px; height:28px; }
+
+.topbar { height:56px; grid-template-columns:42px 1fr 42px; padding:0 14px 0 4px; }
+.topbar button { padding:0; }
+.topbar b { font-size:18px; line-height:24px; letter-spacing:.24px; }
+.topbar > span { justify-self:end; }
+.screen.scroll-screen { overflow:hidden; }
+.screen-content { height:662px; overflow-y:auto; scrollbar-width:none; padding:24px 16px 0; gap:24px; }
+.scroll-screen:has(> .sticky-action) > .screen-content { height:628px; padding-bottom:24px; }
+.screen-content > * { flex-shrink:0; }
+.ticket-picker { padding:20px; }
+.ticket-picker .ticket-card { margin-top:32px; width:332px; }
+.ticket-card { background:#333; }
+.ticket-card.bundle { padding-top:16px; }
+.ticket-rows { border-radius:24px; }
+.ticket-row { height:68px; grid-template-columns:24px minmax(0,1fr) 98px 24px; gap:8px; padding:0; }
+.ticket-card .ticket-row { padding:0 16px 0 20px; }
+.ticket-row b { font-size:14px; line-height:18px; font-weight:500; letter-spacing:.32px; }
+.ticket-row small { margin:0; font-size:13px; line-height:18px; letter-spacing:.32px; }
+.ticket-row .airports { display:flex; gap:32px; }
+.ticket-row > .asset-icon { width:auto; height:auto; margin-left:4px; }
+.chip { display:flex; align-items:center; gap:4px; line-height:16px; font-size:14px; font-weight:600; padding:4px 8px; white-space:nowrap; }
+.chip.fast { top:-10px; left:16px; background:#ff9500; }
+.flights-card { padding:20px; }
+.flights-card .ticket-rows { margin:12px 0; background:#1c1c1e; }
+.allowance { height:82px; min-height:82px; grid-template-columns:42px minmax(0,1fr) auto; }
+.allowance span { line-height:22px; letter-spacing:.18px; }
+.allowance small, .money small { font-size:14px; line-height:18px; letter-spacing:.32px; }
+.money b { line-height:22px; letter-spacing:.18px; white-space:nowrap; }
+.optional { padding:20px; display:flex; flex-direction:column; gap:20px; }
+.optional .section-title { width:100%; }
+.optional-rows { display:flex; flex-direction:column; gap:12px; width:100%; }
+.optional button { display:flex; width:100%; height:50px; min-height:50px; padding:4px 0; gap:16px; border-radius:24px; }
+.optional button > .iconbox { flex:0 0 42px; }
+.optional button > .optional-copy { flex:1 1 auto; min-width:0; font-size:18px; line-height:22px; letter-spacing:.18px; white-space:nowrap; }
+.optional small { display:block; margin-top:2px; font-size:14px; line-height:18px; letter-spacing:.32px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.optional button > .asset-icon { margin-left:-8px; }
+.sticky-action { height:120px; padding:16px 16px 48px; background:#2c2c2e; }
+.housing-none { width:100%; padding:20px; text-align:left; background:var(--surface); }
+.housing-none > span:not(.iconbox) { min-width:0; white-space:nowrap; font-size:18px; line-height:22px; letter-spacing:.18px; }
+.screen-content > .housing-none { margin-top:-12px; }
+.home-nav > button { background:transparent; padding:0; flex:0 0 80px; height:50px; display:flex; align-items:center; flex-direction:column; justify-content:center; color:var(--secondary); }
+.home-nav > button.active { color:var(--action); }
+.switch { border:0; padding:0; background:transparent; width:52px; height:32px; flex:0 0 52px; border-radius:20px; display:block; }
+.switch.on { background:transparent; }
+.switch img { width:52px; height:32px; }
+.overlay { background:rgba(0,0,0,.56); backdrop-filter:blur(1.9px); }
+.overlay-dismiss { position:absolute; inset:0; background:transparent; cursor:default; }
+.sheet { border-radius:24px 24px 0 0; padding:44px 16px 48px; }
+.grabber { padding:0; border:0; }
+.trip-form h2, .confirm-sheet h2 { font-size:24px; line-height:26px; letter-spacing:-.24px; }
+.city-note { display:flex; justify-content:center; align-items:center; gap:4px; line-height:18px; letter-spacing:.32px; margin:8px 0 20px; }
+.form-field { background:rgba(255,255,255,.1); justify-content:center; padding:8px 12px; }
+.form-field small { line-height:18px; letter-spacing:.32px; }
+.form-field span { letter-spacing:.24px; }
+.trip-form label { height:48px; line-height:22px; letter-spacing:.18px; }
+.trip-form label:first-of-type { margin-top:20px; }
+.trip-form .primary { margin-top:20px; }
+.draft-note { margin-top:8px; font-size:13px; line-height:18px; letter-spacing:.32px; }
+.confirm-sheet { height:322px; padding-top:44px; }
+.confirm-sheet p { line-height:20px; letter-spacing:.32px; margin:16px 0 24px; }
+.confirm-sheet .primary { margin:0 0 12px; }
+.link-btn { height:56px; line-height:24px; font-size:18px; letter-spacing:.24px; }
+.ticket-details-screen .system-statusbar { height:70px; }
+.details-content { padding:24px 16px; }
+.details-content > h3 { font-size:20px; line-height:24px; letter-spacing:.54px; margin-bottom:24px; }
+.details-content .ticket-card { background:#1c1c1e; margin-bottom:24px; }
+.bag-row { height:60px; margin:0 4px 24px; line-height:22px; letter-spacing:.18px; }
+.bag-row small { line-height:18px; letter-spacing:.32px; }
+.review-screen { overflow:hidden; padding:0; }
+.review-screen main { height:636px; padding:24px 16px; overflow-y:auto; scrollbar-width:none; }
+.review-screen h1 { font-size:24px; line-height:26px; letter-spacing:-.24px; margin:0 0 24px; }
+.review-screen:has(.hotel-summary) h1 { font-size:28px; line-height:32px; letter-spacing:.24px; }
+.review-screen main > .card { margin-bottom:24px; }
+.review-screen .housing-none + .allowance { margin-top:-12px; }
+.review-screen:not(.review-lux) > .sticky-action, .sent-standard > .sticky-action { background:#000; }
+.review-lux main { height:628px; padding-top:24px; }
+.hotel-summary { padding:4px 20px 20px; }
+.hotel-summary > .section-title { margin:0 -20px; padding:16px 20px; border-bottom:1px solid #ffffff1a; }
+.hotel-meta { margin:20px 0; font-size:18px; line-height:22px; letter-spacing:.18px; }
+.hotel-meta > span:last-child { font-size:14px; line-height:18px; letter-spacing:.32px; }
+.hotel-meta a, .hotel-meta small { margin:0; font-size:13px; line-height:18px; }
+.room-title { font-size:18px; line-height:22px; letter-spacing:.18px; margin-bottom:12px; }
+.hotel-summary > img { display:block; width:330px; height:148px; object-fit:cover; border-radius:12px; }
+.hotel-summary .chip.alert { top:176px; left:13px; background:#ff9500; }
+.sent-screen { padding:0; }
+.sent-screen .close { display:flex; align-items:center; margin:0; padding:0 16px; height:56px; font-size:18px; line-height:24px; letter-spacing:.24px; }
+.sent-screen main { height:670px; padding:24px 16px; overflow-y:auto; scrollbar-width:none; }
+.sent-screen h1 { font-size:24px; line-height:26px; letter-spacing:-.24px; margin:0 0 20px; }
+.sent-standard h1, .sent-lux h1 { font-size:28px; line-height:32px; letter-spacing:.24px; margin-bottom:12px; }
+.status-chip { background:#ff9500; font-size:14px; font-weight:600; line-height:16px; letter-spacing:.32px; }
+.stages { margin-top:24px; padding:20px; }
+.stages h3 { font-size:18px; line-height:22px; letter-spacing:.18px; margin-bottom:20px; }
+.stage { min-height:50px; gap:16px; }
+.stage + .stage { margin-top:12px; }
+.stage .iconbox { background:#ffffff1a; border-radius:24px; }
+.stage > span:last-child { font-size:18px; line-height:22px; letter-spacing:.18px; min-width:0; }
+.stage small { font-size:14px; line-height:18px; letter-spacing:.32px; }
+.manager { display:flex; gap:8px; align-items:center; color:var(--action); }
+.manager img { width:18px; height:18px; border-radius:50%; }
+.notify { min-height:60px; margin:24px 4px 0; gap:8px; font-size:18px; line-height:22px; letter-spacing:.18px; }
+.notify small { font-size:14px; line-height:18px; letter-spacing:.32px; }
+.sent-lux .system-statusbar { height:70px; }
+.sent-lux main { height:748px; padding-top:24px; }
+.sent-lux .sent-copy { font-size:16px; line-height:18px; letter-spacing:.32px; margin:20px 0 32px; }
+.sent-lux .stages { margin:0; }
+.timeline-toggle { background:transparent; width:100%; padding:0; display:flex; align-items:center; justify-content:space-between; font-size:20px; line-height:24px; font-weight:700; letter-spacing:.54px; text-align:left; }
+.timeline-toggle img { transform:rotate(-90deg); }
+.timeline-toggle[aria-expanded=false] img { transform:rotate(90deg); }
+.approval-timeline { position:relative; margin-top:24px; padding-left:36px; }
+.timeline-track { position:absolute; left:0; top:0; }
+.timeline-entry { min-height:102px; padding-top:14px; }
+.timeline-entry.sent-entry { min-height:64px; padding-top:8px; color:#b8b8b8; }
+.timeline-entry b { display:block; font-size:16px; line-height:20px; font-weight:600; }
+.timeline-entry small { display:block; font-size:13px; line-height:18px; color:#b8b8b8; }
+.timeline-person { display:flex; align-items:center; gap:12px; margin-top:12px; font-size:14px; line-height:18px; }
+.timeline-person > img, .avatar-placeholder { width:32px; height:32px; border-radius:50%; flex-shrink:0; }
+.avatar-placeholder { background:#333; display:grid; place-items:center; color:#b8b8b8; }
+.timeline-person > span:nth-child(2) { flex:1; min-width:0; }
+.timeline-person small { font-size:12px; line-height:16px; white-space:nowrap; }
+.timeline-chat { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:#428bf926; flex-shrink:0; }
+.hotels-screen { background:#1c1c1e; }
+.hotels-screen .trip-search { background:#1c1c1e; }
+.hotels-screen .trip-search > div { background:#333; }
+.filters { height:70px; padding:20px 12px 18px; gap:8px; background:#1c1c1e; overflow-x:auto; scrollbar-width:none; }
+.filters button { flex-shrink:0; font-size:14px; line-height:20px; height:32px; gap:12px; }
+.filters button:first-child { width:32px; background:#333; }
+.filter-caret { border-top:4px solid #fff; border-left:4px solid transparent; border-right:4px solid transparent; }
+.map { height:240px; }
+.map > span { left:148px; top:106px; gap:4px; font-size:14px; line-height:20px; }
+.hotel-list { top:403px; height:471px; padding:44px 16px 32px; border-radius:20px 20px 0 0; scrollbar-width:none; }
+.hotel-list::before { top:16px; }
+.hotel-card { display:block; height:296px; margin:0 0 20px; }
+.hotel-card > img:not(.asset-icon) { display:block; width:370px; height:208px; object-fit:cover; border-radius:24px; }
+.hotel-card > .asset-icon { position:absolute; z-index:2; top:20px; right:20px; width:auto; height:auto; }
+.hotel-card > span { top:12px; left:12px; font-size:14px; line-height:16px; padding:4px 8px; }
+.hotel-card > div { padding:20px; font-size:16px; line-height:20px; letter-spacing:.32px; }
+.hotel-card h2 { font-size:20px; line-height:24px; letter-spacing:.54px; margin-bottom:8px; white-space:nowrap; }
+.hotel-card div b { font-size:14px; line-height:16px; padding:2px 4px; }
+.hotel-detail { scrollbar-width:none; }
+.hotel-cover { height:304px; }
+.hotel-cover > img { height:346px; object-fit:cover; }
+.hotel-cover > button { left:16px; top:78px; font-size:18px; line-height:24px; padding:0; }
+.cover-actions { right:14px; gap:12px; }
+.cover-actions .iconbox { background:#ffffff1a; }
+.dots { left:153px; bottom:24px; }
+.hotel-detail main { position:relative; background:#000; border-radius:20px 20px 0 0; padding:20px 16px 32px; }
+.hotel-title h1 { font-size:32px; line-height:36px; letter-spacing:.24px; font-weight:600; }
+.hotel-title > span { font-size:14px; line-height:16px; padding:4px 8px; }
+.tags { margin:20px -4px; overflow-x:auto; scrollbar-width:none; }
+.tags span { font-size:14px; line-height:20px; padding:6px 12px; }
+.location { padding:16px 20px; }
+.location h3, .rooms h3 { font-size:22px; line-height:26px; letter-spacing:-.24px; font-weight:600; }
+.location p { margin:8px 0 20px; font-size:16px; line-height:20px; letter-spacing:.38px; }
+.location > img { display:block; border-radius:12px; }
+.location ul { margin:20px 0 0; padding:0; }
+.location li { display:flex; align-items:center; gap:8px; margin:12px 0 0; font-size:18px; line-height:22px; white-space:nowrap; }
+.location li small { font-size:13px; }
+.rooms { padding:20px; }
+.room-scroll { margin-top:20px; gap:20px; overflow-x:auto; scrollbar-width:none; }
+.room-photo { display:block; position:relative; width:224px; height:148px; overflow:hidden; border-radius:12px; }
+.room-scroll .room-photo img, .other-rooms .room-photo img { position:absolute; top:-85.1%; left:0; width:224px; height:215%; border-radius:0; object-fit:fill; }
+.room-scroll b, .other-rooms b { font-size:18px; line-height:22px; letter-spacing:.18px; margin-top:12px; }
+.room-scroll small, .other-rooms small { margin:0; font-size:14px; line-height:18px; letter-spacing:.32px; white-space:nowrap; }
+.over-sheet { height:588px; padding:44px 20px 48px; }
+.sheet-title h2 { font-size:24px; line-height:26px; letter-spacing:-.24px; }
+.sheet-title a { font-size:16px; line-height:22px; }
+.over-sheet > p { margin:12px 0 24px; line-height:18px; font-size:16px; letter-spacing:.32px; }
+.over-sheet h3 { font-size:18px; line-height:24px; }
+.over-sheet .other-rooms { margin:20px 0 32px; overflow-x:auto; scrollbar-width:none; }
+.over-sheet .link-btn { margin-top:12px; }
+.justify-backdrop { position:absolute; inset:0; background:linear-gradient(#0009,#0009),url('/assets/375d5.png') center top / 402px auto; filter:blur(2px); }
+.justify-panel { position:absolute; top:62px; bottom:0; width:100%; background:#1c1c1e; border-radius:20px 20px 0 0; padding-top:8px; }
+.justify-header { padding:0 16px; }
+.justify-header button { font-size:18px; line-height:24px; padding:0; }
+.justify-header b { font-size:18px; line-height:24px; }
+.justify-screen main { padding:24px 16px; height:628px; overflow-y:auto; }
+.justify-screen h1 { font-size:24px; line-height:26px; letter-spacing:-.24px; }
+.justify-screen main > p { font-size:16px; line-height:18px; letter-spacing:.32px; margin:12px 0 24px; }
+.lux-image { display:block; height:148px; border-radius:12px; }
+.justify-screen main h3 { margin-top:12px; font-size:18px; line-height:22px; letter-spacing:.18px; }
+.justify-screen main > small { font-size:14px; line-height:18px; letter-spacing:.32px; }
+.comment { padding:20px; border-radius:12px; background:#333; }
+.comment > small { font-size:14px; line-height:18px; }
+.comment textarea { height:60px; display:block; padding:0 16px 0 0; line-height:20px; letter-spacing:.38px; }
+.comment > .asset-icon { position:absolute; right:20px; bottom:20px; }

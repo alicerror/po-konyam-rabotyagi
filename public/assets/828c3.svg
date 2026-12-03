@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="fancy/medium/doc-user">
+<path id="Vector" opacity="0.4" d="M14 1V7H20L14 1Z" fill="#367BE5"/>
+<path id="Vector_2" d="M14 1H4V20C4 21.6569 5.34315 23 7 23H10V20.6667C10 18.8258 11.4924 17.3334 13.3333 17.3334H16.6667C18.5076 17.3334 20 18.8258 20 20.6667V7H14V1ZM17.6668 12.5697C17.6668 11.1505 16.5162 10 15.097 10H12.3334V13.7576C12.3334 15.2303 13.5273 16.4242 15.0001 16.4242C16.4729 16.4242 17.6668 15.2303 17.6668 13.7576V12.5697Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_210)"/>
+<path id="Vector_3" opacity="0.4" d="M20 23V20.6667C20 18.8258 18.5076 17.3334 16.6667 17.3334H13.3333C11.4924 17.3334 10 18.8258 10 20.6667V23C12 23 18 23 20 23Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint1_linear_0_210)"/>
+<path id="Vector_4" opacity="0.05" d="M17.2696 11.1965C16.9048 11.6843 16.3227 12 15.6668 12H15.379C14.2493 12 13.3335 12.9158 13.3335 14.0454V15.8394C13.79 16.2053 14.3695 16.4242 15.0002 16.4242C16.4729 16.4242 17.6668 15.2303 17.6668 13.7576V12.5697C17.6668 12.0647 17.5212 11.5937 17.2696 11.1965Z" fill-rule="evenodd" clip-rule="evenodd" fill="#367BE5"/>
+<path id="Vector_5" opacity="0.4" d="M17.2696 11.1965C16.8141 10.4774 16.0114 10 15.0971 10H12.3335V13.7576C12.3335 14.5997 12.7239 15.3507 13.3335 15.8394V14.0455C13.3335 12.9158 14.2493 12 15.379 12H15.6668C16.3227 12 16.9048 11.6843 17.2696 11.1965Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint2_linear_0_210)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_210" x1="8.1656" y1="7.42727" x2="22.884" y2="16.7259" gradientUnits="userSpaceOnUse">
+<stop stop-color="#367BE5"/>
+<stop offset="1" stop-color="#367BE5" stop-opacity="0.7"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_210" x1="12.5" y1="24.1667" x2="23.9399" y2="8.55517" gradientUnits="userSpaceOnUse">
+<stop stop-color="#367BE5" stop-opacity="0.7"/>
+<stop offset="1" stop-color="#367BE5" stop-opacity="0.95"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_210" x1="15.5745" y1="10" x2="14.775" y2="16.4515" gradientUnits="userSpaceOnUse">
+<stop stop-color="#367BE5"/>
+<stop offset="1" stop-color="#367BE5" stop-opacity="0.5"/>
+</linearGradient>
+</defs>
+</svg>

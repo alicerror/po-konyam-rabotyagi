@@ -1,0 +1,10 @@
+node_modules/
+.local-node/
+dist/
+output/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+home-island-preview.jpg
