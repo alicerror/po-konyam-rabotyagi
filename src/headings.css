@@ -1,0 +1,28 @@
+/* Full text roles from DESIGN-GUIDE §4 and the selected Figma instances.
+   Line heights are proportional; Figma tracking is explicitly in px.
+   Keep this after screen styles so partial overrides cannot split a role. */
+.hero-copy h1 { font:700 30px/1.266667 var(--font-display); letter-spacing:.72px; }
+.trip-form h2,.confirm-sheet h2,.sheet-title h2,.justify-screen h1,
+.review-screen h1,.sent-screen h1,.documents-panel h1,.hotel-filter-sheet h2 {
+  font:var(--title-form); letter-spacing:var(--title-form-tracking);
+}
+.review-screen:has(.hotel-summary) h1,.sent-standard h1,.sent-lux h1 {
+  font:var(--title-result); letter-spacing:var(--title-result-tracking);
+}
+.hotel-title h1 { font:var(--title-large); letter-spacing:var(--title-large-tracking); }
+.location h3,.rooms h3,.document-viewer-content h2 {
+  font:var(--title-medium); letter-spacing:var(--title-medium-tracking);
+}
+.section-title h3,.details-content > h3,.hotel-card h2,.documents-card h2,.timeline-toggle {
+  font:var(--subtitle-large); letter-spacing:var(--subtitle-large-tracking);
+}
+.stages h3,.justify-screen main h3,.room-title b,.room-scroll b,.other-rooms b {
+  font:var(--title-small); letter-spacing:var(--title-small-tracking);
+}
+.documents-accounting h3 { font:600 18px/1.222222 var(--font-display); letter-spacing:var(--title-small-tracking); }
+/* Local instance overrides: retain the authored size and line-height. */
+.over-sheet h3 { font:700 18px/1.333333 var(--font-display); letter-spacing:var(--title-small-tracking); }
+.home-trips h2,.home-trip-cards h3 { font:600 18px/1.333333 var(--font-display); letter-spacing:.32px; }
+@media(max-width:374px) {
+  .hotel-title h1 { font-size:28px; line-height:1.142857; }
+}

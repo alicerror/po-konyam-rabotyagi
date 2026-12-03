@@ -5,6 +5,7 @@ import './styles.css';
 import './components.css';
 import './tokens.css';
 import './interactions.css';
+import './headings.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

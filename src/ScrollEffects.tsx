@@ -1,12 +1,33 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useSheetCorners } from './useSheetCorners';
 
 export function Toast({ message, dismiss }: { message: string; dismiss: () => void }) {
+  const toast = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const element = toast.current, shell = element?.closest('.app-shell');
+    if (!element || !shell) return;
+    const footers = Array.from(shell.querySelectorAll<HTMLElement>('.sticky-action, .bottom-nav'));
+    const place = () => {
+      const bounds = shell.getBoundingClientRect();
+      const scale = bounds.width / (shell as HTMLElement).offsetWidth;
+      const bottom = bounds.bottom;
+      const clearance = footers.filter(footer => !footer.closest('[inert]') && footer.getBoundingClientRect().height > 0)
+        .map(footer => (bottom - footer.getBoundingClientRect().top) / scale + 12);
+      element.style.bottom = `${Math.max(32, ...clearance)}px`;
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(shell);
+    footers.forEach(footer => observer.observe(footer));
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => { const timer = window.setTimeout(dismiss, 3200); return () => window.clearTimeout(timer); }, [message, dismiss]);
-  return <div className="toast" role="status" aria-live="polite"><span>{message}</span></div>;
+  return <div ref={toast} className="toast" role="status" aria-live="polite"><span>{message}</span></div>;
 }
 
 export function ScrollEffects({ screen, children, leaving = false }: { screen: string; children: React.ReactNode; leaving?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
+  useSheetCorners(root);
   const positions = useRef(new Map<string, [number, number]>());
   const [edge, setEdge] = useState({ top: 0, strength: 0 });
   const cursor = useRef<HTMLDivElement>(null);
@@ -21,17 +42,20 @@ export function ScrollEffects({ screen, children, leaving = false }: { screen: s
     });
   }, [screen]);
   return <div ref={root} className="app-shell" data-screen={screen} data-leaving={leaving || undefined} onPointerMove={event => {
-    if (cursor.current && root.current) {
+    if (cursor.current && root.current && event.pointerType === 'mouse') {
       const bounds = root.current.getBoundingClientRect();
-      cursor.current.style.left = `${event.clientX - bounds.left}px`;
-      cursor.current.style.top = `${event.clientY - bounds.top}px`;
+      const scale = bounds.width / root.current.offsetWidth;
+      cursor.current.style.left = `${(event.clientX - bounds.left) / scale}px`;
+      cursor.current.style.top = `${(event.clientY - bounds.top) / scale}px`;
       cursor.current.style.visibility = 'visible';
     }
   }} onPointerLeave={() => { if (cursor.current) cursor.current.style.visibility = 'hidden'; }} onPointerDown={() => setTap(value => value + 1)} onScrollCapture={event => {
     const element = event.target as HTMLElement;
     if (element.dataset.scrollKey) positions.current.set(element.dataset.scrollKey, [element.scrollLeft, element.scrollTop]);
+    if (element.dataset.localEdge) return;
     if (element.scrollHeight > element.clientHeight + 1 && root.current) {
-      setEdge({ top: Math.max(0, element.getBoundingClientRect().top - root.current.getBoundingClientRect().top), strength: Math.min(1, element.scrollTop / 56) });
+      const bounds = root.current.getBoundingClientRect();
+      setEdge({ top: Math.max(0, (element.getBoundingClientRect().top - bounds.top) / (bounds.width / root.current.offsetWidth)), strength: Math.min(1, element.scrollTop / 56) });
     }
   }}>{children}<div className={`scroll-edge ${edge.strength > 0 ? 'visible' : ''}`} style={{ top: edge.top, opacity: edge.strength * .6 }} aria-hidden="true" /><div ref={cursor} className="tap-cursor" aria-hidden="true"><span key={tap} className={tap ? 'tap-bounce' : ''} /></div></div>;
 }

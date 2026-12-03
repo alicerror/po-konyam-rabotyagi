@@ -70,7 +70,7 @@ h1,h2,h3,p { margin: 0; }
 .home-grid b { font-size:16px; line-height:20px; letter-spacing:.32px; font-weight:600; position:relative; z-index:2; color:#fff; }
 .home-grid img { position:absolute; width:208px; height:208px; object-fit:cover; left:9px; top:48px; transform:scaleX(-1); }
 .home-grid article:nth-child(2) img { left:14px; top:31px; transform:none; }
-.home-new-badge { position:absolute; left:313px; top:16px; background:#428bf9; border-radius:100px; padding:4px 8px 8px; font-style:normal; font-size:13px; line-height:18px; font-weight:600; letter-spacing:-.08px; transform:rotate(4deg); z-index:3; color:#fff; }
+.home-new-badge { position:absolute; left:313px; top:16px; background:#428bf9; border-radius:100px; padding:4px 8px; font-style:normal; font-size:13px; line-height:18px; font-weight:600; letter-spacing:-.08px; transform:rotate(4deg); z-index:3; color:#fff; }
 .home-services { display:grid; grid-template-columns:repeat(4,83px); gap:12px; margin:12px 0 0 -2px; height:106px; }
 .home-services > span { text-align:center; }
 .home-services i { display:block; width:82px; height:82px; margin:auto; background:#1c1c1e; border-radius:16px; overflow:hidden; }
@@ -96,7 +96,7 @@ h1,h2,h3,p { margin: 0; }
 .bottom-nav .active { color:#428bf9; }
 .bottom-nav i { position:absolute; background:#f52222; color:#fff; border-radius:50%; width:18px; height:18px; font-size:11px; text-align:center; line-height:18px; top:-4px; right:16px; font-style:normal; }
 .overlay { position:absolute; inset:0; z-index:30; background:rgba(0,0,0,.58); backdrop-filter:blur(4px); display:flex; align-items:flex-end; }
-.sheet { width:100%; background:#1c1c1e; border-radius:28px 28px 0 0; padding:44px 16px 50px; position:relative; }
+.sheet { width:100%; background:#1c1c1e; border-radius:24px 24px 0 0; padding:44px 16px 50px; position:relative; }
 .grabber { width:32px; height:4px; background:#717174; border-radius:4px; position:absolute; top:16px; left:185px; }
 .trip-form { height:502px; text-align:center; padding-top:44px; }
 .trip-form h2, .confirm-sheet h2 { font-size:24px; line-height:30px; }
@@ -211,7 +211,7 @@ h1,h2,h3,p { margin: 0; }
 .map > img { width:100%; height:100%; object-fit:cover; }
 .map > span { position:absolute; left:143px; top:106px; background:#000; padding:8px 12px; border-radius:18px; display:flex; align-items:center; gap:4px; font-weight:700; }
 .map > span svg { width:20px; }
-.hotel-list { background:#000; border-radius:30px 30px 0 0; padding:28px 16px 80px; position:absolute; top:405px; left:0; right:0; height:500px; overflow:auto; }
+.hotel-list { background:#000; border-radius:24px 24px 0 0; padding:28px 16px 80px; position:absolute; top:405px; left:0; right:0; height:500px; overflow:auto; }
 .hotel-list::before { content:""; width:32px; height:4px; border-radius:3px; background:#757579; position:absolute; top:14px; left:185px; }
 .hotel-card { width:100%; height:298px; border-radius:24px; background:#1c1c1e; overflow:hidden; text-align:left; margin:14px 0; position:relative; padding:0; }
 .hotel-card > img { width:100%; height:210px; object-fit:cover; }
