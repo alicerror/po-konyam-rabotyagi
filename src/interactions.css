@@ -171,10 +171,10 @@
 @keyframes toast-out { to { opacity:0; transform:translateY(8px); } }
 
 /* Map, label and pin recede together as the hotel sheet moves upward. */
-.hotel-browser-scroll { --map-progress:0; }
+.hotel-browser-scroll { --map-progress:0; overflow-x:hidden; }
 .hotel-browser-scroll .map {
   transform-origin:50% 0;
-  transform:translateY(calc(var(--map-progress) * -48px)) scale(calc(1.07 - var(--map-progress) * .07));
+  transform:translateY(calc(var(--map-progress) * -48px));
   will-change:transform;
 }
 .hotel-browser-scroll .map::after {
@@ -184,3 +184,7 @@
 @media (prefers-reduced-motion:reduce) {
   .hotel-browser-scroll .map { transform:none; will-change:auto; }
 }
+
+.hotel-browser-scroll .map > img { transform:scale(calc(1.07 - var(--map-progress) * .07)); transform-origin:50% 0; will-change:transform; }
+.hotel-browser-scroll .map > span { transform:scale(calc(1 - var(--map-progress) * .07)); }
+@media (prefers-reduced-motion:reduce) { .hotel-browser-scroll .map > img,.hotel-browser-scroll .map > span { transform:none; will-change:auto; } }
