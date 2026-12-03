@@ -62,7 +62,7 @@ function PrimaryButton({ children, onClick, className = '', disabled = false }: 
 }
 
 function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
-  return <button type="button" role="switch" aria-checked={checked} aria-label={label} className={`switch ${checked ? 'on' : ''}`} onClick={() => onChange(!checked)}><AssetIcon file={checked ? '5f612.svg' : '4ea42.svg'} /></button>;
+  return <button type="button" role="switch" aria-checked={checked} aria-label={label} className={`switch ${checked ? 'on' : ''}`} onClick={() => onChange(!checked)}><i className="switch-track" aria-hidden="true"><i className="switch-thumb" /></i></button>;
 }
 
 function IconBox({ children, blue = false }: { children: React.ReactNode; blue?: boolean }) {

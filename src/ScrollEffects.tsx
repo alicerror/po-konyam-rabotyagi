@@ -32,6 +32,20 @@ export function ScrollEffects({ screen, children, leaving = false }: { screen: s
   const [edge, setEdge] = useState({ top: 0, strength: 0 });
   const cursor = useRef<HTMLDivElement>(null);
   const [tap, setTap] = useState(0);
+  const previousScreen = useRef(screen);
+  useLayoutEffect(() => {
+    const changed = previousScreen.current !== screen;
+    previousScreen.current = screen;
+    if (!changed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Modal sheets retain their own slide animation; animate only full pages.
+    if (['newTrip','ticketsOnly','housingReminder','overLimit','justify'].includes(screen)) return;
+    const page = root.current?.querySelector<HTMLElement>(':scope > .screen');
+    const animation = page?.animate([{ opacity: .25 }, { opacity: 1 }], {
+      duration: 280, easing: 'cubic-bezier(.2,.65,.3,1)',
+    });
+    return () => animation?.cancel();
+  }, [screen]);
+
   useLayoutEffect(() => {
     setEdge({ top: 0, strength: 0 });
     root.current?.querySelectorAll<HTMLElement>('[data-scroll], .screen-content, .review-screen main, .sent-screen main, .justify-screen main, .home-scroll, .hotel-detail, .sheet, .room-scroll, .other-rooms, .home-trip-cards, .filters').forEach((element, index) => {

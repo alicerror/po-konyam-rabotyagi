@@ -188,3 +188,10 @@
 .hotel-browser-scroll .map > img { transform:scale(calc(1.07 - var(--map-progress) * .07)); transform-origin:50% 0; will-change:transform; }
 .hotel-browser-scroll .map > span { transform:scale(calc(1 - var(--map-progress) * .07)); }
 @media (prefers-reduced-motion:reduce) { .hotel-browser-scroll .map > img,.hotel-browser-scroll .map > span { transform:none; will-change:auto; } }
+
+/* Continuous thumb movement preserves its position even on rapid reversals. */
+.switch .switch-track { display:block; position:relative; width:52px; height:32px; border-radius:20px; background:rgb(255 255 255 / .1); transition:background-color 240ms ease; }
+.switch .switch-thumb { display:block; position:absolute; left:2px; top:2px; width:28px; height:28px; border-radius:50%; background:white; box-shadow:0 1px 2px rgb(23 36 41 / .12); transform:translateX(0); transition:transform 360ms cubic-bezier(.22,1.16,.36,1); }
+.switch.on .switch-track { background:#50a5ff; }
+.switch.on .switch-thumb { transform:translateX(20px); }
+@media (prefers-reduced-motion:reduce) { .switch .switch-track,.switch .switch-thumb { transition:none; } }
