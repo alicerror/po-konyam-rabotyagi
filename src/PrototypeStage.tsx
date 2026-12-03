@@ -12,23 +12,28 @@ function Horse() {
 }
 
 function WorkersField() {
-  // New routes on each visit; stable during interactions with the prototype.
-  const [routes] = useState(() => Array.from({length:6}, (_,i) => ({
-    '--x0': `${12 + Math.random()*18}%`, '--x1': `${52 + Math.random()*20}%`,
-    '--x2': `${28 + Math.random()*25}%`, '--y0': `${16 + (i%3)*15}%`,
-    '--y1': `${20 + (i%3)*15 + Math.random()*7}%`, '--y2': `${13 + (i%3)*15}%`,
-    '--duration': `${58 + Math.random()*30}s`, '--delay': `${-Math.random()*60}s`,
-  } as CSSProperties)));
+  // Irregular positions persist through prototype interactions; refresh makes a new field.
+  const [routes] = useState(() => Array.from({length:6}, () => {
+    const x0=8+Math.random()*56, x1=8+Math.random()*56, x2=8+Math.random()*56;
+    return {
+      '--x0': `${x0}%`, '--x1': `${x1}%`, '--x2': `${x2}%`,
+      '--face0': x1>=x0?1:-1, '--face1': x2>=x1?1:-1, '--face2': x0>=x2?1:-1,
+      '--y0': `${25 + Math.random()*50}%`, '--y1': `${25 + Math.random()*50}%`, '--y2': `${25 + Math.random()*50}%`,
+      '--duration': `${64 + Math.random()*40}s`, '--delay': `${-Math.random()*80}s`,
+    } as CSSProperties;
+  }));
+  const [scenes] = useState(() => {
+    const slots = [
+      {side:0,x:10,y:28},{side:0,x:54,y:45},{side:0,x:16,y:73},{side:0,x:58,y:66},
+      {side:1,x:18,y:26},{side:1,x:53,y:48},{side:1,x:12,y:64},{side:1,x:55,y:78},
+    ];
+    for (let i=slots.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [slots[i],slots[j]]=[slots[j],slots[i]]; }
+    return ['employer','employer','carriage','plough','hay-rest'].map((kind,i)=>({kind,...slots[i],
+      style:{left:`${slots[i].x + Math.random()*6-3}%`,top:`${slots[i].y + Math.random()*6-3}%`} as CSSProperties}));
+  });
   return <>{[0,1].map(side=><div className={`field-side field-side-${side}`} key={side}>
     {[0,1,2].map(i=><div className="worker-wanderer" key={i} style={routes[side*3+i]}><div className="worker-facing"><div className="worker-rider" /></div></div>)}
-    <div className={`field-vignette employer employer-${side}`}><div className="vignette-art" /></div>
-    {side===0 ? <>
-      <div className="field-vignette carriage"><div className="vignette-art" /></div>
-      <div className="field-furrows" />
-    </> : <>
-      <div className="field-vignette plough"><div className="vignette-art" /></div>
-      <div className="field-vignette hay-rest"><div className="vignette-art" /></div>
-    </>}
+    {scenes.filter(scene=>scene.side===side).map((scene,i)=><div key={i} className={`field-vignette ${scene.kind}`} style={scene.style}><div className="vignette-art" /></div>)}
   </div>)}</>;
 }
 
@@ -41,7 +46,7 @@ export function PrototypeStage({children}: {children: ReactNode}) {
   return <div className={`prototype-stage stage-${scene}${paused?' stage-paused':''}`} style={{'--phone-scale':scale} as CSSProperties}>
     <div className="stage-scenery" aria-hidden="true">
         <div className="field-haze" />
-        {Array.from({length:scene==='workers'?100:65},(_,i)=><svg key={i} className="field-wheat" viewBox="0 0 20 64" style={{left:`${(i*37)%100}%`,bottom:`${3+(i*13)%(scene==='workers'?77:42)}%`,height:`${20+(i*7)%45}px`,animationDelay:`-${i%8}s`,opacity:.08+(i%4)*.025}}><path d="M10 64V8M10 42L3 35M10 35L17 28M10 28L3 21M10 21L16 14M10 14L7 7" fill="none" stroke="currentColor" strokeWidth="2" /></svg>)}
+        {Array.from({length:65},(_,i)=><svg key={i} className="field-wheat" viewBox="0 0 20 64" style={{left:`${(i*37)%100}%`,bottom:`${3+(i*13)%42}%`,height:`${20+(i*7)%45}px`,animationDelay:`-${i%8}s`,opacity:.08+(i%4)*.025}}><path d="M10 64V8M10 42L3 35M10 35L17 28M10 28L3 21M10 21L16 14M10 14L7 7" fill="none" stroke="currentColor" strokeWidth="2" /></svg>)}
         {scene==='field' ? <>{horses.map(i=><div className="field-runner" key={i} style={{'--i':i} as CSSProperties}><Horse /></div>)}
         <div className="field-shepherd"><span /></div>
       </> : <WorkersField />}

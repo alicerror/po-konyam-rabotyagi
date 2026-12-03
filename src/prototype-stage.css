@@ -28,16 +28,16 @@
 .field-side-0 { left:0; } .field-side-1 { right:0; }
 .worker-wanderer { position:absolute; width:68px; height:68px; opacity:.43; filter:saturate(.55); animation:worker-roam var(--duration) linear var(--delay) infinite; }
 .worker-facing { width:100%; height:100%; animation:worker-face var(--duration) steps(1,end) var(--delay) infinite; }
-.worker-rider { width:100%; height:100%; background:url('/assets/stage/wandering-riders.png') 0 0 / 200% 200%; image-rendering:pixelated; animation:island-walk .85s steps(1,end) infinite; }
+.worker-rider { width:100%; height:100%; background:url('/assets/stage/wandering-riders-pixel.png') 0 0 / 200% 200%; image-rendering:pixelated; animation:island-walk .85s steps(1,end) infinite; }
 @keyframes worker-roam {
   0%,8% { left:var(--x0); top:var(--y0); }
   38%,46% { left:var(--x1); top:var(--y1); }
   70%,77% { left:var(--x2); top:var(--y2); }
   100% { left:var(--x0); top:var(--y0); }
 }
-@keyframes worker-face { 0% { transform:scaleX(1); } 42% { transform:scaleX(-1); } 100% { transform:scaleX(1); } }
+@keyframes worker-face { 0%,100% { transform:scaleX(var(--face0)); } 42% { transform:scaleX(var(--face1)); } 74% { transform:scaleX(var(--face2)); } }
 .field-vignette { position:absolute; width:150px; height:150px; opacity:.47; filter:saturate(.5); }
-.vignette-art { width:100%; height:100%; background-image:url('/assets/stage/workers-vignettes.png'); background-size:200% 200%; background-repeat:no-repeat; image-rendering:pixelated; }
+.vignette-art { width:100%; height:100%; background-image:url('/assets/stage/workers-vignettes-pixel.png'); background-size:200% 200%; background-repeat:no-repeat; image-rendering:pixelated; }
 .employer { width:90px; height:90px; top:54%; left:16%; }
 .employer .vignette-art { background-position:0 0; animation:employer-idle 6s ease-in-out infinite; transform-origin:50% 85%; }
 .employer-1 { top:12%; left:65%; transform:scaleX(-1); }
@@ -48,8 +48,8 @@
 .hay-rest { top:76%; left:55%; width:125px; height:125px; }
 .hay-rest .vignette-art { background-position:100% 100%; animation:hay-breathe 6s ease-in-out infinite; transform-origin:bottom; }
 .field-furrows { position:absolute; bottom:6%; left:14%; width:55%; height:40px; opacity:.09; background:repeating-linear-gradient(170deg,transparent 0 11px,#999783 12px 13px,transparent 14px 17px); transform:skewX(-20deg); }
-@keyframes carriage-journey { to { left:58%; top:72%; } }
-@keyframes plough-row { to { left:55%; top:60%; } }
+@keyframes carriage-journey { to { transform:translate(35px,-16px); } }
+@keyframes plough-row { to { transform:translate(28px,12px); } }
 @keyframes cart-rumble { 50% { transform:translateY(-1px) rotate(.3deg); } }
 @keyframes employer-idle { 50% { transform:rotate(-1deg) translateY(-1px); } }
 @keyframes hay-breathe { 50% { transform:scaleY(.99); } }
