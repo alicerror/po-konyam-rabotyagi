@@ -174,7 +174,7 @@
 .hotel-browser-scroll { --map-progress:0; }
 .hotel-browser-scroll .map {
   transform-origin:50% 0;
-  transform:translateY(calc(var(--map-progress) * -48px)) scale(calc(1 - var(--map-progress) * .07));
+  transform:translateY(calc(var(--map-progress) * -48px)) scale(calc(1.07 - var(--map-progress) * .07));
   will-change:transform;
 }
 .hotel-browser-scroll .map::after {

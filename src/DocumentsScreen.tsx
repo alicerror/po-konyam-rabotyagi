@@ -70,8 +70,7 @@ export function DocumentsScreen({ chrome, message, renderSheet }: Props) {
           <h2>Документы к поездке</h2>
           <div className="document-rows">{rows.map(([title, subtitle, icon], index) => <button className="document-row" key={title} onClick={index === 0 ? () => setViewer(true) : unavailable}>
             <span className="document-icon"><DocIcon file={icon} /></span>
-            <span className="document-copy"><span>{title}</span><Caption>{subtitle}</Caption></span>
-            {index === 0 && <span className="document-issued-dot" aria-hidden="true" />}
+            <span className="document-copy"><span className="document-title">{title}{index === 0 && <span className="document-issued-dot" aria-hidden="true" />}</span><Caption>{subtitle}</Caption></span>
             <DocIcon file={index === 0 ? 'f7137.svg' : '4fe93.svg'} />
           </button>)}</div>
         </section>
