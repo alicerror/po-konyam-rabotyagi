@@ -1,3 +1,4 @@
+import { useFlowPreload } from './useFlowPreload';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSheetCorners } from './useSheetCorners';
 import { useMouseScroll } from './useMouseScroll';
@@ -27,11 +28,12 @@ export function Toast({ message, dismiss }: { message: string; dismiss: () => vo
 }
 
 export function ScrollEffects({ screen, children, leaving = false }: { screen: string; children: React.ReactNode; leaving?: boolean }) {
+  useFlowPreload(screen);
   const root = useRef<HTMLDivElement>(null);
   useSheetCorners(root);
   useMouseScroll(root);
   const positions = useRef(new Map<string, [number, number]>());
-  const [edge, setEdge] = useState({ top: 0, strength: 0 });
+  const edge = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const [tap, setTap] = useState(0);
   const previousScreen = useRef(screen);
@@ -49,7 +51,7 @@ export function ScrollEffects({ screen, children, leaving = false }: { screen: s
   }, [screen]);
 
   useLayoutEffect(() => {
-    setEdge({ top: 0, strength: 0 });
+    if (edge.current) { edge.current.style.top = '0px'; edge.current.style.opacity = '0'; }
     root.current?.querySelectorAll<HTMLElement>('[data-scroll], .screen-content, .review-screen main, .sent-screen main, .justify-screen main, .home-scroll, .hotel-detail, .sheet, .room-scroll, .other-rooms, .home-trip-cards, .filters').forEach((element, index) => {
       const key = `${screen}:${element.dataset.scroll || element.className || element.tagName}:${index}`;
       element.dataset.scrollKey = key;
@@ -71,7 +73,10 @@ export function ScrollEffects({ screen, children, leaving = false }: { screen: s
     if (element.dataset.localEdge) return;
     if (element.scrollHeight > element.clientHeight + 1 && root.current) {
       const bounds = root.current.getBoundingClientRect();
-      setEdge({ top: Math.max(0, (element.getBoundingClientRect().top - bounds.top) / (bounds.width / root.current.offsetWidth)), strength: Math.min(1, element.scrollTop / 56) });
+      if (edge.current) {
+        edge.current.style.top = `${Math.max(0, (element.getBoundingClientRect().top - bounds.top) / (bounds.width / root.current.offsetWidth))}px`;
+        edge.current.style.opacity = String(Math.min(1, element.scrollTop / 56) * .6);
+      }
     }
-  }}>{children}<div className={`scroll-edge ${edge.strength > 0 ? 'visible' : ''}`} style={{ top: edge.top, opacity: edge.strength * .6 }} aria-hidden="true" /><div ref={cursor} className="tap-cursor" aria-hidden="true"><span key={tap} className={tap ? 'tap-bounce' : ''} /></div></div>;
+  }}>{children}<div ref={edge} className="scroll-edge" style={{ top: 0, opacity: 0 }} aria-hidden="true" /><div ref={cursor} className="tap-cursor" aria-hidden="true"><span key={tap} className={tap ? 'tap-bounce' : ''} /></div></div>;
 }
