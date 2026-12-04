@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSheetCorners } from './useSheetCorners';
+import { useMouseScroll } from './useMouseScroll';
 
 export function Toast({ message, dismiss }: { message: string; dismiss: () => void }) {
   const toast = useRef<HTMLDivElement>(null);
@@ -28,6 +29,7 @@ export function Toast({ message, dismiss }: { message: string; dismiss: () => vo
 export function ScrollEffects({ screen, children, leaving = false }: { screen: string; children: React.ReactNode; leaving?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   useSheetCorners(root);
+  useMouseScroll(root);
   const positions = useRef(new Map<string, [number, number]>());
   const [edge, setEdge] = useState({ top: 0, strength: 0 });
   const cursor = useRef<HTMLDivElement>(null);

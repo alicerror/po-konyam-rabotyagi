@@ -53,19 +53,19 @@
 .ticket-back { transform:rotateX(180deg); background:#eeeae2; }
 .ticket-face::after { content:''; position:absolute; inset:0; background-image:linear-gradient(180deg,transparent 65%,#5c49353d),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23887766' filter='url(%23n)' opacity='.16' d='M0 0h160v160H0z'/%3E%3C/svg%3E"); opacity:.65; }
 .ticket-half-bottom .ticket-front::after { background-image:linear-gradient(180deg,#59432c66,transparent 45%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.16' d='M0 0h160v160H0z'/%3E%3C/svg%3E"); }
-.ticket-paper.is-ready { animation:ticket-present 1800ms 180ms both; }
-.ticket-paper.is-ready .ticket-fold-art { visibility:visible; animation:ticket-art-hide 1800ms 180ms both; }
-.ticket-paper.is-ready .ticket-half-bottom { animation:ticket-unfold 1800ms 180ms both; }
-.ticket-paper.is-ready .ticket-face::after { animation:ticket-paper-light 1800ms 180ms both; }
-.ticket-paper.is-ready .ticket-document-preview { animation:ticket-image-reveal 1800ms 180ms both; }
+.ticket-paper.is-ready { animation:ticket-present 1800ms 0ms both; }
+.ticket-paper.is-ready .ticket-fold-art { visibility:visible; animation:ticket-art-hide 1800ms 0ms both; }
+.ticket-paper.is-ready .ticket-half-bottom { animation:ticket-unfold 1800ms 0ms both; }
+.ticket-paper.is-ready .ticket-face::after { animation:ticket-paper-light 1800ms 0ms both; }
+.ticket-paper.is-ready .ticket-document-preview { animation:ticket-image-reveal 1800ms 0ms both; }
 @keyframes ticket-present {
-  0%,12% { transform:translateY(66px) scale(.82) rotateY(-22deg) rotateZ(-5deg); }
+  0% { transform:translateY(66px) scale(.82) rotateY(-22deg) rotateZ(-5deg); }
   65% { transform:translateY(2px) scale(.97) rotateY(4deg) rotateZ(.5deg); }
   84% { transform:translateY(-2px) scale(.995) rotateY(-1deg) rotateZ(-.15deg); }
   100% { transform:translateY(0) scale(1) rotateY(0) rotateZ(0); }
 }
 @keyframes ticket-unfold {
-  0%,12% { transform:rotateX(179deg); animation-timing-function:cubic-bezier(.35,0,.2,1); }
+  0% { transform:rotateX(179deg); animation-timing-function:cubic-bezier(.35,0,.2,1); }
   72% { transform:rotateX(-5deg); animation-timing-function:ease-in-out; }
   87% { transform:rotateX(1.5deg); animation-timing-function:ease-out; }
   100% { transform:rotateX(0); }

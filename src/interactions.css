@@ -202,3 +202,19 @@ body:has(.guide-auto) .app-shell :focus-visible { outline:none; }
 .trip-draft-badge.is-submitted {background:linear-gradient(90deg,#ff7406,#ff9606);top:-8px;transform:translateY(-50%) rotate(-2deg)}
 .screen:not(.hotels-screen) > .trip-search.trip-search-submitted {height:104px;padding-top:20px}
 .screen.scroll-screen:has(> .trip-search-submitted) > .screen-content {height:calc(100% - 166px)}
+
+/* Reserve the actual tab bar, so the final card remains reachable. */
+.screen.scroll-screen:has(> .trip-search):has(> .bottom-nav) > .screen-content {
+  height:calc(100% - 232px);
+}
+/* A gentle edge below the home status bar, without blurring its glyphs. */
+.app-shell:has(> .home-screen) > .scroll-edge {
+  height:96px;
+  background:linear-gradient(to bottom,rgba(0,0,0,.48),rgba(0,0,0,.18) 55%,transparent);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  mix-blend-mode:normal;
+}
+.home-trip-cards article > img[src$="0d482.png"] {
+  inset:0; width:100%; height:100%; object-fit:contain; object-position:center;
+}
