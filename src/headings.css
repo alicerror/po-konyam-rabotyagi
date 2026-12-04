@@ -3,7 +3,7 @@
    Keep this after screen styles so partial overrides cannot split a role. */
 .hero-copy h1 { font:600 30px/1.266667 var(--font-display); letter-spacing:.72px; }
 .trip-form h2,.confirm-sheet h2,.sheet-title h2,.justify-screen h1,
-.review-screen h1,.sent-screen h1,.documents-panel h1,.hotel-filter-sheet h2 {
+.review-screen h1,.sent-screen h1,.documents-page h1,.hotel-filter-sheet h2 {
   font:var(--title-form); letter-spacing:var(--title-form-tracking);
 }
 .review-screen:has(.hotel-summary) h1,.sent-standard h1,.sent-lux h1 {

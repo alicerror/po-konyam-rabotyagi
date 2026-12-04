@@ -1,7 +1,9 @@
-import { Info } from 'lucide-react';
+import { FlightPicker } from './FlightPicker';
+import { manualBundle, validManualPair, outboundFlights, type ManualPair } from './manualFlights';
+import { Info, Map } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
-import { afterTickets, confirmNoHousing, startTrip, type Housing, type TripOptions } from './tripFlow';
+import { afterTickets, resumeTrip, confirmNoHousing, startTrip, type Housing, type TripOptions } from './tripFlow';
 import { Caption, Paragraph } from './Typography';
 import { ScrollEffects, Toast } from './ScrollEffects';
 import { rooms, getRoom, ticketBundles, flightDuration, type RoomId } from './tripData';
@@ -23,6 +25,8 @@ type Screen =
   | 'ticketsOnly'
   | 'tickets'
   | 'ticketDetails'
+  | 'flightsOutbound'
+  | 'flightsReturn'
   | 'trip'
   | 'housingReminder'
   | 'withoutHotel'
@@ -38,6 +42,8 @@ type Screen =
   | 'sentLux';
 
 type Flow = {
+  addTickets: () => void; ticketSearchReturn: Screen; ticketDetailsReturn: Screen;
+  hasTrip: boolean; resume: () => void; ticketsConfirmed: boolean; createTrip: (options: TripOptions) => void;
   hotelRequest: string; cancelAccommodation: () => void;
   submitted: boolean;
   hotelSearchSaved: boolean; setHotelSearchSaved: (value: boolean) => void;
@@ -47,6 +53,7 @@ type Flow = {
   notify: boolean; setNotify: (v: boolean) => void;
   comment: string; setComment: (v: string) => void;
   roomId: RoomId; selectRoom: (id: RoomId) => void;
+  selectedTicket: typeof ticketBundles[number]; detailTicket: typeof ticketBundles[number]; manualDetails: boolean; confirmTickets: () => void;
   ticketIndex: number; setTicketIndex: (id: number) => void;
   go: (s: Screen) => void;
 };
@@ -93,7 +100,7 @@ function BackHeader({ title, onBack, compact = false, onDocuments }: { title?: s
     <header className={`topbar ${compact ? 'compact' : ''}`}>
       <button aria-label="Назад" onClick={onBack}><AssetIcon file="7c130.svg" /></button>
       {title && <b>{title}</b>}
-      {onDocuments ? <button aria-label="Документы и действия поездки" onClick={onDocuments}><AssetIcon file="6114d.svg" /></button> : <span>{title === 'Детали перелета' && <AssetIcon file="62077.svg" />}</span>}
+      {onDocuments ? <button className="documents-menu-button" aria-label="Документы и действия поездки" onClick={onDocuments}><AssetIcon file="documents/ticket.svg" /></button> : <span>{title === 'Детали перелета' && <AssetIcon file="62077.svg" />}</span>}
     </header>
   );
 }
@@ -104,40 +111,41 @@ function TripSearchHeader({ onBack, hotels = false }: { onBack: () => void; hote
     <header className={`trip-search ${submitted && !hotels ? 'trip-search-submitted' : ''}`}>
       <button aria-label="Назад" onClick={onBack}><AssetIcon file="7c130.svg" /></button>
       <div>{!hotels && <span className={`trip-draft-badge ${submitted ? 'is-submitted' : ''}`}>{submitted ? 'На согласовании' : 'Черновик'}</span>}<b>Казань {!hotels && !submitted && <AssetIcon file="fb10f.svg" />}</b><Caption>{hotels ? '25 — 27 ноября' : '25 — 27 нояб · Командировка'}</Caption></div>
-      {hotels ? <button className="search-more hotel-search-favorite" aria-label={hotelSearchSaved ? 'Убрать поиск из избранного' : 'Добавить поиск в избранное'} aria-pressed={hotelSearchSaved} onClick={() => setHotelSearchSaved(!hotelSearchSaved)}><AssetIcon file="2d583.svg" /></button> : <button className="search-more" aria-label="Документы и действия поездки" onClick={() => go('documents')}><AssetIcon file="6114d.svg" /></button>}
+      {hotels ? <button className="search-more hotel-search-favorite" aria-label={hotelSearchSaved ? 'Убрать поиск из избранного' : 'Добавить поиск в избранное'} aria-pressed={hotelSearchSaved} onClick={() => setHotelSearchSaved(!hotelSearchSaved)}><AssetIcon file="2d583.svg" /></button> : <button className="search-more documents-menu-button" aria-label="Документы и действия поездки" onClick={() => go('documents')}><AssetIcon file="documents/ticket.svg" /></button>}
     </header>
   );
 }
 
-function TicketRows({ index }: { index?: number } = {}) {
-  const { ticketIndex } = useFlow();
-  const ticket = ticketBundles[index ?? ticketIndex];
+function TicketRows({ index, detail = false }: { index?: number; detail?: boolean } = {}) {
+  const { selectedTicket, detailTicket } = useFlow();
+  const ticket = index !== undefined ? ticketBundles[index] : detail ? detailTicket : selectedTicket;
   return (
     <div className="ticket-rows">
       {ticket.flights.map(flight => <div className="ticket-row" key={flight.date}>
         <img src={A + flight.avatar} alt={flight.airline} title={flight.airline} />
         <div><b>{flight.departure} — {flight.arrival}</b><Caption className="airports"><span>{flight.from}</span><span>{flight.to}</span></Caption></div>
-        <div className="right"><b>{flight.date}</b><Caption>{flightDuration(flight.durationMinutes)} · прямой</Caption></div>
+        <div className="right"><b>{flight.date}</b><Caption>{flightDuration(flight.durationMinutes)} · {'stops' in flight && flight.stops ? '1 пересадка' : 'прямой'}</Caption></div>
         <AssetIcon file="c87fe.svg" />
       </div>)}
     </div>
   );
 }
 
-function TicketCard({ bundle = false, onClick, index }: { bundle?: boolean; onClick?: () => void; index?: number }) {
-  const { ticketIndex } = useFlow();
-  const ticket = ticketBundles[index ?? ticketIndex];
+function TicketCard({ bundle = false, onClick, index, detail = false }: { bundle?: boolean; onClick?: () => void; index?: number; detail?: boolean }) {
+  const { selectedTicket, detailTicket } = useFlow();
+  const ticket = index !== undefined ? ticketBundles[index] : detail ? detailTicket : selectedTicket;
   return (
     <div className={`ticket-card ${bundle ? 'bundle' : ''}`} role={onClick ? "button" : undefined} tabIndex={onClick ? 0 : undefined} aria-label={onClick ? ticket.label : undefined} onClick={onClick} onKeyDown={e => { if (onClick && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); onClick(); } }}>
-      {bundle && <span className={`chip fast ${ticket.tone}`}><AssetIcon file={ticket.icon} />{ticket.label}</span>}
-      <TicketRows index={index} />
+      {bundle && ticket.label && <span className={`chip fast ${ticket.tone}`}><AssetIcon file={ticket.icon} />{ticket.label}</span>}
+      <TicketRows index={index} detail={detail} />
     </div>
   );
 }
 
 function FlightsCard() {
-  const { go, options, submitted } = useFlow();
-  if (!options.tickets) return null;
+  const { go, options, submitted, ticketsConfirmed, addTickets } = useFlow();
+  if (!options.tickets) return <button className="card housing-none tickets-none" onClick={addTickets}><IconBox blue><AssetIcon file="c552f.svg" /></IconBox><span>Билеты не нужны</span><AssetIcon file="91750.svg" /></button>;
+  if (!ticketsConfirmed) return <section className="card flights-card"><div className="section-title"><h3>Авиабилеты</h3></div><button className="secondary" onClick={() => go('tickets')}>Подобрать билеты</button></section>;
   return (
     <section className="card flights-card">
       <div className="section-title"><h3>Авиабилеты</h3><span className="section-icon"><AssetIcon file="c552f.svg" /></span></div>
@@ -148,19 +156,21 @@ function FlightsCard() {
 }
 
 function Allowance() {
-  return (
+  return (<>
     <section className="card allowance">
       <IconBox blue><AssetIcon file="8ae6d.svg" /></IconBox>
       <div><span>Суточные</span><Caption>Выплатим на карту</Caption></div>
       <div className="money"><b>2 800 ₽</b><Caption>На 3 дня</Caption></div>
-    </section>
+    </section></>
   );
 }
 
-function OptionalList({ onHotel, hideHousing = false }: { onHotel?: () => void; hideHousing?: boolean }) {
+function OptionalList({ onHotel, hideHousing = false, hideTickets = false }: { onHotel?: () => void; hideHousing?: boolean; hideTickets?: boolean }) {
+  const { options, addTickets } = useFlow();
   return <section className="card optional">
     <div className="section-title"><h3>Можно добавить</h3><a>Все</a></div>
     <div className="optional-rows">
+      {!options.tickets && !hideTickets && <button onClick={addTickets}><IconBox><AssetIcon file="c552f.svg" /></IconBox><span className="optional-copy">Билеты<Caption>Транспорт туда и обратно</Caption></span><AssetIcon file="a833d.svg" /></button>}
       {!hideHousing && <button onClick={onHotel}><IconBox><AssetIcon file="78769.svg" /></IconBox><span className="optional-copy">Проживание<Caption>Отель или апартаменты</Caption></span><AssetIcon file="a833d.svg" /></button>}
       <button><IconBox><AssetIcon file="e19d9.svg" /></IconBox><span className="optional-copy">Аэроэкспресс<Caption>Добраться до города</Caption></span><AssetIcon file="a833d.svg" /></button>
       <button><IconBox><AssetIcon file="c5897.svg" /></IconBox><span className="optional-copy">Такси по городу<Caption>Для поездок в офис и отель</Caption></span><AssetIcon file="a833d.svg" /></button>
@@ -195,6 +205,7 @@ function Sheet({ children, className = '', onClose, label = 'Параметры 
 }
 
 function HomeScreen({ go }: { go: (s: Screen) => void }) {
+  const { hasTrip, submitted, resume } = useFlow();
   return (
     <div className="screen home-screen">
       <div className="home-statusbar" aria-label="9:41, сотовая сеть, Wi-Fi, батарея заряжена">
@@ -216,7 +227,7 @@ function HomeScreen({ go }: { go: (s: Screen) => void }) {
         <div className="home-services">
           {[["ffac3.png","Бонусы"],["92fac.png","Трансфер"],["22837.png","Страховка"],["9df67.png","Виза"]].map(([img,label]) => <span key={label}><i><img src={A+img} /></i><Caption>{label}</Caption></span>)}
         </div>
-        <section className="home-trips"><h2>Мои поездки</h2><div className="home-trip-cards">
+        <section className="home-trips"><h2>Мои поездки</h2>{hasTrip && <button className="current-trip-resume" onClick={resume}><span>Казань<Caption>25 — 27 ноября · {submitted ? 'На согласовании' : 'Черновик'}</Caption></span><AssetIcon file="a833d.svg" /></button>}<div className="home-trip-cards">
           {[["ef5b4.png", "Санкт-Петербург", "В черновике", "16 окт — 19 окт"], ["1f13f.png", "Казань", "Уже прошла", "12 авг — 17 авг"], ["0d482.png", "Уфа", "Уже прошла", "12 авг — 17 авг"]].map(([img, city, status, dates], index) => <article key={city}>
             <img src={A + img} alt="" /><span className={index === 0 ? 'draft' : ''}>{status}</span>
             {index > 0 && <span className="trip-refresh"><img src={`${A}17e48.svg`} alt="" /></span>}
@@ -231,7 +242,8 @@ function HomeScreen({ go }: { go: (s: Screen) => void }) {
 }
 
 function NewTrip({ go }: { go: (s: Screen) => void }) {
-  const { options, setOptions, setHousing } = useFlow();
+  const { options: initialOptions, createTrip } = useFlow();
+  const [options, setOptions] = useState(initialOptions);
   return (
     <div className="screen home-screen blurred-home">
       <HomeScreen go={go} />
@@ -242,7 +254,7 @@ function NewTrip({ go }: { go: (s: Screen) => void }) {
         <div className="form-row"><div className="form-field"><Caption>Когда</Caption><span>25 — 27 ноября</span></div><div className="form-field"><Caption>В офис к</Caption><span>10:30</span></div></div>
         <label>Подобрать билеты <Switch label="Подобрать билеты" checked={options.tickets} onChange={tickets => setOptions({ ...options, tickets })} /></label>
         <label>Подобрать жилье <Switch label="Подобрать жилье" checked={options.housing} onChange={housing => setOptions({ ...options, housing })} /></label>
-        <PrimaryButton onClick={() => { setHousing('pending'); go(startTrip(options)); }}>Создать</PrimaryButton>
+        <PrimaryButton onClick={() => createTrip(options)}>Создать</PrimaryButton>
         <Caption className="draft-note">Сохраним поездку в черновиках</Caption>
       </Sheet>
     </div>
@@ -254,9 +266,9 @@ function TicketsOnly({ go }: { go: (s: Screen) => void }) {
   return (
     <div className="screen home-screen blurred-home"><HomeScreen go={go} />
       <Sheet className="confirm-sheet" onClose={() => go('newTrip')}>
-        <h2>{options.tickets ? 'Оформить только билеты?' : 'Оформить без проживания?'}</h2>
-        <Paragraph>Жилье можно не выбирать, если вам уже есть<br />где остановиться, это не отменит суточные</Paragraph>
-        <PrimaryButton onClick={() => { setHousing('declined'); go(confirmNoHousing(options)); }}>Да, жилье не потребуется</PrimaryButton>
+        <h2>{options.tickets ? 'Оформить только билеты?' : 'Без билетов и проживания?'}</h2>
+        {options.tickets ? <Paragraph>Жилье можно не выбирать, если вам уже есть<br />где остановиться, это не отменит суточные</Paragraph> : <Paragraph>Создадим заявку без билетов и проживания, при желании их можно будет добавить позже</Paragraph>}
+        <PrimaryButton onClick={() => { setHousing('declined'); go(confirmNoHousing(options)); }}>{options.tickets ? 'Да, жилье не потребуется' : 'Поеду своим ходом'}</PrimaryButton>
         <button className="link-btn" onClick={() => go('newTrip')}>Назад</button>
       </Sheet>
     </div>
@@ -264,17 +276,17 @@ function TicketsOnly({ go }: { go: (s: Screen) => void }) {
 }
 
 function TicketsScreen({ go }: { go: (s: Screen) => void }) {
-  const { setTicketIndex } = useFlow();
+  const { setTicketIndex, ticketSearchReturn } = useFlow();
   return (
     <div className="screen scroll-screen">
-      <StatusBar /><TripSearchHeader onBack={() => go('home')} />
+      <StatusBar /><TripSearchHeader onBack={() => go(ticketSearchReturn)} />
       <main className="screen-content">
         <section className="card ticket-picker">
-          <div className="section-title"><h3>Подобрать билеты</h3><a>Все рейсы</a></div>
+          <div className="section-title"><h3>Подобрать билеты</h3><button className="all-flights-link" onClick={() => go('flightsOutbound')}>Все рейсы</button></div>
           <div className="ticket-carousel" data-scroll="tickets" role="region" aria-label="Варианты билетов" tabIndex={0}>{ticketBundles.map((ticket, index) => <TicketCard key={ticket.label} bundle index={index} onClick={() => { setTicketIndex(index); go('ticketDetails'); }} />)}</div>
         </section>
         <Allowance />
-        <OptionalList onHotel={() => go('hotels')} />
+        <OptionalList hideTickets onHotel={() => go('hotels')} />
       </main>
       <BottomNav />
     </div>
@@ -282,14 +294,14 @@ function TicketsScreen({ go }: { go: (s: Screen) => void }) {
 }
 
 function TicketDetails({ go }: { go: (s: Screen) => void }) {
-  const { baggage, setBaggage, housing } = useFlow();
+  const { baggage, setBaggage, ticketDetailsReturn, confirmTickets } = useFlow();
   return (
     <div className="screen ticket-details-screen">
-      <StatusBar /><BackHeader title="Детали перелета" onBack={() => go('tickets')} />
+      <StatusBar /><BackHeader title="Детали перелета" onBack={() => go(ticketDetailsReturn)} />
       <main className="details-content">
-        <h3>Вы выбрали билеты</h3><TicketCard bundle />
+        <h3>Вы выбрали билеты</h3><TicketCard bundle detail />
         <label className="bag-row"><span>Дополнительный багаж<Caption>Можно добавить к билетам</Caption></span><Switch label="Дополнительный багаж" checked={baggage} onChange={setBaggage} /></label>
-        <PrimaryButton onClick={() => go(afterTickets(housing))}>Подтвердить выбор</PrimaryButton>
+        <PrimaryButton onClick={confirmTickets}>Подтвердить выбор</PrimaryButton>
       </main>
     </div>
   );
@@ -319,10 +331,10 @@ function HousingReminder({ go }: { go: (s: Screen) => void }) {
 }
 
 function WithoutHotel({ go }: { go: (s: Screen) => void }) {
+  const { options } = useFlow();
   return (
     <div className="screen scroll-screen"><StatusBar /><TripSearchHeader onBack={() => go('newTrip')} />
-      <main className="screen-content"><FlightsCard /><Allowance />
-        <HousingNone />
+      <main className="screen-content">{!options.tickets ? <Allowance /> : <><FlightsCard /><Allowance /><HousingNone /></>}
         <OptionalList onHotel={() => go('hotels')} />
       </main><div className="sticky-action"><PrimaryButton onClick={() => go('reviewNoHotel')}>Оформить</PrimaryButton></div>
     </div>
@@ -330,10 +342,14 @@ function WithoutHotel({ go }: { go: (s: Screen) => void }) {
 }
 
 function Review({ go, hotel = 'none' }: { go: (s: Screen) => void; hotel?: 'none'|'standard'|'lux' }) {
+  const { options } = useFlow();
+  const withoutServices = hotel === 'none' && !options.tickets;
   return (
-    <div className={`screen review-screen ${hotel === 'lux' ? 'review-lux' : ''}`}><StatusBar />{hotel === 'lux' ? <TripSearchHeader onBack={() => go('justify')} /> : <BackHeader onBack={() => go(hotel === 'none' ? 'withoutHotel' : 'hotel')} onDocuments={() => go('documents')} />}
-      <main>{hotel !== 'lux' && <h1>{hotel === 'none' ? 'Проверьте поездку' : 'Вы добавили отель'}</h1>}<FlightsCard />
-        {hotel === 'none' ? <><HousingNone /><Allowance /></> : <><HotelSummary room={hotel} /><Allowance />{hotel === 'lux' && <OptionalList hideHousing />}</>}
+    <div className={`screen review-screen ${hotel === 'lux' ? 'review-lux' : ''} ${withoutServices ? 'review-without-services' : ''}`}><StatusBar />{hotel === 'lux' ? <TripSearchHeader onBack={() => go('justify')} /> : <BackHeader onBack={() => go(hotel === 'none' ? 'withoutHotel' : 'hotel')} onDocuments={withoutServices ? undefined : () => go('documents')} />}
+      <main>{hotel !== 'lux' && <h1>{hotel === 'none' ? 'Проверьте поездку' : 'Вы добавили отель'}</h1>}
+        {withoutServices ? <><div className="review-services-summary"><FlightsCard /><HousingNone /><Allowance /></div><OptionalList hideTickets hideHousing /></> : <><FlightsCard />
+          {hotel === 'none' ? <><HousingNone /><Allowance /></> : <><HotelSummary room={hotel} /><Allowance />{hotel === 'lux' && <OptionalList hideHousing />}</>}
+        </>}
       </main>
       <div className="sticky-action"><PrimaryButton onClick={() => go(hotel === 'none' ? 'sentNoHotel' : hotel === 'standard' ? 'sentStandard' : 'sentLux')}>Отправить на согласование</PrimaryButton></div>
     </div>
@@ -345,15 +361,17 @@ function HotelSummary({ room }: { room: 'standard' | 'lux' }) {
   const { roomId, submitted } = useFlow();
   const selectedRoom = getRoom(roomId);
   const [details, setDetails] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   return (
     <section className="card hotel-summary">
 
       <div className="section-title"><h3>Проживание</h3><AssetIcon file="78769.svg" /></div>
-      <div className="hotel-meta"><span><button className="hotel-details-link" onClick={() => setDetails(true)}>Black Swan Hotel</button><button className="hotel-details-link action" onClick={() => setDetails(true)}>Подробнее</button></span><span>25 — 27 ноября<Caption>2 ночи</Caption></span></div>
-      <div className="room-title"><b>{selectedRoom.title}</b></div>
+      <div className="hotel-meta"><span><button className="hotel-details-link" onClick={() => setDetails(true)}>Black Swan Hotel</button><button className="hotel-details-link action hotel-map-link" onClick={() => setMapOpen(true)}>На карте<Map size={16} aria-hidden="true" /></button></span><span>25 — 27 ноября<Caption>2 ночи</Caption></span></div>
+      <div className="room-title"><b>{selectedRoom.title}</b><button className="room-details-edit" aria-label="Действия с бронированием номера" onClick={() => setDetails(true)}><AssetIcon file="91750.svg" /></button></div>
       {lux && <span className="chip alert">{!submitted && <AssetIcon file="74fac.svg" />}{submitted ? 'На согласовании' : 'Требует согласования'}</span>}
       <img src={A + selectedRoom.image} alt={selectedRoom.title} />
       {details && <AccommodationDetails onClose={() => setDetails(false)} />}
+      {mapOpen && createPortal(<Sheet className="hotel-map-sheet" label="Отель на карте" onClose={() => setMapOpen(false)}><h2>Black Swan Hotel</h2><Paragraph>Большая Красная улица, д. 4, к. 2, Казань</Paragraph><img src={A+'31a8d.png'} alt="Расположение Black Swan Hotel и офиса на карте" /><button className="link-btn" onClick={() => setMapOpen(false)}>Закрыть</button></Sheet>, document.querySelector('.app-shell')!)}
     </section>
   );
 }
@@ -376,7 +394,7 @@ function Sent({ go, hotel = 'none' }: { go: (s: Screen) => void; hotel?: 'none'|
   const { notify, setNotify, options } = useFlow();
   return (
     <div className={`screen sent-screen ${lux ? 'sent-lux' : ''} ${hotel === 'standard' ? 'sent-standard' : ''}`}><StatusBar />
-      <div className="sent-actions"><button className="close" onClick={() => go('submittedTrip')}>Закрыть</button><button aria-label="Документы и действия поездки" onClick={() => go('documents')}><AssetIcon file="6114d.svg" /></button></div>
+      <div className="sent-actions"><button className="close" onClick={() => go('submittedTrip')}>Закрыть</button><button className="documents-menu-button" aria-label="Документы и действия поездки" onClick={() => go('documents')}><AssetIcon file="documents/ticket.svg" /></button></div>
       <main><h1>Заявка отправлена</h1><span className="status-chip">На согласовании</span>
         {lux && <Paragraph className="sent-copy">Руководителю уже пришло уведомление,<br />следите за статусом заявки в приложении</Paragraph>}
         <section className="card stages">{!lux && <h3>Что дальше</h3>}
@@ -502,7 +520,7 @@ function readDraft(demo = false) {
 }
 
 export function App() {
-  const [demo, setDemo] = useState(new URLSearchParams(window.location.search).get('view') === 'autoplay');
+  const [demo, setDemo] = useState(true);
   const [run, setRun] = useState(0);
   return <><TripApp key={String(demo) + run} demo={demo} onExit={() => setDemo(false)} onReplay={() => setRun(value => value + 1)} onStart={() => setDemo(true)} /></>;
 }
@@ -518,21 +536,32 @@ function SubmittedTrip({ go }: { go: (s: Screen) => void }) {
 function TripApp({ demo, onExit, onReplay, onStart }: { demo: boolean; onExit: () => void; onReplay: () => void; onStart: () => void }) {
   const [hotelFilters, setHotelFilters] = useState([true, true, true, false, false, false]);
   const [saved] = useState(() => readDraft(demo));
+  const [hasTrip, setHasTrip] = useState(saved?.hasTrip ?? Boolean(saved));
   const [submitted, setSubmitted] = useState(saved?.status === 'sent');
   const [hotelRequest,setHotelRequest] = useState<string>(saved?.hotelRequest ?? '');
   const [hotelSearchSaved, setHotelSearchSaved] = useState(saved?.hotelSearchSaved === true);
   const [ticketsConfirmed, setTicketsConfirmed] = useState(saved?.ticketsConfirmed === true);
   const [documentsHintPending, setDocumentsHintPending] = useState(saved?.documentsHintPending === true);
-  const validScreens: Screen[] = ['submittedTrip','documents','flightDocuments','home','newTrip','ticketsOnly','tickets','ticketDetails','trip','housingReminder','withoutHotel','reviewNoHotel','sentNoHotel','hotels','hotel','reviewStandard','sentStandard','overLimit','justify','reviewLux','sentLux'];
-  const previewScreen = !demo && isolatedPreview ? new URLSearchParams(window.location.search).get('screen') as Screen : null;
-  const [screen, setScreen] = useState<Screen>(previewScreen && validScreens.includes(previewScreen) ? previewScreen : validScreens.includes(saved?.screen) ? saved.screen : 'home');
+  const validScreens: Screen[] = ['submittedTrip','documents','flightDocuments','home','newTrip','ticketsOnly','tickets','ticketDetails','flightsOutbound','flightsReturn','trip','housingReminder','withoutHotel','reviewNoHotel','sentNoHotel','hotels','hotel','reviewStandard','sentStandard','overLimit','justify','reviewLux','sentLux'];
+  // Every new viewing session starts on the home screen, including local preview URLs.
+  const [screen, setScreen] = useState<Screen>('home');
   const [documentsReturn, setDocumentsReturn] = useState<Screen>(validScreens.includes(saved?.documentsReturn) && saved.documentsReturn !== 'documents' ? saved.documentsReturn : 'trip');
+  const [ticketSearchReturn, setTicketSearchReturn] = useState<Screen>('home');
+  const [flightSearchReturn, setFlightSearchReturn] = useState<Screen>('tickets');
+  const [emptyTripFlightPicker, setEmptyTripFlightPicker] = useState(false);
+  const [ticketDetailsReturn, setTicketDetailsReturn] = useState<Screen>('tickets');
   const [hotelReturn, setHotelReturn] = useState<Screen>(saved?.hotelReturn ?? 'trip');
   const [leaving, setLeaving] = useState(false);
   const pendingNavigation = useRef<number | null>(null);
   useEffect(() => () => { if (pendingNavigation.current !== null) window.clearTimeout(pendingNavigation.current); }, []);
   const [roomId, setRoomId] = useState<RoomId>(saved?.roomId ?? 'standard');
-  const [ticketIndex, setTicketIndex] = useState(saved?.ticketIndex >= 0 && saved?.ticketIndex < ticketBundles.length ? saved.ticketIndex : 0);
+  const [ticketIndex, setTicketIndexState] = useState(saved?.ticketIndex >= 0 && saved?.ticketIndex < ticketBundles.length ? saved.ticketIndex : 0);
+  const [manualPair, setManualPair] = useState<ManualPair | null>(validManualPair(saved?.manualPair) ? saved.manualPair : null);
+  const [pendingManualPair, setPendingManualPair] = useState<ManualPair | null>(null);
+  const [outboundId, setOutboundId] = useState<string>(validManualPair(saved?.manualPair) ? saved.manualPair.outboundId : outboundFlights[0].id);
+  const setTicketIndex = (index: number) => { setTicketIndexState(index); setPendingManualPair(null); };
+  const selectedTicket = manualPair ? manualBundle(manualPair) : ticketBundles[ticketIndex];
+  const detailTicket = pendingManualPair ? manualBundle(pendingManualPair) : ticketBundles[ticketIndex];
   const [toast, setToast] = useState('');
   const dismissToast = useCallback(() => setToast(''), []);
   const [options, setOptions] = useState<TripOptions>(saved?.options ?? { tickets: true, housing: false });
@@ -543,13 +572,15 @@ function TripApp({ demo, onExit, onReplay, onStart }: { demo: boolean; onExit: (
   useEffect(() => { if (!demo) setComment(restoreAuthoredComment); }, [demo]);
   const navigate = (next: Screen) => {
     if (next.startsWith('sent')) setSubmitted(true);
-    if (next === 'newTrip') { setSubmitted(false);setHotelRequest(''); }
-    if (screen === 'ticketDetails' && next !== 'tickets') { setDocumentsHintPending(true); setTicketsConfirmed(true); }
+
+    if (next === 'flightsOutbound' && !['flightsReturn','ticketDetails'].includes(screen)) { setFlightSearchReturn(screen); setEmptyTripFlightPicker(!options.tickets && !options.housing); }
+    if (next === 'ticketDetails') setTicketDetailsReturn(['tickets','flightsOutbound','flightsReturn'].includes(screen) ? screen : 'tickets');
+    if (next === 'ticketDetails' && screen !== 'tickets' && screen !== 'flightsReturn' && screen !== 'flightsOutbound') { setPendingManualPair(manualPair); if (manualPair) setOutboundId(manualPair.outboundId); }
     if (next === 'documents' || next === 'newTrip') setDocumentsHintPending(false);
     if (next === 'documents' || next === 'flightDocuments') setDocumentsReturn(screen);
     if (next === 'hotels' && screen !== 'hotel') setHotelReturn(screen);
     if (next === 'trip' && screen === 'hotels') next = hotelReturn;
-    if (next === 'newTrip' && screen === 'home') { setTicketsConfirmed(false); setOptions({ tickets: true, housing: false }); setHousing('pending'); setTicketIndex(0); }
+    if (next.startsWith('sent') && options.tickets && !ticketsConfirmed) { setSubmitted(false); setScreen('tickets'); return; }
     if (next === 'reviewStandard') setHousing('standard');
     if (next === 'reviewLux') { setHousing('lux'); setRoomId('lux'); }
     // Destination screens already show the new selection, saved comment or status.
@@ -566,13 +597,13 @@ function TripApp({ demo, onExit, onReplay, onStart }: { demo: boolean; onExit: (
   const selectRoom = (id: RoomId) => {
     if (pendingNavigation.current !== null) return;
     const room = getRoom(id);
-    if (room.policy === 'within') { setRoomId(id); setHousing('standard'); }
+    if (room.policy === 'within') { setRoomId(id); setHousing('standard'); setHotelRequest(''); }
     go(room.policy === 'exception' ? 'overLimit' : 'reviewStandard');
   };
   useEffect(() => {
     if (isolatedPreview || demo) return;
-    try { localStorage.setItem('rabotyagi-draft', JSON.stringify({ hotelRequest, screen, documentsReturn, hotelReturn, documentsHintPending, ticketsConfirmed, hotelSearchSaved, options, housing, accommodation: housing === 'pending' ? { status: 'unresolved' } : housing === 'declined' ? { status: 'declined' } : { status: 'selected', hotelId: 'black-swan', roomId, policy: getRoom(roomId).policy }, roomId, ticketIndex, baggage, notify, comment, status: submitted ? 'sent' : 'draft' })); } catch { /* Private mode can disable storage. */ }
-  }, [hotelRequest, demo, submitted, options, housing, roomId, ticketIndex, baggage, notify, comment, screen, hotelReturn, documentsReturn, documentsHintPending, ticketsConfirmed, hotelSearchSaved]);
+    try { localStorage.setItem('rabotyagi-draft', JSON.stringify({ hasTrip, hotelRequest, screen, documentsReturn, hotelReturn, documentsHintPending, ticketsConfirmed, hotelSearchSaved, options, housing, accommodation: housing === 'pending' ? { status: 'unresolved' } : housing === 'declined' ? { status: 'declined' } : { status: 'selected', hotelId: 'black-swan', roomId, policy: getRoom(roomId).policy }, roomId, ticketIndex, manualPair, baggage, notify, comment, status: submitted ? 'sent' : 'draft' })); } catch { /* Private mode can disable storage. */ }
+  }, [hasTrip, hotelRequest, demo, submitted, options, housing, roomId, ticketIndex, manualPair, baggage, notify, comment, screen, hotelReturn, documentsReturn, documentsHintPending, ticketsConfirmed, hotelSearchSaved]);
   const cancelAccommodation = () => {
     setHousing('declined');
     setOptions(value => ({...value, housing:false}));
@@ -580,15 +611,31 @@ function TripApp({ demo, onExit, onReplay, onStart }: { demo: boolean; onExit: (
     if (!submitted) go('withoutHotel');
     setToast('Отель отменён');
   };
-  const flow = { hotelRequest, cancelAccommodation, submitted, hotelSearchSaved, setHotelSearchSaved, roomId, selectRoom, ticketIndex, setTicketIndex, options, setOptions, housing, setHousing, baggage, setBaggage, notify, setNotify, comment, setComment, go };
+  const createTrip = (nextOptions: TripOptions) => {
+    setTicketSearchReturn('home'); setSubmitted(false); setHasTrip(true); setHotelRequest(''); setTicketsConfirmed(false);
+    setOptions(nextOptions); setHousing('pending'); setRoomId('standard'); setTicketIndex(0); setManualPair(null); setOutboundId(outboundFlights[0].id);
+    setBaggage(true); setNotify(true); setDocumentsHintPending(false);
+    setHotelFilters([true,true,true,false,false,false]); setComment(demo ? '' : authoredComment);
+    go(startTrip(nextOptions));
+  };
+  const resume = () => go(resumeTrip({submitted, tickets:options.tickets, ticketsConfirmed, housing}));
+  const addTickets = () => { setTicketSearchReturn(screen); go(!options.tickets && !options.housing ? 'flightsOutbound' : 'tickets'); };
+  const confirmTickets = () => { setOptions(value=>({...value,tickets:true})); setManualPair(pendingManualPair); setTicketsConfirmed(true); setDocumentsHintPending(true); go(afterTickets(housing)); };
+  const flightPicker = (direction: 'outbound' | 'return') => <FlightPicker direction={direction} outbound={outboundFlights.find(f => f.id === outboundId)} chrome={<StatusBar />} renderSwitch={(checked,onChange)=><Switch label="Только в лимите" checked={checked} onChange={onChange} />} renderSheet={(children,close)=><Sheet label="Фильтры рейсов" onClose={close}>{children}</Sheet>} showDirectionChips={emptyTripFlightPicker} recommendations={emptyTripFlightPicker ? <section className="card ticket-picker"><div className="section-title"><h3>Рекомендуемые туда — обратно</h3></div><div className="ticket-carousel" data-scroll="manual-recommendations" role="region" aria-label="Рекомендуемые билеты туда и обратно" tabIndex={0}>{ticketBundles.map((ticket,index)=><TicketCard key={ticket.label} bundle index={index} onClick={()=>{setTicketIndex(index);go('ticketDetails');}} />)}</div></section> : undefined} onBack={()=>go(direction === 'return' ? 'flightsOutbound' : flightSearchReturn)} onChoose={flight=>{
+    if(direction === 'outbound') { setOutboundId(flight.id); setPendingManualPair(null); go('flightsReturn'); }
+    else { setPendingManualPair({outboundId,returnId:flight.id}); go('ticketDetails'); }
+  }} />;
+  const flow = { addTickets, ticketSearchReturn, ticketDetailsReturn, selectedTicket, detailTicket, manualDetails:!!pendingManualPair, confirmTickets, hasTrip, resume, createTrip, ticketsConfirmed, hotelRequest, cancelAccommodation, submitted, hotelSearchSaved, setHotelSearchSaved, roomId, selectRoom, ticketIndex, setTicketIndex, options, setOptions, housing, setHousing, baggage, setBaggage, notify, setNotify, comment, setComment, go };
   const pages: Record<Screen, React.ReactNode> = {
     submittedTrip: <SubmittedTrip go={go} />,
-    flightDocuments: <DocumentsScreen directViewer onViewerClose={() => go(documentsReturn)} chrome={<><StatusBar /><BackHeader onBack={() => go(documentsReturn)} /></>} message={setToast} renderSheet={(children, close) => <Sheet className="document-viewer" label="Ваши авиабилеты" hideGrabber onClose={close}>{children}</Sheet>} />,
-    documents: <DocumentsScreen chrome={<><StatusBar /><BackHeader onBack={() => go(documentsReturn)} /></>} message={setToast} renderSheet={(children, close) => <Sheet className="document-viewer" label="Ваши авиабилеты" hideGrabber onClose={close}>{children}</Sheet>} />,
+    flightDocuments: <DocumentsScreen manualPair={manualPair} ticketIndex={ticketIndex} ticketsAvailable={options.tickets && ticketsConfirmed} hotelCancelled={!!hotelRequest} housingSelected={housing === 'standard' || housing === 'lux'} submitted={submitted} directViewer onViewerClose={() => go(documentsReturn)} chrome={<><StatusBar /><BackHeader onBack={() => go(documentsReturn)} /></>} message={setToast} renderSheet={(children, close) => <Sheet className="document-viewer" label="Ваши авиабилеты" hideGrabber onClose={close}>{children}</Sheet>} />,
+    documents: <DocumentsScreen manualPair={manualPair} ticketIndex={ticketIndex} ticketsAvailable={options.tickets && ticketsConfirmed} hotelCancelled={!!hotelRequest} housingSelected={housing === 'standard' || housing === 'lux'} submitted={submitted} chrome={<><StatusBar /><BackHeader onBack={() => go(documentsReturn)} /></>} message={setToast} renderSheet={(children, close) => <Sheet className="document-viewer" label="Ваши авиабилеты" hideGrabber onClose={close}>{children}</Sheet>} />,
     home: <HomeScreen go={go} />,
     newTrip: <NewTrip go={go} />,
     ticketsOnly: <TicketsOnly go={go} />,
     tickets: <TicketsScreen go={go} />,
+    flightsOutbound: flightPicker('outbound'),
+    flightsReturn: flightPicker('return'),
     ticketDetails: <TicketDetails go={go} />,
     trip: <TripScreen go={go} />,
     housingReminder: <HousingReminder go={go} />,

@@ -80,10 +80,12 @@ button:focus-visible { outline:2px solid var(--action); outline-offset:3px; }
 .form-field span { letter-spacing:.24px; }
 .trip-form label { height:48px; line-height:22px; letter-spacing:.18px; }
 .trip-form label:first-of-type { margin-top:20px; }
-.trip-form .primary { margin-top:20px; }
+.trip-form .primary { margin-top:32px; }
 .draft-note { margin-top:8px; font-size:13px; line-height:18px; letter-spacing:.32px; }
 .confirm-sheet { height:322px; padding-top:44px; }
-.confirm-sheet p { line-height:20px; letter-spacing:.32px; margin:16px 0 24px; }
+/* Grabber: 16px top + 4px height + 24px before the heading. */
+.confirm-sheet > h2 { margin:0; }
+.confirm-sheet p { line-height:20px; letter-spacing:.32px; margin:16px 0 32px; }
 .confirm-sheet .primary { margin:0 0 12px; }
 .link-btn { height:56px; line-height:24px; font-size:18px; letter-spacing:.24px; }
 .ticket-details-screen .system-statusbar { height:70px; }

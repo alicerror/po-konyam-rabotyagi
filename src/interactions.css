@@ -113,7 +113,7 @@ body:has(.guide-auto) .app-shell :focus-visible { outline:none; }
 .hotel-filter-icon .asset-icon { position:absolute; width:160.42%; height:160.42%; left:-29.26%; top:-34.56%; max-width:none; }
 .hotel-filter-sheet h2 { font:700 24px/26px var(--font-display); margin-bottom:20px; }
 .hotel-filter-row { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:52px; }
-.hotel-filter-sheet .primary { margin-top:20px; }
+.hotel-filter-sheet .primary { margin-top:32px; }
 @media (prefers-reduced-motion:reduce) { .toast { animation:toast-fade 3200ms linear forwards; } .tap-bounce { animation:none; } }
 @keyframes toast-fade { 0%,100% { opacity:0; } 10%,87% { opacity:1; } }
 
@@ -218,3 +218,37 @@ body:has(.guide-auto) .app-shell :focus-visible { outline:none; }
 .home-trip-cards article > img[src$="0d482.png"] {
   inset:0; width:100%; height:100%; object-fit:contain; object-position:center;
 }
+
+/* Date and itinerary captions share one right edge, including long connections. */
+.ticket-row .right { display:flex; flex-direction:column; align-items:flex-end; min-width:0; }
+.ticket-row .right small { width:max-content; max-width:none; text-align:right; }
+@media(max-width:374px) {
+  .ticket-row .right small { width:auto; max-width:112px; white-space:normal; }
+}
+/* Keep the back arrow in place; reserve a full tap target for the menu. */
+.trip-search:has(> .search-more:not(.hotel-search-favorite)) { padding-right:16px; grid-template-columns:32px minmax(0,1fr) 44px; }
+.trip-search > .search-more:not(.hotel-search-favorite) { margin-right:0; width:44px; }
+.topbar:has(button[aria-label="Документы и действия поездки"]) { padding-right:16px; }
+.sent-actions { padding-right:16px; }
+
+.tickets-none .iconbox > .asset-icon { filter:brightness(0) invert(1); }
+.screen-content > .tickets-none:first-child { margin-top:0; }
+
+
+.review-services-summary { display:flex; flex-direction:column; gap:20px; margin-bottom:24px; }
+.review-screen .review-services-summary > .card { margin:0; flex-shrink:0; }
+
+.hotel-top-panel .trip-search { padding-right:16px; grid-template-columns:32px minmax(0,1fr) 44px; }
+.hotel-top-panel .trip-search > .hotel-search-favorite { width:44px; margin-right:0; }
+.hotels-screen .hotel-top-panel .filters { height:72px; padding-bottom:20px; }
+
+.hotel-top-panel .trip-search > .hotel-search-favorite { justify-items:end; }
+
+.review-without-services > main { display:flex; flex-direction:column; gap:24px; }
+.review-without-services > main > * { flex-shrink:0; margin:0; }
+
+.screen button.documents-menu-button { width:44px; height:44px; min-width:44px; min-height:44px; padding:0; display:grid; place-items:center; background:var(--surface); border-radius:12px; flex-shrink:0; }
+
+/* Submitted trip: the list owns the single 24px gap below navigation. */
+.screen.submitted-trip > .trip-search.trip-search-submitted { height:76px; padding-bottom:0; }
+.screen.scroll-screen.submitted-trip > .trip-search-submitted + .screen-content { height:calc(100% - 138px); padding-top:24px; }

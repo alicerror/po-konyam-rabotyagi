@@ -1,6 +1,9 @@
+import type { ManualPair } from './manualFlights';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Caption, Paragraph } from './Typography';
 import './documents.css';
+import { documentSubtitles } from './documentState';
+import { ticketReceiptSvg } from './ticketReceipt';
 
 const assets = `${import.meta.env.BASE_URL}assets/documents/`;
 const sample = assets + 'aeroflot-demo.png';
@@ -26,13 +29,16 @@ function UnfoldingTicket() {
 }
 
 type Props = {
+  manualPair?: ManualPair | null; ticketIndex: number; ticketsAvailable: boolean; hotelCancelled: boolean; housingSelected: boolean; submitted: boolean;
   directViewer?: boolean;
   onViewerClose?: () => void;
   chrome: ReactNode;
   message: (text: string) => void;
   renderSheet: (children: ReactNode, close: () => void) => ReactNode;
 };
-export function DocumentsScreen({ chrome, message, renderSheet, directViewer = false, onViewerClose }: Props) {
+export function DocumentsScreen({ chrome, message, renderSheet, directViewer = false, onViewerClose, manualPair, ticketIndex, ticketsAvailable, hotelCancelled, housingSelected, submitted }: Props) {
+  const receipt = ticketIndex === 0 && !manualPair ? sample : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ticketReceiptSvg(ticketIndex, manualPair));
+  const filename = ticketIndex === 0 && !manualPair ? 'aviabilety-demo.png' : 'aviabilety-demo.svg';
   const root = useRef<HTMLDivElement>(null);
   const [viewer, setViewer] = useState(directViewer);
   useLayoutEffect(() => {
@@ -51,28 +57,28 @@ export function DocumentsScreen({ chrome, message, renderSheet, directViewer = f
   };
   async function share() {
     try {
-      const response = await fetch(sample);
+      const response = await fetch(receipt);
       if (!response.ok) throw new Error('Unavailable');
-      const file = new File([await response.blob()], 'aviabilety-demo.png', { type: 'image/png' });
+      const file = new File([await response.blob()], filename, { type: ticketIndex === 0 && !manualPair ? 'image/png' : 'image/svg+xml' });
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: 'Образец авиабилетов' });
       else message('Скачайте образец и прикрепите его');
     } catch (error) {
       if (!(error instanceof DOMException && error.name === 'AbortError')) message('Не удалось открыть общий доступ');
     }
   }
+  const subtitles = documentSubtitles({ticketsAvailable, hotelCancelled, housingSelected, submitted});
   const unavailable = () => message('Этот документ пока не добавлен');
   return <div ref={root} className="screen documents-screen">
     {chrome}
     <main className="documents-scroll" hidden={directViewer}>
-      <div className="documents-panel">
-        <span className="documents-grabber" aria-hidden="true" />
+      <div className="documents-page">
         <div className="documents-body" data-scroll="documents" data-local-edge="true" onScroll={event => { event.currentTarget.classList.toggle('is-scrolled', event.currentTarget.scrollTop > 2); }}>
         <h1>Все важное под рукой</h1>
         <section className="documents-card">
           <h2>Документы к поездке</h2>
-          <div className="document-rows">{rows.map(([title, subtitle, icon], index) => <button className="document-row" key={title} onClick={index === 0 ? () => setViewer(true) : unavailable}>
+          <div className="document-rows">{rows.map(([title, , icon], index) => <button className="document-row" key={title} onClick={index === 0 && ticketsAvailable ? () => setViewer(true) : unavailable}>
             <span className="document-icon"><DocIcon file={icon} /></span>
-            <span className="document-copy"><span className="document-title">{title}{index === 0 && <span className="document-issued-dot" aria-hidden="true" />}</span><Caption>{subtitle}</Caption></span>
+            <span className="document-copy"><span className="document-title">{title}{index === 0 && ticketsAvailable && <span className="document-issued-dot" aria-hidden="true" />}</span><Caption>{subtitles[index]}</Caption></span>
             <DocIcon file={index === 0 ? 'f7137.svg' : '4fe93.svg'} />
           </button>)}</div>
         </section>
@@ -93,12 +99,12 @@ export function DocumentsScreen({ chrome, message, renderSheet, directViewer = f
     {viewer && <div className={`document-modal-root ${closing ? 'is-closing' : ''}`}>{renderSheet(<>
       <header className="document-viewer-header"><button onClick={close}>Закрыть</button><DocIcon file="45d13.svg" /></header>
       <div className="document-viewer-content" data-scroll="document-preview">
-        <UnfoldingTicket />
+        <>{ticketIndex === 0 && !manualPair ? <UnfoldingTicket /> : <img className="ticket-document-preview" src={receipt} width="240" height="343" alt="Образец квитанции выбранных авиабилетов" />}</>
         <h2>Ваши авиабилеты</h2>
         <div className="document-actions">
           <button onClick={share}><DocIcon file="06ce0.svg" /><span>Поделиться<br />билетами</span></button>
           <a href={`mailto:?subject=${encodeURIComponent('Образец авиабилетов')}&body=${encodeURIComponent('Прикрепите скачанный образец авиабилетов к письму.')}`}><DocIcon file="94487.svg" /><span>Отправить<br />на почту</span></a>
-          <a href={sample} download="aviabilety-demo.png"><DocIcon file="aaa2d.svg" /><span>Скачать<br />билеты</span></a>
+          <a href={receipt} download={filename}><DocIcon file="aaa2d.svg" /><span>Скачать<br />билеты</span></a>
         </div>
       </div>
     </>, close)}</div>}

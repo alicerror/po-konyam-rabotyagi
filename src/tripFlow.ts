@@ -13,3 +13,9 @@ export function confirmNoHousing(options: TripOptions) {
 export function afterTickets(housing: Housing) {
   return ({ pending: 'trip', declined: 'withoutHotel', standard: 'reviewStandard', lux: 'reviewLux' } as const)[housing];
 }
+
+export function resumeTrip(state: { submitted: boolean; tickets: boolean; ticketsConfirmed: boolean; housing: Housing }) {
+  if (state.submitted) return 'submittedTrip' as const;
+  if (state.tickets && !state.ticketsConfirmed) return 'tickets' as const;
+  return afterTickets(state.housing);
+}

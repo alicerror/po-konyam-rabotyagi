@@ -1,7 +1,7 @@
 import { useLayoutEffect, type RefObject } from 'react';
 import { getSvgPath } from 'figma-squircle';
 
-const selector = '.sheet, .justify-panel, .hotel-list, .hotel-detail main, .documents-panel, .hotel-top-panel, .screen:not(.hotels-screen) > .trip-search, .sticky-action';
+const selector = '.sheet, .justify-panel, .hotel-list, .hotel-detail main, .hotel-top-panel, .screen:not(.hotels-screen) > .trip-search, .sticky-action';
 
 /** Figma radius 24 / smoothing 60%, shared by static and modal sheets. */
 export function useSheetCorners(root: RefObject<HTMLDivElement | null>) {

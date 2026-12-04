@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 type Step = { screen: string; caption: string; selector?: string; text?: string; type?: boolean; wait?: number; view?: boolean };
 const steps: Step[] = [
-  { screen: 'home', caption: 'Коллеги, уезжаем в Казань. Навсегда не согласовали.\nЕдем на три дня.', text: 'Оформить командировку' },
+  { screen: 'home', caption: 'Коллеги, уезжаем в Казань. Навсегда не согласовали.\nЕдем на три дня.', text: 'Оформить командировку', wait: 3500 },
   { screen: 'newTrip', caption: 'Оформляем билеты. Вопрос ночлега пока отложим.', text: 'Создать', wait: 3200 },
   { screen: 'ticketsOnly', caption: 'У меня сестра в Казани. Наверное, переночую у неё.', text: 'Да, жилье не потребуется', wait: 2600 },
   { screen: 'tickets', caption: 'Обратно вечером? Заманчиво.', selector: '.ticket-carousel .ticket-card:nth-child(2)', view: true, wait: 1600 },
@@ -109,8 +109,8 @@ export function GuidePanel({screen,auto,caption,onMode}:{
     </div>
     </>}
     <div className="guide-modes" role="group" aria-label="Режим просмотра">
-      <button aria-pressed={!auto} onClick={()=>onMode(false)}>Пройти самому</button>
       <button aria-pressed={auto} onClick={()=>onMode(true)}>Автопоказ</button>
+      <button aria-pressed={!auto} onClick={()=>onMode(false)}>Пройти самому</button>
     </div>
   </aside>;
 }
