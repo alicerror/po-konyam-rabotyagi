@@ -1,3 +1,4 @@
+import { Paragraph } from './Typography';
 import { useEffect, useRef, useState } from 'react';
 
 type Step = { screen: string; caption: string; selector?: string; text?: string; type?: boolean; wait?: number; view?: boolean };
@@ -8,7 +9,8 @@ const steps: Step[] = [
   { screen: 'tickets', caption: 'Обратно вечером? Заманчиво.', selector: '.ticket-carousel .ticket-card:nth-child(2)', view: true, wait: 1600 },
   { screen: 'tickets', caption: 'Тут только ручная кладь.', selector: '.ticket-carousel .ticket-card:nth-child(3)', view: true, wait: 850 },
   { screen: 'tickets', caption: 'Берём утренний. В 10:30 нас ждут. На работе, к сожалению.', selector: '.ticket-carousel .ticket-card', wait: 3200 },
-  { screen: 'ticketDetails', caption: 'Подтверждаем туда-обратно. Нас ещё ждут задачи.', text: 'Подтвердить выбор', wait: 2600 },
+  { screen: 'ticketDetails', caption: 'Оформляем билет в Казань. Нас ещё ждут задачи.', text: 'Оформить', wait: 2600 },
+  { screen: 'ticketDetails', caption: 'И обратно. Три дня — по заявке.', text: 'Оформить', wait: 2200 },
   { screen: 'withoutHotel', caption: 'Коллеги, поправка. Отель\nвсё-таки потребуется.', selector: '.housing-none', wait: 3800 },
   { screen: 'hotels', caption: 'Рядом с офисом. С уважением к лишним минутам сна.', selector: 'button.hotel-card', wait: 2600 },
   { screen: 'hotel', caption: 'Отель одобряем. Осталось выбрать номер.', selector: '.rooms', view: true, wait: 2000 },
@@ -105,7 +107,7 @@ export function GuidePanel({screen,auto,caption,onMode}:{
   return <aside className={`guide-panel ${auto ? 'guide-auto' : 'guide-manual'}`} aria-label="Подсказки по сценарию">
     {auto && <><div className="guide-person"><img src={import.meta.env.BASE_URL+'assets/stage/guide-horse-worker.png'} alt="Конь-работяга в помятом плаще и шляпе" /></div>
     <div className="guide-caption" aria-live="polite" key={caption || screen}>
-      <p>{caption}</p>
+      <Paragraph>{caption}</Paragraph>
     </div>
     </>}
     <div className="guide-modes" role="group" aria-label="Режим просмотра">

@@ -45,8 +45,8 @@
 .ticket-half { position:absolute; left:0; width:240px; height:171.5px; transform-style:preserve-3d; }
 .ticket-half-top { top:0; }
 .ticket-half-bottom { top:50%; transform-origin:50% 0; transform:rotateX(179deg); }
-.ticket-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; mask-image:url('../public/assets/documents/aeroflot-demo.png'); mask-size:240px 343px; mask-repeat:no-repeat; }
-.ticket-front { background:url('../public/assets/documents/aeroflot-demo.png') 0 0 / 240px 343px no-repeat; }
+.ticket-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; mask-image:var(--receipt-image); mask-size:240px 343px; mask-repeat:no-repeat; }
+.ticket-front { background:var(--receipt-image) 0 0 / 240px 343px no-repeat; }
 .ticket-half-bottom .ticket-face { mask-position:0 bottom; }
 .ticket-half-bottom .ticket-front { background-position:0 bottom; }
 .ticket-back { transform:rotateX(180deg); background:#eeeae2; }

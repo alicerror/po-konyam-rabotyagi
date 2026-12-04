@@ -216,7 +216,7 @@ body:has(.guide-auto) .app-shell :focus-visible { outline:none; }
   mix-blend-mode:normal;
 }
 .home-trip-cards article > img[src$="0d482.png"] {
-  inset:0; width:100%; height:100%; object-fit:contain; object-position:center;
+  inset:0; width:100%; height:100%; object-fit:cover; object-position:center 8%;
 }
 
 /* Date and itinerary captions share one right edge, including long connections. */
@@ -252,3 +252,23 @@ body:has(.guide-auto) .app-shell :focus-visible { outline:none; }
 /* Submitted trip: the list owns the single 24px gap below navigation. */
 .screen.submitted-trip > .trip-search.trip-search-submitted { height:76px; padding-bottom:0; }
 .screen.scroll-screen.submitted-trip > .trip-search-submitted + .screen-content { height:calc(100% - 138px); padding-top:24px; }
+
+/* Booking trial: keep the 56px document button inside its own grid track. */
+.screen > .trip-search:has(> .documents-menu-button) {
+  grid-template-columns:32px minmax(0,1fr) 56px;
+  padding-right:16px;
+  overflow:visible;
+  background:transparent;
+  z-index:16;
+}
+.screen > .trip-search > .documents-menu-button { margin-right:0; justify-self:end; }
+.screen:not(.hotels-screen) > .trip-search:not(.trip-search-submitted) {
+  height:100px; padding-top:24px; padding-bottom:20px;
+}
+.screen:not(.hotels-screen) > .trip-search.trip-search-submitted {
+  height:96px; padding-top:40px; padding-bottom:0;
+}
+.screen.scroll-screen:has(> .trip-search:not(.trip-search-submitted)) > .screen-content { height:calc(100% - 162px); }
+.screen.scroll-screen.submitted-trip > .trip-search-submitted + .screen-content { height:calc(100% - 158px); }
+.screen.scroll-screen:has(> .trip-search:not(.trip-search-submitted)):has(> .bottom-nav) > .screen-content { height:calc(100% - 248px); }
+.screen.scroll-screen:has(> .trip-search:not(.trip-search-submitted)):has(> .sticky-action) > .screen-content { height:calc(100% - 282px); }

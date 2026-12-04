@@ -37,3 +37,13 @@ test('documents cannot claim an unselected flight or cancelled hotel is confirme
   assert.equal(cancelled[1], 'Отель отменён');
   assert.equal(cancelled[2], 'Готовится');
 });
+
+import { documentActions } from '../src/documentState.ts';
+test('document rows distinguish pending services from confirmed refusal', () => {
+  const state = {ticketsAvailable:false,hotelCancelled:false,housingSelected:false,submitted:false};
+  assert.deepEqual(documentActions(state).slice(0,2), ['tickets','hotels']);
+  const declined = {...state,ticketsDeclined:true,housingDeclined:true};
+  assert.deepEqual(documentActions(declined).slice(0,2), ['trip','trip']);
+  assert.deepEqual(documentSubtitles(declined).slice(0,2), ['Билеты не потребуются','Жилье не потребуется']);
+  assert.deepEqual(documentActions({...declined,ticketsAvailable:true,housingSelected:true}).slice(0,2), ['view','none']);
+});

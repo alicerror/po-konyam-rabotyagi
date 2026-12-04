@@ -55,3 +55,66 @@
 
 .flight-search > .flight-favorite { justify-items:end; }
 .flight-favorite img { transform-origin:right center; }
+
+/* Recommendations share the page; only each ticket bundle has a surface. */
+.flight-results > .flight-recommendations { padding:0; overflow:visible; background:transparent; border-radius:0; min-width:0; }
+.flight-recommendations .ticket-carousel { margin:16px -16px -2px; padding:16px 16px 2px; scroll-padding-inline:16px; }
+
+.flight-exception { display:flex; flex-direction:column; gap:20px; }
+.flight-exception h2 { font:var(--title-form); margin:0; }
+.flight-exception p { color:var(--secondary); margin:16px 0 0; font:var(--body-small); }
+.flight-exception-summary { display:flex; flex-direction:column; gap:8px; padding:20px; border-radius:24px; background:var(--surface); }
+.flight-exception-summary small { color:var(--secondary); }
+.flight-exception .comment { margin:0; }
+.flight-exception-actions { display:flex; flex-direction:column; gap:12px; margin-top:12px; }
+.flight-exception-actions .primary { width:100%; }
+.flight-exception [role=alert] { color:#ff9c55; font:var(--body-small); }
+
+.flight-exception { gap:24px; }
+.flight-exception .sheet-title { gap:12px; align-items:baseline; }
+.flight-exception .sheet-title h2 { flex:1; }
+.flight-conditions { color:var(--action); background:none; padding:0; font:var(--body-small); min-height:44px; }
+.flight-alternatives h3 { margin:0; font:var(--subtitle-large); }
+.flight-alternatives-scroll { display:flex; gap:12px; margin:0 -16px; padding:24px 16px 0; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; }
+.flight-alternatives-scroll .manual-flight-card { flex:0 0 320px; scroll-snap-align:start; }
+.flight-exception .manual-flight-card { background:var(--surface); }
+.flight-exception-actions { margin-top:8px; }
+.flight-justify-header { position:relative; display:flex; align-items:center; justify-content:center; min-height:44px; margin-bottom:8px; }
+.flight-justify-header button { position:absolute; left:0; background:none; color:var(--action); padding:0; min-height:44px; }
+.flight-justify-header strong { font:var(--subtitle-large); }
+.flight-approval-chip { display:flex; align-items:center; gap:4px; width:fit-content; padding:4px 8px; border-radius:12px; background:#ff8900; color:#fff; font:600 14px/18px var(--font-display); transform:rotate(-2deg); margin:0; position:absolute; top:-13px; left:20px; z-index:2; }
+.flight-approval-chip img { width:16px; height:16px; }
+
+.flights-card:has(> .flight-approval-chip) { position:relative; padding-top:32px; overflow:visible; }
+
+/* Ticket details: both segments keep the same vertical inset. */
+.ticket-details-screen .ticket-card.bundle { padding-block:0; }
+
+/* Flight equivalent of Figma 118:7118 (118:7074). */
+.sheet:has(> .flight-exception-alternatives) { padding:44px 20px 48px; }
+.flight-exception-alternatives .sheet-title { align-items:center; }
+.flight-exception-alternatives .sheet-title h2 { font:600 24px/26px var(--font-display); letter-spacing:-.24px; }
+.flight-exception-alternatives .flight-conditions { min-height:0; font:500 16px/22px var(--font-display); letter-spacing:.32px; color:#428bf9; position:relative; }
+.flight-exception-alternatives .flight-conditions::after { content:''; position:absolute; inset:-11px 0; }
+.flight-exception-alternatives p { margin-top:12px; font:400 16px/18px var(--font-display); letter-spacing:.32px; }
+.flight-exception-alternatives .flight-alternatives h3 { font:700 18px/22px var(--font-display); letter-spacing:.18px; }
+.flight-exception-alternatives .flight-alternatives-scroll { margin:0; padding:20px 0 0; }
+.flight-exception-alternatives .flight-exception-actions { gap:12px; margin-top:8px; }
+.flight-exception-alternatives .flight-exception-actions > button { margin:0; min-height:56px; }
+
+/* Full-height justification sheet, Figma 118:7179. */
+.sheet:has(> .flight-exception-justify) { height:calc(100% - 62px); padding:8px 0 0; overflow:hidden; }
+.sheet:has(> .flight-exception-justify) > .grabber { display:none; }
+.flight-exception-justify { height:100%; gap:0; min-height:0; }
+.flight-exception-justify .flight-justify-header { flex:none; height:56px; min-height:56px; margin:0 0 24px; padding:0 16px; }
+.flight-exception-justify .flight-justify-header button { left:16px; font:400 18px/24px var(--font-display); letter-spacing:.24px; color:#428bf9; }
+.flight-exception-justify .flight-justify-header strong { font:700 18px/22px var(--font-display); letter-spacing:.18px; }
+.flight-justify-body { flex:1; min-height:0; overflow-y:auto; scrollbar-width:none; padding:0 16px 32px; display:flex; flex-direction:column; gap:24px; }
+.flight-justify-body > * { flex-shrink:0; }
+.flight-justify-body h2 { font:600 24px/26px var(--font-display); letter-spacing:-.24px; }
+.flight-justify-body p { margin:12px 0 0; font:400 16px/18px var(--font-display); letter-spacing:.32px; }
+.flight-justify-body .comment { padding:20px; border-radius:12px; background:var(--surface); }
+.flight-justify-body .comment > small { font:400 14px/18px var(--font-display); letter-spacing:.32px; margin-bottom:8px; }
+.flight-justify-body .comment textarea { height:60px; min-height:60px; padding:0 24px 0 0; font:400 16px/20px var(--font-display); letter-spacing:.38px; resize:none; }
+.flight-comment-edit { position:absolute; width:16px; height:16px; right:20px; bottom:20px; pointer-events:none; }
+.flight-exception-justify .flight-exception-actions { flex:none; margin:0; padding:16px 16px 48px; border-radius:24px 24px 0 0; background:#2c2c2e; }

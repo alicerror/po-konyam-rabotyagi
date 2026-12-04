@@ -1,8 +1,8 @@
 import type { ManualPair } from './manualFlights';
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { Caption, Paragraph } from './Typography';
 import './documents.css';
-import { documentSubtitles } from './documentState';
+import { documentSubtitles, documentActions } from './documentState';
 import { ticketReceiptSvg } from './ticketReceipt';
 
 const assets = `${import.meta.env.BASE_URL}assets/documents/`;
@@ -15,28 +15,30 @@ const rows = [
 ];
 function DocIcon({ file }: { file: string }) { return <img src={assets + file} width="24" height="24" alt="" />; }
 
-function UnfoldingTicket() {
+function UnfoldingTicket({src}:{src:string}) {
   const [ready, setReady] = useState(false);
   return <div className="ticket-document-frame">
-    <div className={`ticket-paper ${ready ? 'is-ready' : ''}`}>
+    <div className={`ticket-paper ${ready ? 'is-ready' : ''}`} style={{'--receipt-image': `url("${src}")`} as CSSProperties}>
       <div className="ticket-fold-art" aria-hidden="true">
         <div className="ticket-half ticket-half-top"><div className="ticket-face ticket-front" /></div>
         <div className="ticket-half ticket-half-bottom"><div className="ticket-face ticket-front" /><div className="ticket-face ticket-back" /></div>
       </div>
-      <img className="ticket-document-preview" src={sample} width="240" height="343" onLoad={() => setReady(true)} alt="Образец квитанции Аэрофлота: Москва — Казань 25 ноября, обратно 27 ноября" />
+      <img className="ticket-document-preview" src={src} width="240" height="343" onLoad={() => setReady(true)} alt="Маршрутная квитанция выбранных рейсов: Москва — Казань и обратно" />
     </div>
   </div>;
 }
 
 type Props = {
   manualPair?: ManualPair | null; ticketIndex: number; ticketsAvailable: boolean; hotelCancelled: boolean; housingSelected: boolean; submitted: boolean;
+  ticketsDeclined: boolean; housingDeclined: boolean;
+  onChooseTickets: () => void; onChooseHousing: () => void; onOpenTrip: () => void;
   directViewer?: boolean;
   onViewerClose?: () => void;
   chrome: ReactNode;
   message: (text: string) => void;
   renderSheet: (children: ReactNode, close: () => void) => ReactNode;
 };
-export function DocumentsScreen({ chrome, message, renderSheet, directViewer = false, onViewerClose, manualPair, ticketIndex, ticketsAvailable, hotelCancelled, housingSelected, submitted }: Props) {
+export function DocumentsScreen({ chrome, message, renderSheet, directViewer = false, onViewerClose, manualPair, ticketIndex, ticketsAvailable, hotelCancelled, housingSelected, submitted, ticketsDeclined, housingDeclined, onChooseTickets, onChooseHousing, onOpenTrip }: Props) {
   const receipt = ticketIndex === 0 && !manualPair ? sample : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ticketReceiptSvg(ticketIndex, manualPair));
   const filename = ticketIndex === 0 && !manualPair ? 'aviabilety-demo.png' : 'aviabilety-demo.svg';
   const root = useRef<HTMLDivElement>(null);
@@ -66,7 +68,9 @@ export function DocumentsScreen({ chrome, message, renderSheet, directViewer = f
       if (!(error instanceof DOMException && error.name === 'AbortError')) message('Не удалось открыть общий доступ');
     }
   }
-  const subtitles = documentSubtitles({ticketsAvailable, hotelCancelled, housingSelected, submitted});
+  const state = {ticketsAvailable, hotelCancelled, housingSelected, submitted, ticketsDeclined, housingDeclined};
+  const subtitles = documentSubtitles(state);
+  const actions = documentActions(state);
   const unavailable = () => message('Этот документ пока не добавлен');
   return <div ref={root} className="screen documents-screen">
     {chrome}
@@ -76,11 +80,15 @@ export function DocumentsScreen({ chrome, message, renderSheet, directViewer = f
         <h1>Все важное под рукой</h1>
         <section className="documents-card">
           <h2>Документы к поездке</h2>
-          <div className="document-rows">{rows.map(([title, , icon], index) => <button className="document-row" key={title} onClick={index === 0 && ticketsAvailable ? () => setViewer(true) : unavailable}>
+          <div className="document-rows">{rows.map(([title, , icon], index) => {
+            const action = actions[index];
+            const Row = action === 'none' ? 'div' : 'button';
+            const onClick = action === 'view' ? () => setViewer(true) : action === 'tickets' ? onChooseTickets : action === 'hotels' ? onChooseHousing : action === 'trip' ? onOpenTrip : action === 'unavailable' ? unavailable : undefined;
+            return <Row className="document-row" key={title} onClick={onClick}>
             <span className="document-icon"><DocIcon file={icon} /></span>
             <span className="document-copy"><span className="document-title">{title}{index === 0 && ticketsAvailable && <span className="document-issued-dot" aria-hidden="true" />}</span><Caption>{subtitles[index]}</Caption></span>
-            <DocIcon file={index === 0 ? 'f7137.svg' : '4fe93.svg'} />
-          </button>)}</div>
+            {action !== 'none' && <DocIcon file={index === 0 ? 'f7137.svg' : '4fe93.svg'} />}
+          </Row>;})}</div>
         </section>
         <div className="documents-shortcuts">
           {([['Загрузить','23c63.svg', () => upload.current?.click()], ['Сканировать','12174.svg', () => scan.current?.click()], ['Чек','ee5d7.svg', () => upload.current?.click()], ['Подписать','90f11.svg', () => message('Сервис подписания пока не подключён')]] as const).map(([label, icon, action]) => <button key={label} onClick={action}><span><DocIcon file={icon} /></span>{label}</button>)}
@@ -99,7 +107,7 @@ export function DocumentsScreen({ chrome, message, renderSheet, directViewer = f
     {viewer && <div className={`document-modal-root ${closing ? 'is-closing' : ''}`}>{renderSheet(<>
       <header className="document-viewer-header"><button onClick={close}>Закрыть</button><DocIcon file="45d13.svg" /></header>
       <div className="document-viewer-content" data-scroll="document-preview">
-        <>{ticketIndex === 0 && !manualPair ? <UnfoldingTicket /> : <img className="ticket-document-preview" src={receipt} width="240" height="343" alt="Образец квитанции выбранных авиабилетов" />}</>
+        <UnfoldingTicket key={receipt} src={receipt} />
         <h2>Ваши авиабилеты</h2>
         <div className="document-actions">
           <button onClick={share}><DocIcon file="06ce0.svg" /><span>Поделиться<br />билетами</span></button>

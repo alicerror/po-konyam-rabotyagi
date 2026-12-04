@@ -1,7 +1,7 @@
 import type { ticketBundles } from './tripData';
 export type Flight = typeof ticketBundles[number]['flights'][number];
 export type ManualFlight = Flight & { id: string; price: number; baggageKg: number; stops: number; badge?: string };
-export type ManualPair = { outboundId: string; returnId: string };
+export type ManualPair = { outboundId: string; returnId: string; justifications?: Record<string, string> };
 // Illustrative inventory for 25–27 November, not live airline prices.
 // The prototype policy fixture allows up to 6,000 ₽ per direction.
 export const flightLimit = 6000;
@@ -35,7 +35,7 @@ export function manualBundle(pair:ManualPair) {
   return { label, icon:'documents/hint-route.svg', tone:'manual', flights };
 }
 export type FlightFilters={limit:boolean;baggage:boolean;direct:boolean;oneStop:boolean;airlines:string[];sort:'best'|'price'|'departure'};
-export const defaultFlightFilters:FlightFilters={limit:true,baggage:false,direct:false,oneStop:false,airlines:[],sort:'best'};
+export const defaultFlightFilters:FlightFilters={limit:false,baggage:false,direct:false,oneStop:false,airlines:[],sort:'best'};
 export function filterFlights(flights:ManualFlight[],f:FlightFilters) {
   const result=flights.filter(x=>(!f.limit||x.price<=flightLimit)&&(!f.baggage||x.baggageKg>0)&&(!f.direct||x.stops===0)&&(!f.oneStop||x.stops<=1)&&(!f.airlines.length||f.airlines.includes(x.airline)));
   return result.sort((a,b)=>f.sort==='departure'?a.departure.localeCompare(b.departure):a.price-b.price);

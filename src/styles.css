@@ -81,8 +81,8 @@ h1,h2,h3,p { margin: 0; }
 .home-trip-cards { display:flex; gap:12px; overflow-x:auto; scrollbar-width:none; }
 .home-trip-cards article { position:relative; isolation:isolate; flex:0 0 298px; height:168px; padding:12px; border-radius:24px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; }
 .home-trip-cards article > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
-.home-trip-cards article:first-child > img { height:221.73%; top:-33.07%; }
-.home-trip-cards article::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(#0003,#0009); }
+.home-trip-cards article > img[src$="ef5b4.png"] { height:221.73%; top:-33.07%; }
+.home-trip-cards article::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, #0000 30%, #0006 100%); }
 .home-trip-cards article > span { background:#1c1c1e; border-radius:12px; padding:4px 8px; font-size:14px; line-height:16px; font-weight:600; }
 .home-trip-cards article > .draft { background:#428bf9; }
 .home-trip-cards h3 { font-size:18px; line-height:24px; letter-spacing:.32px; }
@@ -285,3 +285,26 @@ h1,h2,h3,p { margin: 0; }
   .app-shell { width:402px; min-height:874px; border-radius:48px; }
   .screen { width:402px; height:874px; min-height:874px; border-radius:48px; }
 }
+
+.home-trip-cards .kazan-current-trip { background:#4c627e; }
+.home-trip-cards .kazan-current-trip > .kazan-photo { object-fit:cover; object-position:center 5%; }
+.home-trip-cards .kazan-current-trip > .pending { background:#ff8a00; }
+.home-trip-cards .trip-card-open { position:absolute; inset:0; width:100%; height:100%; border-radius:24px; background:transparent; }
+.home-trip-cards .trip-card-open:focus-visible { outline:2px solid #428bf9; outline-offset:-3px; }
+
+.home-trip-cards article > .kazan-photo { object-fit:cover; object-position:center 15%; }
+.home-trip-cards article > .ufa-photo { object-fit:cover; object-position:center; }
+
+/* Updated Travel Card instances from Figma 360:8703–8706. */
+.home-trip-cards article { height:164px; gap:72px; justify-content:flex-start; box-shadow:0 1px 2px #0000004d,0 1px 3px 1px #00000026; }
+.home-trip-cards article > span { flex-shrink:0; letter-spacing:.32px; }
+.home-trip-cards article h3 { font:700 18px/22px var(--font-display); letter-spacing:.18px; }
+.home-trip-cards article p { font:400 14px/18px var(--font-display); letter-spacing:.32px; color:rgb(255 255 255 / 70%); margin-top:4px; }
+.home-trip-cards article::after { background:linear-gradient(#0000001a,#0000001a),linear-gradient(180.168deg,rgba(17,17,17,.048) 48.928%,rgba(0,0,0,.6) 92.569%); }
+.home-trip-cards .kazan-current-trip::after,.home-trip-cards .kazan-trip::after { background:linear-gradient(#0000001a,#0000001a),linear-gradient(180.168deg,rgba(17,17,17,.06) 48.928%,rgba(0,0,0,.75) 92.569%); }
+.home-trip-cards .kazan-current-trip > .kazan-photo,.home-trip-cards article > .kazan-photo,.home-trip-cards article > .ufa-photo { object-fit:cover; object-position:center; }
+.home-trip-cards article > .petersburg-photo { width:100%; height:221.73%; top:-33.07%; object-fit:fill; }
+.home-trip-cards .kazan-current-trip > .pending { background:linear-gradient(90deg,#ff7406,#ff9606); }
+
+.home-trip-cards article > .trip-refresh { position:absolute; top:12px; right:12px; width:48px; height:48px; padding:12px; border-radius:24px; background:rgba(51,51,51,.32); backdrop-filter:blur(4px); box-shadow:0 2px 4px rgba(141,139,139,.25); }
+.home-trip-cards .trip-refresh img { width:24px; height:24px; }
