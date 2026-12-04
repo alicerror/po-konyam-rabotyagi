@@ -64,22 +64,16 @@ function LivingField({active,paused}:{active:boolean;paused:boolean}) {
   </div>)}</div>;
 }
 export function PrototypeStage({children}:{children:ReactNode}) {
-  const [universe,setUniverse]=useState(()=>{try{return localStorage.getItem('prototype-universe')==='true';}catch{return false;}});
   const [paused,setPaused]=useState(false);
   const [scale,setScale]=useState(.86);
   useEffect(()=>{const resize=()=>setScale(Math.max(.6,Math.min(.86,(innerHeight-100)/920)));resize();window.addEventListener('resize',resize);return()=>window.removeEventListener('resize',resize);},[]);
-  const toggle=()=>setUniverse(value=>{try{localStorage.setItem('prototype-universe',String(!value));}catch{/* Optional preference. */}return !value;});
-  return <div className={'prototype-stage '+(universe?'universe-open':'universe-closed')+(paused?' stage-paused':'')} style={{'--phone-scale':scale} as CSSProperties}>
+  return <div className={'prototype-stage universe-open'+(paused?' stage-paused':'')} style={{'--phone-scale':scale} as CSSProperties}>
     <div className="stage-scenery" aria-hidden="true">
       <div className="field-haze" />
       {Array.from({length:150},(_,i)=><svg key={i} className="field-wheat" shapeRendering="crispEdges" viewBox="0 0 16 48" style={{left:((i*61.803)%100)+'%',top:(2+(i*37.719)%93)+'%',height:(22+(i*7)%27)+'px',animationDelay:'-'+i%9+'s',opacity:.07+(i%5)*.02}}><path d="M7 47V6h2v41zM5 5h2v4H5zM3 12h4v3H5v-1H3zM9 9h4v3h-2v2H9zM2 20h3v2h2v3H5v-2H2zM9 17h5v3h-2v2H9zM2 29h3v2h2v3H5v-2H2zM9 26h5v3h-2v2H9z" fill="currentColor" /></svg>)}
-      <LivingField active={universe} paused={paused} />
+      <LivingField active={true} paused={paused} />
     </div>
     <div className="stage-phone-space"><div className="stage-phone">{children}</div></div>
-    <button className="page-corner" aria-label={universe?'Вернуть обычный фон':'Открыть rabotyagi universe'} aria-pressed={universe} onClick={toggle}>
-      <span className="corner-copy"><span>непаханное поле</span><strong>rabotyagi universe</strong><span className="corner-hint">{universe?'свернуть мир ↗':'раскрыть поле ↙'}</span></span>
-      <span className="corner-fold" aria-hidden="true" />
-    </button>
-    {universe&&<button className="stage-pause" aria-pressed={paused} onClick={()=>setPaused(value=>!value)}>{paused?'Продолжить движение':'Пауза'}</button>}
+    <button className="stage-pause" aria-pressed={paused} onClick={()=>setPaused(value=>!value)}>{paused?'Продолжить движение':'Пауза'}</button>
   </div>;
 }
