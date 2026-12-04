@@ -80,15 +80,15 @@ export function DemoPlayer({ screen, setComment, comment, onExit, onReplay }: {
             typed.current = Math.min(comment.length, typed.current + 3);
             setComment(comment.slice(0, typed.current));
             if (typed.current === comment.length) { clearInterval(typing); setStep(value => value + 1); }
-          }, 65);
+          }, 55);
         } else {
           if (!current.view && target?.matches('button, [role="button"]')) {
             setPointer(previous => previous ? {...previous,tap:previous.tap+1} : previous);
             press = window.setTimeout(() => { target?.click(); setStep(value => value + 1); }, 180);
           } else setStep(value => value + 1);
         }
-      }, target ? 800 : 0);
-    }, current.wait ?? 1800);
+      }, target ? 650 : 0);
+    }, Math.round((current.wait ?? 1800) * .85));
     return () => { clearTimeout(timer); clearTimeout(action); clearInterval(typing); clearTimeout(move); clearTimeout(press); };
   }, [step, paused, hidden, finished, error, comment, setComment]);
   return <>
