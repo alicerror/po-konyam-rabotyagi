@@ -518,10 +518,12 @@ function restoreAuthoredComment(value: string) {
 }
 
 const isolatedPreview = new URLSearchParams(window.location.search).has('qa');
+// Keep manual progress within this page visit; a fresh visit starts a new demo.
+let currentVisitDraft: string | null = null;
 function readDraft(demo = false) {
   if (demo || isolatedPreview) return null;
   try {
-    const value = JSON.parse(localStorage.getItem('rabotyagi-draft') || 'null');
+    const value = JSON.parse(currentVisitDraft || 'null');
     if (value && typeof value.options?.tickets === 'boolean' && typeof value.options?.housing === 'boolean' && rooms.some(room => room.id === value.roomId)) return value;
   } catch { /* Storage is optional for the local prototype. */ }
   return null;
@@ -612,7 +614,7 @@ function TripApp({ demo, onExit, onReplay, onStart }: { demo: boolean; onExit: (
   };
   useEffect(() => {
     if (isolatedPreview || demo) return;
-    try { localStorage.setItem('rabotyagi-draft', JSON.stringify({ hasTrip, hotelRequest, screen, documentsReturn, hotelReturn, documentsHintPending, ticketsConfirmed, hotelSearchSaved, options, housing, accommodation: housing === 'pending' ? { status: 'unresolved' } : housing === 'declined' ? { status: 'declined' } : { status: 'selected', hotelId: 'black-swan', roomId, policy: getRoom(roomId).policy }, roomId, ticketIndex, manualPair, baggage, notify, comment, status: submitted ? 'sent' : 'draft' })); } catch { /* Private mode can disable storage. */ }
+    try { currentVisitDraft = JSON.stringify({ hasTrip, hotelRequest, screen, documentsReturn, hotelReturn, documentsHintPending, ticketsConfirmed, hotelSearchSaved, options, housing, accommodation: housing === 'pending' ? { status: 'unresolved' } : housing === 'declined' ? { status: 'declined' } : { status: 'selected', hotelId: 'black-swan', roomId, policy: getRoom(roomId).policy }, roomId, ticketIndex, manualPair, baggage, notify, comment, status: submitted ? 'sent' : 'draft' }); } catch { /* Private mode can disable storage. */ }
   }, [hasTrip, hotelRequest, demo, submitted, options, housing, roomId, ticketIndex, manualPair, baggage, notify, comment, screen, hotelReturn, documentsReturn, documentsHintPending, ticketsConfirmed, hotelSearchSaved]);
   const cancelAccommodation = () => {
     setHousing('declined');
