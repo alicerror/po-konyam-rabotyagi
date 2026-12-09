@@ -103,6 +103,6 @@ export function Showcase(){
  </>}
  {!thumbnail&&<div className="viewer-backdrop" onClick={()=>setViewer(false)} aria-hidden="true"/>}
  <main ref={area} className="deck-main" role={expanded?'dialog':undefined} aria-modal={expanded?true:undefined} aria-label={current.title}>
- {!thumbnail&&<button ref={expandButton} className="viewer-expand" aria-label={expanded?'Свернуть просмотр':'Развернуть просмотр'} onClick={()=>setViewer(!expanded)}>{expanded?<Minimize2 size={18}/>:<Maximize2 size={18}/>}</button>}<div className="deck-scene"><ScenarioSound enabled={!thumbnail} scenarioId={current.id}><div style={{display:'contents'}} key={index+'-'+viewerRun}>{content}</div></ScenarioSound></div></main>
+ {!thumbnail&&current.id!=='finale'&&<button ref={expandButton} className="viewer-expand" aria-label={expanded?'Свернуть просмотр':'Развернуть просмотр'} onClick={()=>setViewer(!expanded)}>{expanded?<Minimize2 size={18}/>:<Maximize2 size={18}/>}</button>}<div className="deck-scene"><ScenarioSound enabled={!thumbnail} scenarioId={current.id}><div style={{display:'contents'}} key={index+'-'+viewerRun}>{content}</div></ScenarioSound></div></main>
  </div>;
 }
