@@ -38,10 +38,12 @@ export function ScrollEffects({ screen, children, leaving = false }: { screen: s
     else history.push(screen);
     if (restored || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const page = root.current?.querySelector<HTMLElement>(':scope > .screen');
-    const from = screen === 'hotel' ? 'translateY(100%)'
-      : backwards ? 'translateX(-100%)' : 'translateX(100%)';
-    const animation = page?.animate([{ transform: from }, { transform: 'translate(0,0)' }], {
-      duration: 420, easing: 'cubic-bezier(.22,.61,.36,1)',
+    const softDemo = !!root.current?.closest('.primary-demo');
+    const distance = softDemo ? '22%' : '100%';
+    const from = softDemo ? 'translate(0,0)' : screen === 'hotel' ? 'translateY(100%)'
+      : backwards ? `translateX(-${distance})` : `translateX(${distance})`;
+    const animation = page?.animate([{ transform: from, opacity: softDemo ? .65 : 1 }, { transform: 'translate(0,0)', opacity: 1 }], {
+      duration: softDemo ? 600 : 420, easing: softDemo ? 'cubic-bezier(.4,0,.2,1)' : 'cubic-bezier(.22,.61,.36,1)',
     });
     return () => animation?.cancel();
   }, [screen]);

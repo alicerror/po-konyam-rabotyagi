@@ -137,3 +137,315 @@ html:has(.filmstrip),body:has(.filmstrip){background:#171716}
 .filmstrip .field-time-switch[aria-checked=false] svg{color:#ffdd2d}
 .filmstrip .field-time-switch:hover{background:#343432;border-color:#ffffff70}
 @media(max-width:560px){.filmstrip .film-parade-rider{width:38px;height:38px}}
+
+/* Local playful masthead experiment. */
+.filmstrip .film-header{left:4vw;right:4vw;height:100px;display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:24px;border:0}
+.filmstrip .film-header .film-brand{position:relative;align-self:center;isolation:isolate;padding:12px 18px;border:0;color:#ffdd2d;font:400 clamp(20px,2.1vw,34px)/1.1 'Showreel Road Rage',sans-serif;transform:rotate(-3deg)}
+.film-brand:before{content:'';position:absolute;inset:0 -4px;background:#292927;z-index:-1;clip-path:polygon(0 16%,12% 9%,10% 2%,46% 8%,84% 0,81% 9%,100% 7%,94% 28%,100% 44%,94% 57%,99% 80%,85% 84%,87% 96%,49% 92%,12% 100%,14% 89%,0 92%,6% 70%,0 55%,5% 32%)}
+.filmstrip .film-parade{height:82px;width:100%;border-radius:999px;align-self:center}
+.filmstrip .field-time-switch{position:static;transform:none;align-self:center}
+.pixel-parade-scene{position:absolute;inset:0;overflow:hidden;--bite:0;--birth-glow:.5}
+.pixel-traveller{position:absolute;left:0;bottom:11px;width:56px;height:56px;transform-origin:center bottom;will-change:transform,opacity}
+.filmstrip .pixel-traveller .film-parade-rider{width:100%;height:100%}
+@media(max-width:800px){.filmstrip .film-header{gap:12px;left:3vw;right:3vw}.filmstrip .film-header .film-brand{font-size:22px;padding:12px}}
+@media(max-width:560px){.filmstrip .film-header{height:64px;gap:8px;grid-template-columns:85px minmax(0,1fr) 44px}.filmstrip .film-header .film-brand{font-size:18px;white-space:normal;padding:6px}.filmstrip .film-parade{height:56px}.pixel-traveller{bottom:7px}}
+@media(prefers-reduced-motion:reduce){.pixel-traveller{will-change:auto}}
+
+/* Pixel-edged, floating portals share the same ground plane as the procession. */
+.magic-portal{position:absolute;width:36px;height:64px;bottom:11px;z-index:2;color:#bca0ff;pointer-events:none;animation:portal-float 2.8s ease-in-out infinite}
+.portal-entry{left:14px;--portal-pulse:var(--birth-glow)}
+.portal-exit{right:14px;color:#78dfef;--portal-pulse:var(--exit-glow);animation-delay:-1.4s}
+.magic-portal svg{position:relative;width:100%;height:100%;filter:drop-shadow(0 0 4px currentColor)}
+.portal-aura{opacity:var(--portal-pulse)}
+.portal-shadow{position:absolute;left:4px;right:4px;bottom:-5px;height:4px;background:currentColor;opacity:.22;border-radius:50%;filter:blur(2px)}
+.portal-spark{position:absolute;width:3px;height:3px;background:#e6e5ff;box-shadow:0 0 5px currentColor;animation:portal-spark 1.8s ease-in-out infinite}
+.spark-one{left:-4px;top:16px}.spark-two{right:-5px;top:42px;animation-delay:-.6s}.spark-three{left:16px;top:-3px;animation-delay:-1.2s}
+@keyframes portal-float{0%,100%{translate:0 -1px}50%{translate:0 -4px}}
+@keyframes portal-spark{0%,100%{opacity:.2;translate:0 2px}50%{opacity:1;translate:0 -3px}}
+@media(max-width:560px){.magic-portal{height:43px;width:28px;bottom:8px}.portal-entry{left:18px}.portal-exit{right:18px}}
+@media(prefers-reduced-motion:reduce){.magic-portal,.portal-spark{animation:none}}
+
+/* Riders remain visible over the dark aperture, then recede into its center. */
+.pixel-traveller{z-index:3}
+.magic-portal svg{filter:drop-shadow(0 0 2px currentColor)}
+.magic-portal .portal-aura{opacity:calc(var(--portal-pulse)*.13)}
+.portal-rim{opacity:.72}
+.portal-mist{animation:portal-mist 3.6s ease-in-out infinite}
+@keyframes portal-mist{0%,100%{opacity:.18}50%{opacity:.4}}
+@media(prefers-reduced-motion:reduce){.portal-mist{animation:none}}
+
+/* Explicit word spacing compensates for the brush font's overlapping swashes. */
+.film-eyebrow-words{display:inline-flex;align-items:baseline;column-gap:.65em;white-space:nowrap}
+.film-eyebrow-words>span{display:inline-block;font-kerning:none;font-variant-ligatures:none;letter-spacing:0}
+
+/* Walk through a fixed portal plane at full size; no shrinking or suction. */
+.magic-portal svg{filter:drop-shadow(0 0 1px currentColor)}
+.portal-rim{opacity:.65}
+.portal-swirl{transform-origin:20px 34px;animation:portal-swirl 9s linear infinite;opacity:.19}
+.portal-exit .portal-swirl{animation-direction:reverse}
+.portal-ping{opacity:var(--transfer-pulse);filter:drop-shadow(0 0 2px #dcecff)}
+.portal-spark{opacity:.45;box-shadow:none}
+@keyframes portal-swirl{0%{transform:rotate(0deg);opacity:.13}50%{opacity:.26}100%{transform:rotate(360deg);opacity:.13}}
+@media(prefers-reduced-motion:reduce){.portal-swirl{animation:none}}
+
+/* Native emoji use Apple Color Emoji on iOS/macOS, the platform font elsewhere. */
+.filmstrip .film-title-emoji{display:inline-block;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:.68em;line-height:1;vertical-align:.02em;margin-left:.12em;white-space:nowrap}
+.filmstrip .film-what-if{line-height:1.35;word-spacing:.28em;letter-spacing:.02em;font-kerning:none;font-variant-ligatures:none;overflow:visible}
+
+/* Breathing room around the portals and an inset pixel control beyond the exit. */
+.filmstrip .film-header{grid-template-columns:auto minmax(0,1fr)}
+.portal-entry{left:38px}
+.portal-exit{right:100px}
+.filmstrip .film-parade .field-time-switch{position:absolute;right:20px;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border:0;border-radius:0;background:#19263d;color:#e6edff;clip-path:polygon(8px 0,36px 0,36px 4px,40px 4px,40px 8px,44px 8px,44px 36px,40px 36px,40px 40px,36px 40px,36px 44px,8px 44px,8px 40px,4px 40px,4px 36px,0 36px,0 8px,4px 8px,4px 4px,8px 4px);box-shadow:inset 0 0 0 2px #8ca7cc55}
+.filmstrip .film-parade .field-time-switch svg{stroke:none;color:inherit}
+.filmstrip .film-parade.is-day .field-time-switch{background:#eaf2d4;color:#82631b;box-shadow:inset 0 0 0 2px #557f7655}
+.filmstrip .film-parade .field-time-switch:hover{filter:brightness(1.2)}
+.filmstrip .film-parade .field-time-switch:focus-visible{outline-offset:-5px}
+@media(max-width:560px){.filmstrip .film-header{grid-template-columns:85px minmax(0,1fr)}.portal-entry{left:22px}.portal-exit{right:76px}.filmstrip .film-parade .field-time-switch{right:12px}}
+
+/* One instance of each available teammate, in a compact right-aligned lane. */
+.filmstrip .film-header{grid-template-columns:minmax(0,1fr) minmax(0,760px);gap:32px}
+.filmstrip .film-header .film-brand{padding:0;transform:none;color:rgb(146 153 162 / 16%);font-size:clamp(28px,3.2vw,50px);white-space:nowrap;line-height:1.15;letter-spacing:0}
+.filmstrip .film-header .film-brand:before{display:none}
+.filmstrip .film-parade{justify-self:end;width:100%;max-width:760px}
+.filmstrip .film-parade .field-time-switch{border-radius:50%;clip-path:none;border:1px solid #8ca7cc55;box-shadow:none}
+.filmstrip .film-parade.is-day .field-time-switch{box-shadow:none;border-color:#557f7655}
+@media(max-width:1300px){.filmstrip .film-header{grid-template-columns:minmax(0,1fr) minmax(0,62%);gap:24px}.filmstrip .film-header .film-brand{font-size:clamp(24px,3vw,38px)}}
+@media(max-width:560px){.filmstrip .film-header{grid-template-columns:85px minmax(0,1fr);gap:8px}.filmstrip .film-header .film-brand{font-size:18px;white-space:normal}}
+
+/* Independent presentation header and shell themes. Phone screens keep their palette. */
+.filmstrip .film-header{grid-template-columns:minmax(0,1fr) minmax(0,680px) 44px;gap:24px;border-bottom:1px solid rgb(146 153 162 / 20%);height:112px;padding-bottom:12px;box-sizing:border-box}
+.filmstrip .film-parade{max-width:680px}
+.filmstrip .portal-exit{right:38px}
+.filmstrip .film-header>.field-time-switch{position:static;transform:none;align-self:center;width:44px;height:44px;min-width:44px;border-radius:50%;border:1px solid #ffffff26;background:#292928;color:#eeede8;display:grid;place-items:center;cursor:pointer}
+.filmstrip .film-header>.field-time-switch svg{stroke:none}
+.filmstrip.theme-day{background:#f4f3ef;color:#252521}
+.filmstrip.theme-day .film-copy h1{color:#252521}
+.filmstrip.theme-day .film-copy p{color:#686b70}
+.filmstrip.theme-day .film-what-if{color:#9b7200}
+.filmstrip.theme-day .film-card-caption{color:#686b70}
+.filmstrip.theme-day .film-card[aria-current=page] .film-card-caption{color:#8c6800}
+.filmstrip.theme-day .film-arrows button,.filmstrip.theme-day .film-header>.field-time-switch{background:#e8e7e2;color:#4c5159;border-color:#9299a240}
+.filmstrip.theme-day .film-brand{color:rgb(100 108 118 / 16%)}
+.viewer-expand{position:fixed;z-index:350;top:162px;right:calc(var(--view-right) + 68px);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff0d;background:#2b2b29;color:#c9c8c0;cursor:pointer}
+.viewer-expand:focus-visible,.field-time-switch:focus-visible{outline:2px solid #50a5ff;outline-offset:3px}
+.viewer-backdrop{position:fixed;inset:0;background:rgb(0 0 0 / 82%);z-index:400;backdrop-filter:blur(6px)}
+.filmstrip.is-expanded .deck-main{position:fixed;inset:24px max(24px,8vw) 92px;z-index:410;border-radius:28px;overflow:visible}
+.filmstrip.is-expanded .viewer-expand{top:40px;right:calc(max(24px,8vw) + 16px);z-index:420}
+.filmstrip.is-expanded .showreel-reload,.filmstrip.is-expanded .deck-main-reload{top:40px;right:calc(max(24px,8vw) + 68px);z-index:420}
+.filmstrip.is-expanded .showreel-mode,.filmstrip.is-expanded .guide-modes{left:50%;bottom:24px;z-index:420}
+@media(max-width:800px){.filmstrip .film-header{grid-template-columns:minmax(100px,1fr) minmax(0,62%) 44px;gap:12px}.filmstrip .film-header .film-brand{white-space:normal}}
+@media(max-width:560px){.filmstrip .film-header{height:72px;grid-template-columns:85px minmax(0,1fr) 44px;gap:8px;padding-bottom:8px}.filmstrip .portal-exit{right:22px}.viewer-expand{top:296px;right:calc(var(--view-right) + 68px)}.filmstrip.is-expanded .deck-main{inset:12px 8px 80px}.filmstrip.is-expanded .viewer-expand{top:20px;right:16px}.filmstrip.is-expanded .showreel-reload,.filmstrip.is-expanded .deck-main-reload{top:20px;right:68px}.filmstrip.is-expanded .showreel-mode,.filmstrip.is-expanded .guide-modes{bottom:18px}}
+@media(min-width:801px) and (max-width:1300px){.filmstrip .film-header{grid-template-columns:minmax(0,1fr) minmax(0,56%) 44px;gap:20px}.filmstrip .film-header .film-brand{font-size:clamp(26px,3vw,38px);white-space:normal}}
+.filmstrip .film-header>.field-time-switch svg{color:inherit}
+/* A single commute, split by the centred title. */
+.filmstrip .film-header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;padding-right:56px;height:112px}
+.filmstrip .film-header .film-brand{font-size:clamp(22px,2.5vw,42px);white-space:nowrap;padding:0;text-align:center}
+.filmstrip .film-header>.field-time-switch{position:absolute;right:0;top:32px}
+.filmstrip .film-header .film-parade{background:none;border-radius:0;max-width:none;height:88px;contain:none}
+.filmstrip .film-header .portal-entry{left:12px}
+.filmstrip .film-header .portal-exit{right:12px}
+.pixel-colleague{position:absolute;inset:0;animation:colleague-step .6s steps(2,end) infinite}
+.colleague-upper,.colleague-leg{position:absolute;inset:0;background-size:200% 100%;background-position:left center;background-repeat:no-repeat;image-rendering:pixelated}
+.colleague-upper{clip-path:inset(0 0 31% 0)}
+.colleague-leg{transform-origin:50% 68%;animation:colleague-leg .6s steps(2,end) infinite}
+.leg-back{clip-path:polygon(0 68%,50% 68%,50% 100%,0 100%);animation-delay:-.3s}
+.leg-front{clip-path:polygon(50% 68%,100% 68%,100% 100%,50% 100%)}
+.colleague-prop{position:absolute;inset:0;width:100%;height:100%}
+@keyframes colleague-step{50%{translate:0 -1px}}
+@keyframes colleague-leg{0%,100%{rotate:-10deg}50%{rotate:10deg}}
+/* Transparent iframe canvas prevents square corners in either presentation theme. */
+html:has(.is-thumbnail),body:has(.is-thumbnail),.filmstrip.is-thumbnail{background:transparent!important}
+.film-card-image{border-radius:13px;overflow:hidden}
+.filmstrip .deck-main{transition:inset 360ms cubic-bezier(.22,.61,.36,1),border-radius 360ms ease;z-index:1}
+.filmstrip .viewer-backdrop{opacity:0;pointer-events:none;transition:opacity 360ms ease;z-index:400}
+.filmstrip.is-expanded .viewer-backdrop{opacity:1;pointer-events:auto}
+.filmstrip.is-closing .viewer-backdrop{pointer-events:auto}
+.filmstrip.is-expanded .deck-main,.filmstrip.is-closing .deck-main{z-index:410}
+.filmstrip.is-expanded .deck-main{inset:6vh max(7vw,calc((100vw - 1100px)/2)) 120px;overflow:hidden}
+.filmstrip .viewer-expand,.filmstrip .showreel-reload,.filmstrip .deck-main-reload{transition:top 360ms ease,right 360ms ease}
+.filmstrip.is-expanded .viewer-expand{top:calc(6vh + 16px);right:calc(max(7vw,calc((100vw - 1100px)/2)) + 16px)}
+.filmstrip.is-expanded .showreel-reload,.filmstrip.is-expanded .deck-main-reload{top:calc(6vh + 16px);right:calc(max(7vw,calc((100vw - 1100px)/2)) + 68px)}
+.filmstrip .showreel-mode,.filmstrip .guide-modes{transition:left 360ms ease,bottom 360ms ease}
+.filmstrip.is-expanded .showreel-mode,.filmstrip.is-expanded .guide-modes{bottom:52px}
+@media(max-width:800px){.filmstrip .film-header{gap:8px;padding-right:50px}.filmstrip .film-header .film-brand{white-space:normal;max-width:180px;font-size:26px}}
+@media(max-width:560px){.filmstrip .film-header{height:76px;grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr);padding-right:34px;gap:0}.filmstrip .film-header .film-brand{font-size:19px}.filmstrip .film-header .film-parade{height:64px}.filmstrip .film-header>.field-time-switch{top:15px;width:32px;min-width:32px;height:44px}.filmstrip .film-header .portal-entry{left:0}.filmstrip .film-header .portal-exit{right:0}.filmstrip.is-expanded .deck-main{inset:7vh 20px 112px}.filmstrip.is-expanded .viewer-expand{top:calc(7vh + 10px);right:30px}.filmstrip.is-expanded .showreel-reload,.filmstrip.is-expanded .deck-main-reload{top:calc(7vh + 10px);right:82px}.filmstrip.is-expanded .showreel-mode,.filmstrip.is-expanded .guide-modes{bottom:48px}}
+@media(prefers-reduced-motion:reduce){.filmstrip .deck-main,.filmstrip .viewer-backdrop,.filmstrip .viewer-expand,.filmstrip .showreel-reload,.filmstrip .deck-main-reload,.filmstrip .showreel-mode,.filmstrip .guide-modes{transition:none}.pixel-colleague,.colleague-leg{animation:none}}
+/* Face the exit portal while travelling from left to right. */
+.pixel-colleague{transform:scaleX(-1)}
+/* requestAnimationFrame already advances the ring linearly; no checkpoint easing. */
+.filmstrip .restart-progress circle{transition:none}
+/* The commute enters and leaves at the viewport edges; only the inner gates remain. */
+.filmstrip .film-header{left:0;right:0;padding-right:0;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);height:120px;gap:24px}
+.filmstrip .film-header .film-parade{height:106px}
+.on-horse .portal-entry,.on-foot .portal-exit{visibility:hidden}
+.filmstrip .film-header .horse-lane .portal-exit{right:12px}
+.filmstrip .film-header .colleague-lane .portal-entry{left:12px}
+.office-walker{display:block;width:100%;height:100%;image-rendering:pixelated;animation:office-stride .7s steps(2,end) infinite}
+.office-leg{transform-origin:22px 32px;animation:office-leg .7s steps(2,end) infinite}
+.rear-leg{animation-delay:-.35s}
+@keyframes office-leg{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes office-stride{50%{translate:0 -1px}}
+.filmstrip:not(.is-expanded) .viewer-expand{top:auto;bottom:124px;right:calc(var(--view-right) + 16px)}
+.filmstrip.is-expanded .viewer-expand{bottom:auto}
+.filmstrip.is-expanded .showreel-reload,.filmstrip.is-expanded .deck-main-reload{right:calc(max(7vw,calc((100vw - 1100px)/2)) + 16px)}
+.filmstrip.is-expanded .viewer-expand{top:auto;bottom:136px;right:calc(max(7vw,calc((100vw - 1100px)/2)) + 16px)}
+@media(max-width:800px){.filmstrip .film-header{gap:12px}}
+@media(max-width:560px){.filmstrip .film-header{grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);gap:4px;height:76px}.filmstrip .film-header .film-parade{height:70px}.filmstrip:not(.is-expanded) .viewer-expand{bottom:104px}.filmstrip.is-expanded .showreel-reload,.filmstrip.is-expanded .deck-main-reload{right:30px}.filmstrip.is-expanded .viewer-expand{top:auto;bottom:128px;right:30px}}
+@media(prefers-reduced-motion:reduce){.office-walker,.office-leg{animation:none}}
+/* Two places on the same commute: moonlit countryside, then the city pavement. */
+.filmstrip .film-header{left:18px;right:18px;gap:24px}
+.filmstrip .film-header .film-parade{border-radius:999px;overflow:hidden;contain:paint}
+.filmstrip .film-header .horse-lane{background:#111f3d}
+.filmstrip .film-header .colleague-lane{background:#202c42}
+.filmstrip .film-header .horse-lane .portal-exit{right:28px}
+.filmstrip .film-header .colleague-lane .portal-entry{left:28px}
+.city-landscape{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.city-buildings{position:absolute;left:0;right:0;bottom:17px;display:flex;align-items:flex-end;gap:9px;opacity:.75}
+.city-buildings>span{position:relative;flex:1;min-width:28px;background:#33415a;border-top:3px solid #46516a}
+.city-buildings>span:after{content:'';position:absolute;inset:7px 6px 5px;background:repeating-linear-gradient(0deg,transparent 0 7px,#33415a 7px 13px),repeating-linear-gradient(90deg,#a5a17988 0 3px,transparent 3px 10px)}
+.city-moon{position:absolute;right:20%;top:11px;width:7px;height:7px;background:#c2cbd4;box-shadow:2px 0 #c2cbd4,0 2px #c2cbd4}
+.city-pavement{position:absolute;bottom:0;left:0;right:0;height:17px;border-top:3px solid #737b8d;background:repeating-linear-gradient(90deg,transparent 0 31px,#333b4b 31px 33px),linear-gradient(#555e70 0 8px,#3b4457 8px 10px,#475163 10px)}
+.individual-colleague{transform:scaleX(-1);animation:colleague-step .7s steps(2,end) infinite}
+.individual-colleague .colleague-leg{animation-duration:.7s}
+.color-restored .colleague-upper,.color-restored .colleague-leg{filter:sepia(1) saturate(.85) hue-rotate(165deg)}
+.colleague-warm-face,.colleague-leather-bag{position:absolute;inset:0;background-size:200% 100%;background-position:left center;background-repeat:no-repeat;image-rendering:pixelated;filter:sepia(.9) saturate(1.25) hue-rotate(345deg)}
+.colleague-warm-face{clip-path:polygon(39% 0,58% 0,58% 21%,40% 23%)}
+.colleague-leather-bag{clip-path:polygon(55% 23%,68% 44%,69% 59%,56% 61%,51% 47%);filter:sepia(1) saturate(1.5) brightness(.85)}
+@media(max-width:560px){.filmstrip .film-header{left:6px;right:6px;gap:4px}.filmstrip .film-header .horse-lane .portal-exit{right:8px}.filmstrip .film-header .colleague-lane .portal-entry{left:8px}.city-buildings{gap:5px}.city-buildings>span{min-width:16px}}
+/* Terminal windows overlook the apron and a distant take-off. */
+.filmstrip .film-header .colleague-lane{background:#1d3048}
+.airport-landscape{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.airport-sky{position:absolute;inset:0 0 22px;background:linear-gradient(#14243f,#385470)}
+.airport-runway{position:absolute;left:0;right:0;bottom:17px;height:22px;background:repeating-linear-gradient(90deg,transparent 0 26px,#c5af6a 26px 31px,transparent 31px 57px) 0 14px/100% 2px no-repeat,#3d4a5a;border-top:2px solid #596778}
+.airport-plane{position:absolute;width:62px;height:24px}
+.parked-plane{left:55%;bottom:31px;opacity:.7}
+.flying-plane{left:-70px;top:42px;width:48px;height:18px;animation:airport-takeoff 16s linear infinite;opacity:0}
+.airport-glass{position:absolute;inset:0 0 16px;border-top:6px solid #48566a;border-bottom:4px solid #68768a;background:repeating-linear-gradient(90deg,transparent 0 67px,#526175 67px 71px,#293a50 71px 73px),linear-gradient(115deg,transparent 16%,#c5e5ff0c 16% 21%,transparent 21% 58%,#c5e5ff09 58% 65%,transparent 65%)}
+.airport-floor{position:absolute;inset:auto 0 0;height:16px;background:repeating-linear-gradient(90deg,transparent 0 45px,#4b5767 45px 47px),linear-gradient(#788594 0 3px,#5b6879 3px 12px,#444f60 12px)}
+@keyframes airport-takeoff{0%{left:-70px;top:47px;opacity:0}8%{opacity:.8}85%{opacity:.8}100%{left:110%;top:-15px;opacity:0}}
+@media(prefers-reduced-motion:reduce){.flying-plane{animation:none;left:22%;top:16px;opacity:.65}}
+/* Lower strips breathe above and below, but meet the viewport at their outer ends. */
+.filmstrip .film-header{left:0;right:0;top:14px;height:96px;padding-bottom:14px;gap:28px}
+.filmstrip .film-header .film-parade{height:76px;align-self:start}
+.filmstrip .film-header .horse-lane{border-radius:0 40px 40px 0}
+.filmstrip .film-header .colleague-lane{border-radius:40px 0 0 40px}
+.filmstrip .film-header .magic-portal{height:55px;width:32px;bottom:10px}
+.filmstrip .film-header .horse-lane .portal-exit{right:20px}
+.filmstrip .film-header .colleague-lane .portal-entry{left:20px}
+.filmstrip .pixel-traveller{bottom:9px}
+.filmstrip .individual-colleague{animation:walking-weight var(--walk-cycle,1s) linear infinite}
+.individual-colleague .colleague-upper{clip-path:inset(0 0 35% 0)}
+.individual-colleague .colleague-leg{animation:walking-thigh var(--walk-cycle,1s) linear infinite;transform-origin:50% 64%}
+.individual-colleague .leg-back{clip-path:polygon(0 64%,50% 64%,50% 84%,0 84%);animation-delay:calc(var(--walk-cycle,1s) / -2)}
+.individual-colleague .leg-front{clip-path:polygon(50% 64%,100% 64%,100% 84%,50% 84%)}
+.colleague-shin{position:absolute;inset:0;background-size:200% 100%;background-position:left center;background-repeat:no-repeat;image-rendering:pixelated;transform-origin:50% 81%;animation:walking-shin var(--walk-cycle,1s) linear infinite}
+.shin-back{clip-path:polygon(0 81%,50% 81%,50% 100%,0 100%);animation-delay:calc(var(--walk-cycle,1s) / -2)}
+.shin-front{clip-path:polygon(50% 81%,100% 81%,100% 100%,50% 100%)}
+.color-restored .colleague-shin{filter:sepia(1) saturate(.85) hue-rotate(165deg)}
+@keyframes walking-weight{0%,50%,100%{translate:0 0}25%,75%{translate:0 -1px}}
+@keyframes walking-thigh{0%,100%{transform:rotate(-9deg)}25%{transform:rotate(0deg)}50%{transform:rotate(9deg)}75%{transform:rotate(1deg)}}
+@keyframes walking-shin{0%,100%{transform:translateX(-2px) rotate(-5deg)}25%{transform:translateX(0) rotate(0deg)}50%{transform:translateX(2px) rotate(5deg)}70%{transform:translate(1px,-2px) rotate(-12deg)}85%{transform:translate(-1px,-1px) rotate(-8deg)}}
+@media(max-width:560px){.filmstrip .film-header{top:8px;height:64px;gap:4px;padding-bottom:8px}.filmstrip .film-header .film-parade{height:54px}.filmstrip .film-header .magic-portal{height:39px;width:24px;bottom:7px}.filmstrip .pixel-traveller{bottom:6px}.filmstrip .film-header .horse-lane .portal-exit{right:7px}.filmstrip .film-header .colleague-lane .portal-entry{left:7px}}
+@media(prefers-reduced-motion:reduce){.filmstrip .individual-colleague,.individual-colleague .colleague-leg,.colleague-shin{animation:none}}
+/* Passengers stand still on the moving walkway; only the belt carries them. */
+.filmstrip .individual-colleague{animation:none;translate:none;transform:scaleX(-1)}
+.colleague-standing{position:absolute;inset:0;background-size:200% 100%;background-position:left center;background-repeat:no-repeat;image-rendering:pixelated}
+.color-restored .colleague-standing{filter:sepia(1) saturate(.85) hue-rotate(165deg)}
+.filmstrip .film-header .horse-lane .portal-exit{right:38px}
+.filmstrip .film-header .colleague-lane .portal-entry{left:38px}
+.airport-travelator{position:absolute;left:54px;right:-12px;bottom:4px;height:10px;border-top:2px solid #546273;border-bottom:3px solid #141e2b;background:#202b39}
+.travelator-belt{position:absolute;inset:0;background:#202b39}
+.travelator-rail{position:absolute;left:0;right:0;top:-5px;height:2px;background:#6b8294;opacity:.45}
+@keyframes travelator-forward{to{background-position:8px 0}}
+@media(max-width:560px){.filmstrip .film-header .horse-lane .portal-exit{right:17px}.filmstrip .film-header .colleague-lane .portal-entry{left:17px}.airport-travelator{left:29px;bottom:2px;height:8px}}
+@media(prefers-reduced-motion:reduce){.travelator-belt{animation:none}}
+
+/* Give the title room; equal-width routes keep both groups equally spaced. */
+.filmstrip .film-header{gap:clamp(40px,5vw,84px)}
+.filmstrip .film-header .film-parade:after{content:'';position:absolute;top:0;bottom:0;width:clamp(28px,4vw,64px);z-index:4;pointer-events:none}
+.filmstrip .film-header .horse-lane:after{left:0;background:linear-gradient(90deg,#171716,transparent)}
+.filmstrip .film-header .colleague-lane:after{right:0;background:linear-gradient(270deg,#171716,transparent)}
+/* Both ends belong to the same magical passage. */
+.filmstrip .film-header .magic-portal{color:#a99be3}
+@media(max-width:800px){.filmstrip .film-header{gap:24px}}
+@media(max-width:560px){.filmstrip .film-header{gap:12px}}
+
+/* Composite the lettering once so overlapping glyphs cannot brighten each other. */
+.filmstrip .film-header .film-brand{color:#9299a2;opacity:.16}
+.filmstrip .individual-colleague{inset:-2px -2px 0;transform-origin:50% 100%}
+.colleague-standing{width:100%;height:100%}
+.colleague-suitcase{position:absolute;left:9%;bottom:0;width:23%;height:42%;image-rendering:pixelated}
+
+/* Keep each caption clause together on desktop; allow natural wrapping on phones. */
+.filmstrip .film-copy .main-caption{max-width:none;font-size:clamp(11px,1vw,17px)}
+.main-caption>span{display:block}
+@media(min-width:801px){.main-caption>span{white-space:nowrap}}
+
+.filmstrip .film-copy .caption-lines{max-width:none}
+.caption-lines>span{display:block}
+
+/* The remaining reels use a restrained, target-centred camera. */
+.filmstrip .autoplay-camera{transform-origin:50% 50%;transform:translate(var(--camera-x,0px),var(--camera-y,0px)) scale(var(--camera-scale,1));transition:transform 850ms cubic-bezier(.45,0,.2,1);will-change:transform}
+.filmstrip.is-thumbnail .autoplay-camera{transform:none!important}
+@media(prefers-reduced-motion:reduce){.filmstrip .autoplay-camera{transform:none!important;transition:none}}
+
+/* Anchor the eyebrow independently of the changing title/caption height. */
+.filmstrip .film-copy{top:max(146px,calc(50dvh - 120px));bottom:auto;justify-content:flex-start}
+.filmstrip .film-copy-content{position:static;transform:none;margin:0}
+@media(max-height:650px) and (min-width:561px){.filmstrip .film-copy{top:146px}}
+@media(max-width:560px){.filmstrip .film-copy{top:76px}}
+
+/* A close-up may crop only the edge opposite the anchored action. */
+.filmstrip .autoplay-camera{transform:translateY(var(--camera-y,0px)) scale(var(--camera-scale,1))}
+.filmstrip #meeting-change-demo .recovery-device{transform-origin:50% 50%}
+.filmstrip #meeting-change-demo[data-camera=manager] .recovery-device{transform-origin:50% 50%;transform:translateY(20%) scale(1.4)}
+.filmstrip #meeting-change-demo[data-camera=replace] .recovery-device{transform-origin:50% 50%;transform:translateY(-20%) scale(1.4)}
+/* Keep the two approved reference reels on their original entrance animation. */
+.filmstrip .deck-main>.deck-scene:not(:has(#trip-setup-demo)):not(:has(#ready-documents)){animation:camera-scene-fade 400ms ease-out both}
+@keyframes camera-scene-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .filmstrip .autoplay-camera,.filmstrip #trip-setup-demo .recovery-device,.filmstrip #meeting-change-demo .recovery-device{transform:none!important;transition:none}
+ .filmstrip .deck-main>.deck-scene{animation:none}
+}
+
+.filmstrip .autoplay-camera{transition-duration:500ms}
+
+
+.filmstrip .autoplay-camera{transition-duration:var(--camera-duration,500ms)}
+
+/* Reuse each rider's actual face; keep the standing pose below the neckline. */
+.filmstrip .individual-colleague{transform:none}
+.individual-colleague .colleague-standing{clip-path:inset(24% 0 0 0)}
+.colleague-original-face{position:absolute;left:32%;top:-2%;width:34%;height:30%;overflow:hidden;image-rendering:pixelated;z-index:2}
+.individual-colleague .colleague-suitcase{left:65%;width:22%;height:42%}
+
+/* Author’s colour swap: saturated brand, quiet contextual eyebrow. */
+.filmstrip .film-header .film-brand{color:#9299a2;opacity:.16;isolation:isolate;background:none}
+.filmstrip .film-what-if{color:#ffdd2d;opacity:1}
+
+/* Warm portal pair, including the entrance loader. */
+.filmstrip .film-header .magic-portal,.loader-portal>.magic-portal{color:#50a5ff}
+.magic-portal .portal-spark{background:#c2e5ff}
+.magic-portal .portal-ping{stroke:#d3efff;filter:drop-shadow(0 0 2px #50a5ff)}
+
+.magic-portal .portal-rim{opacity:1}
+.magic-portal svg{filter:drop-shadow(0 0 3px #50a5ffbb)}
+
+.magic-portal .portal-swirl{stroke:#80caff;stroke-width:1.4}
+
+.filmstrip .film-header{border-top:0}
+
+.scenario-sound-toggle{position:absolute;left:16px;top:16px;z-index:180;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff20;background:#222;color:#eeede8;display:grid;place-items:center;cursor:pointer}
+.scenario-sound-toggle[aria-pressed=true]{color:#50a5ff}
+
+/* Independent music control above the scenario copy. */
+.filmstrip>.vinyl-music{position:absolute;top:146px;left:4vw;z-index:5;width:68px;height:68px;border:0;border-radius:50%;padding:0;background:none;color:#9299a2;display:grid;place-items:center}
+.vinyl-disc{position:absolute;inset:0;border-radius:50%;background:url('./images/vinyl-record.png') center/contain no-repeat;animation:vinyl-spin 6s linear infinite;animation-play-state:paused;filter:grayscale(1);opacity:.32;transition:filter 220ms ease,opacity 220ms ease}
+.vinyl-music[aria-pressed=true] .vinyl-disc{animation-play-state:running}
+.vinyl-music:hover .vinyl-disc,.vinyl-music:focus-visible .vinyl-disc,.vinyl-music[aria-pressed=true] .vinyl-disc{filter:grayscale(0);opacity:1}
+@keyframes vinyl-spin{to{transform:rotate(360deg)}}
+@media(min-width:561px){.filmstrip .film-copy{top:max(222px,calc(50dvh - 120px))}}
+@media(max-width:800px){.filmstrip>.vinyl-music{left:3vw;width:56px;height:56px}}
+@media(max-width:560px){.filmstrip>.vinyl-music{left:5vw;top:84px}.filmstrip .film-copy{top:160px}.filmstrip .deck-main,.filmstrip .film-rail-wrap{top:364px}}
+@media(prefers-reduced-motion:reduce){.vinyl-disc{animation:none}}

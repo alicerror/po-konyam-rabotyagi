@@ -29,7 +29,7 @@ h1,h2,h3,p { margin: 0; }
 .island-rider-track { position:absolute; left:7px; top:-19.2px; width:22px; height:22px; animation:island-stroll 10s linear infinite; }
 .island-rider-facing, .island-rider-sprite { display:block; width:22px; height:22px; }
 .island-rider-facing { animation:island-turn 10s steps(1,end) infinite; }
-.island-rider-sprite { background:url('../public/assets/island-rider-walk.png') 0 0 / 44px 44px no-repeat; image-rendering:pixelated; animation:island-walk .64s steps(1,end) infinite; }
+.island-rider-sprite { background:url('/assets/island-rider-walk.png') 0 0 / 44px 44px no-repeat; image-rendering:pixelated; animation:island-walk .64s steps(1,end) infinite; }
 @keyframes island-stroll {
   0%, 5% { transform:translateX(0); }
   45%, 55% { transform:translateX(59px); }

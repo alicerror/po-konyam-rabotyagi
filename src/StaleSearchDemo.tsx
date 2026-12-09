@@ -1,3 +1,5 @@
+import {useAutoplayCamera} from './useAutoplayCamera';
+import {RotateCcw} from 'lucide-react';
 import {RestartProgress} from './RestartProgress';
 import {useReelProgress} from './useReelProgress';
 import {useShowreelFocus} from './useShowreelFocus';
@@ -28,7 +30,10 @@ export function StaleSearchDemo(){
  const {active,activate}=useShowreelFocus('stale-search-demo',()=>reset(false));
  const reset=(play:boolean)=>{setAuto(play);setView('results');setScrolling(false);pointerPosition.current={left:270,top:380};setPointer({left:270,top:380,tap:false});setOutbound(outboundFlights[2]);setFailed(null);setUnavailable(false);setPair(null);setReasons({});setConfirmed(false);setSubmitted(false);setRun(n=>n+1);};
  const restart=(play:boolean)=>{activate();reset(play);};
- useReelProgress('stale-search-demo',active&&auto&&visible,submitted?8:confirmed?7:view==='confirm'?6:unavailable?4:view==='return'?3:view==='updated'?2:view==='refreshing'?1.5:view==='stale'?1:0,8,run);
+ useReelProgress('stale-search-demo',active&&auto&&visible,submitted?8:confirmed?7:view==='confirm'?6:unavailable?4:view==='return'?3:view==='updated'?2:view==='refreshing'?1.5:view==='stale'?1:0,8,run,2100+900+[3000,1100,1100,3400,1600,1600].reduce((sum,wait)=>sum+wait+620+320+260,0)+1090);
+ // Only the unavailable-ticket sheet needs emphasis; search and confirmation stay wide.
+ const cameraSelector=unavailable?'.sheet':null;
+ useAutoplayCamera('#stale-search-demo .recovery-device',active&&auto&&visible&&unavailable,String(unavailable),()=>cameraSelector?root.current?.querySelector<HTMLElement>(cameraSelector)??null:null,{scale:1.13,duration:1200,clearance:32,edge:'bottom'});
  const refresh=()=>setView('refreshing');
  const chooseReturn=(f:ManualFlight,reason?:string)=>{setUnavailable(false);setPair({outboundId:outbound.id,returnId:f.id,justifications:reason?{...reasons,[f.id]:reason}:reasons});setView('confirm');};
  const attemptReturn=(f:ManualFlight,reason?:string)=>{if(!failed){setFailed(f.id);setUnavailable(true);}else chooseReturn(f,reason);};
@@ -102,7 +107,7 @@ export function StaleSearchDemo(){
  },[active,auto,visible,view,unavailable,confirmed,submitted,run]);
  return <section onPointerDownCapture={activate} onKeyDownCapture={activate} data-playback-active={active&&auto} ref={root} id="stale-search-demo" className="booking-recovery stale-search-demo" aria-label="Поиск устарел, а обратный билет недоступен">
  <div className="recovery-story"><div className="showreel-heading"><h2>Поиск устарел, а обратный билет недоступен</h2><ShowreelMode auto={auto} onChange={restart}/></div></div>
- <div className="recovery-device-area"><button className="showreel-play-area" aria-label="Запустить автопоказ сценария" onClick={()=>restart(true)}/><button className="showreel-reload" onClick={()=>restart(auto)} aria-label="Начать заново"><RestartProgress id="stale-search-demo" enabled={auto}/><img src={A+'trips-v2/5aee5.svg'} alt=""/></button><div className="recovery-device"><div className={'recovery-shell stale-search-shell setup-demo-shell stale-search-'+view}>
+ <div className="recovery-device-area"><button className="showreel-play-area" aria-label="Запустить автопоказ сценария" onClick={()=>restart(true)}/><button className="showreel-reload" onClick={()=>restart(auto)} aria-label="Начать заново"><RestartProgress id="stale-search-demo" enabled={auto}/><RotateCcw size={18}/></button><div className="recovery-device"><div className={'recovery-shell stale-search-shell setup-demo-shell stale-search-'+view}>
  {view==='confirm'&&pair?<TripApp key={run} searchPair={pair} demo onExit={noop} onReplay={noop} onStart={noop}/>:<>
  <FlightPicker key={run+':'+(view==='return'?'return':view==='updated'?'updated':'initial')} isolatedSearch excludedFlightId={view==='return'?failed??undefined:undefined} demoFlights={view==='return'?returnFlights:view==='updated'?outboundFlights.slice(2):outboundFlights} tripTitle="Казань" direction={view==='return'?'return':'outbound'} outbound={outbound} chrome={<StatusBar/>} onBack={()=>{if(view==='return')setView('updated');else restart(auto);}} onChoose={(f,reason)=>{if(reason)setReasons(r=>({...r,[f.id]:reason}));if(view==='results'){setView('stale');return;}if(view==='return')attemptReturn(f,reason);else {setOutbound(f);setView('return');}}} renderSheet={(children,close)=><Sheet onClose={close}>{children}</Sheet>}/>
  {(view==='stale'||view==='refreshing')&&<div className="stale-search-panel"><div className="stale-search-art"><img src={A+'flight-search-stale.png'} alt=""/></div><div className="stale-search-copy"><h2>Результаты поиска могли устареть</h2><p>Обновите поиск авиабилетов, чтобы увидеть актуальные предложения</p><button className="primary" onClick={refresh}>Обновить поиск</button></div></div>}

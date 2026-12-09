@@ -92,7 +92,7 @@
 .recovery-recommendations .recovery-ticket-carousel{margin:0 -16px;padding:16px 16px 0}
 @media(prefers-reduced-motion:reduce){.showreel-mode-slider{transition:none}}
 
-@font-face{font-family:'Showreel Road Rage';src:url('../public/assets/fonts/roadrage.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Showreel Road Rage';src:url('/assets/fonts/roadrage.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 .what-if-heading{padding:40px 24px 0;background:#fff;color:#333}
 .what-if-heading h2{margin:0;font:400 64px/80px 'Showreel Road Rage',sans-serif;letter-spacing:.24px}
 #change-scenarios{background:#fff;padding-top:24px}

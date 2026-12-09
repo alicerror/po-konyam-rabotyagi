@@ -614,7 +614,7 @@ export function TripApp({ demo, onExit, onReplay, onStart, setupOnly = false, se
     if (pendingNavigation.current !== null || next === screen) return;
     if ((['newTrip','ticketsOnly','housingReminder','overLimit','justify','ticketsUnavailable'].includes(screen) || (screen === 'hotel' && next === 'hotels')) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setLeaving(true);
-      pendingNavigation.current = window.setTimeout(() => { pendingNavigation.current = null; setLeaving(false); navigate(next); }, 180);
+      pendingNavigation.current = window.setTimeout(() => { pendingNavigation.current = null; setLeaving(false); navigate(next); }, !setupOnly && !changeScenario && !searchPair ? 520 : 180);
     } else navigate(next);
   };
   const selectRoom = (id: RoomId) => {

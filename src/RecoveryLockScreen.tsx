@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react';
+import {useSetupSound} from './setupSound';
+import { useEffect, useRef, useState } from 'react';
 const A=import.meta.env.BASE_URL+'assets/recovery/';
 export function RecoveryLockScreen({onOpen,active}:{onOpen:()=>void;active:boolean}){
+ const playSound=useSetupSound();const soundRef=useRef(playSound);soundRef.current=playSound;
+ const announced=useRef(false);
+ useEffect(()=>{if(active&&!announced.current){announced.current=true;soundRef.current('notification');}},[active]);
  const [arrived,setArrived]=useState(false);
- useEffect(()=>{if(!active||arrived)return;const timer=window.setTimeout(()=>setArrived(true),450);return()=>clearTimeout(timer);},[active,arrived]);
+ useEffect(()=>{if(!active||arrived)return;const timer=window.setTimeout(()=>{setArrived(true);},450);return()=>clearTimeout(timer);},[active,arrived]);
  return <div className="recovery-lock" data-node-id="398:35829"><img className="recovery-wallpaper" src={A+'97b34.png'} alt=""/><p className="lock-date">Пятница, 4 декабря</p><img className="lock-time" src={A+'e49db.svg'} alt="9:41"/><div className="lock-notification-area" aria-label="Уведомления">
  <div className="lock-notifications">
  <div className={"lock-stack "+(arrived?"is-arrived":"is-waiting")}><button className="lock-notification bank-notification" onClick={onOpen} disabled={!arrived}><img className="lock-app-icon" src={A+'77fca.png'} alt=""/><span className="lock-copy"><span className="lock-notification-title"><b>Нужно заменить билеты</b><time>Сейчас</time></span><span>Условия перелёта изменились. Выберите новые билеты и отправьте изменения на согласование</span></span></button></div>

@@ -1,5 +1,5 @@
 .trip-form:has(.trip-setup){height:502px;padding-top:44px;padding-bottom:48px;overflow:visible}
-.trip-form:has(.setup-panel){height:auto;min-height:0;padding:0;background:transparent}
+.trip-form:has(.setup-panel){height:auto;min-height:0;padding:0;background:#1c1c1e}
 .trip-form:has(.setup-panel)>.grabber,.trip-form:has(.setup-panel)>h2,.trip-form:has(.setup-panel)>.city-note{display:none}
 .setup-field{width:100%;border:0;color:#fff;height:58px;background:#333335;border-radius:16px;text-align:left;transition:background 220ms ease-out,transform 220ms ease-out}
 .setup-field:active{transform:scale(.985);background:#3b3b3d}.setup-field.is-empty small{font-size:18px;line-height:24px}.setup-field span{font-size:18px;line-height:24px}.setup-field small{font-size:14px;line-height:18px;color:#9299a2}

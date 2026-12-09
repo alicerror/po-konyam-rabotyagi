@@ -1,3 +1,4 @@
+import {useSetupSound} from './setupSound';
 import type { ManualPair } from './manualFlights';
 import { useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { Caption, Paragraph } from './Typography';
@@ -6,7 +7,6 @@ import { documentSubtitles, documentActions } from './documentState';
 import { ticketReceiptSvg } from './ticketReceipt';
 
 const assets = `${import.meta.env.BASE_URL}assets/documents/`;
-const sample = assets + 'aeroflot-demo.png';
 const rows = [
   ['Авиабилеты', 'Оформлены', '4ec7f.svg'],
   ['Ваучер отеля', 'Бронирование подтверждено', '6f59b.svg'],
@@ -17,13 +17,14 @@ function DocIcon({ file }: { file: string }) { return <img src={assets + file} w
 
 function UnfoldingTicket({src}:{src:string}) {
   const [ready, setReady] = useState(false);
+  const playSound=useSetupSound();const sounded=useRef(false);
   return <div className="ticket-document-frame">
     <div className={`ticket-paper ${ready ? 'is-ready' : ''}`} style={{'--receipt-image': `url("${src}")`} as CSSProperties}>
       <div className="ticket-fold-art" aria-hidden="true">
         <div className="ticket-half ticket-half-top"><div className="ticket-face ticket-front" /></div>
         <div className="ticket-half ticket-half-bottom"><div className="ticket-face ticket-front" /><div className="ticket-face ticket-back" /></div>
       </div>
-      <img className="ticket-document-preview" src={src} width="240" height="343" onLoad={() => setReady(true)} alt="Маршрутная квитанция выбранных рейсов: Москва — Казань и обратно" />
+      <img className="ticket-document-preview" src={src} width="240" height="343" onLoad={() => {setReady(true);if(!sounded.current){sounded.current=true;playSound('paper');}}} alt="Маршрутная квитанция выбранных рейсов: Москва — Казань и обратно" />
     </div>
   </div>;
 }
@@ -40,8 +41,8 @@ type Props = {
   renderSheet: (children: ReactNode, close: () => void) => ReactNode;
 };
 export function DocumentsScreen({ completedDesign = false, chrome, message, renderSheet, directViewer = false, onViewerClose, manualPair, ticketIndex, ticketsAvailable, hotelCancelled, housingSelected, submitted, ticketsDeclined, housingDeclined, onChooseTickets, onChooseHousing, onOpenTrip }: Props) {
-  const receipt = ticketIndex === 0 && !manualPair ? sample : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ticketReceiptSvg(ticketIndex, manualPair));
-  const filename = ticketIndex === 0 && !manualPair ? 'aviabilety-demo.png' : 'aviabilety-demo.svg';
+  const receipt = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ticketReceiptSvg(ticketIndex, manualPair));
+  const filename = 'aviabilety-demo.svg';
   const root = useRef<HTMLDivElement>(null);
   const [viewer, setViewer] = useState(directViewer);
   useLayoutEffect(() => {
@@ -62,7 +63,7 @@ export function DocumentsScreen({ completedDesign = false, chrome, message, rend
     try {
       const response = await fetch(receipt);
       if (!response.ok) throw new Error('Unavailable');
-      const file = new File([await response.blob()], filename, { type: ticketIndex === 0 && !manualPair ? 'image/png' : 'image/svg+xml' });
+      const file = new File([await response.blob()], filename, { type: 'image/svg+xml' });
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: 'Образец авиабилетов' });
       else message('Скачайте образец и прикрепите его');
     } catch (error) {
@@ -85,7 +86,7 @@ export function DocumentsScreen({ completedDesign = false, chrome, message, rend
             const action = actions[index];
             const Row = action === 'none' ? 'div' : 'button';
             const onClick = action === 'view' ? () => setViewer(true) : action === 'tickets' ? onChooseTickets : action === 'hotels' ? onChooseHousing : action === 'trip' ? onOpenTrip : action === 'unavailable' ? unavailable : undefined;
-            return <Row className="document-row" key={title} onClick={onClick}>
+            return <Row data-sound={action==='view'?'paper':undefined} className="document-row" key={title} onClick={onClick}>
             <span className="document-icon"><DocIcon file={icon} /></span>
             <span className="document-copy"><span className="document-title">{title}{!completedDesign && index === 0 && ticketsAvailable && <span className="document-issued-dot" aria-hidden="true" />}</span><Caption>{subtitles[index]}</Caption></span>
             {action !== 'none' && <DocIcon file={index === 0 ? 'f7137.svg' : '4fe93.svg'} />}

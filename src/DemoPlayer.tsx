@@ -1,10 +1,12 @@
+import {useSetupSound} from './setupSound';
+import {useAutoplayCamera} from './useAutoplayCamera';
 import {useReelProgress} from './useReelProgress';
 import { Paragraph } from './Typography';
 import { useEffect, useRef, useState } from 'react';
 
 type Step = { screen: string; caption: string; selector?: string; text?: string; type?: boolean; wait?: number; view?: boolean };
 const steps: Step[] = [
- {screen:'home',caption:'Коллеги, уезжаем в Казань. Навсегда не согласовали.\nЕдем на три дня.',text:'Оформить командировку',wait:2800},
+ {screen:'home',caption:'Коллеги, уезжаем в Казань. Навсегда не согласовали.\nЕдем на три дня.',text:'Оформить командировку',wait:400},
  {screen:'newTrip',caption:'Оформляем билеты. Вопрос ночлега пока отложим.',selector:'button[aria-label="Подобрать проживание"]',wait:700},
  {screen:'newTrip',caption:'Три дня — по заявке.',text:'Создать',wait:700},
  {screen:'ticketsOnly',caption:'У меня сестра в Казани. Наверное, переночую у неё.',text:'Да, жилье не потребуется',wait:2000},
@@ -26,6 +28,7 @@ const steps: Step[] = [
 export function DemoPlayer({ screen, setComment, comment, onExit, onReplay }: {
   screen: string; setComment: (value: string) => void; comment: string; onExit: () => void; onReplay: () => void;
 }) {
+  const playSound=useSetupSound();const soundRef=useRef(playSound);soundRef.current=playSound;
   const [step, setStep] = useState(0);
   const paused = false;
   const [hidden, setHidden] = useState(document.hidden);
@@ -37,7 +40,13 @@ export function DemoPlayer({ screen, setComment, comment, onExit, onReplay }: {
   screenRef.current = screen;
   const typed = useRef(0);
   const finished = step >= steps.length;
-  useReelProgress('main',!hidden && inView && !error,step,steps.length,0);
+  // A camera beat spans a meaningful scene, not every individual tap.
+  const cameraCue=screen==='newTrip'||screen==='ticketsOnly'?'trip-setup':screen==='ticketsUnavailable'?'unavailable':'wide';
+  useAutoplayCamera('.primary-demo .device-frame',!finished&&!error&&!hidden&&inView&&cameraCue!=='wide',cameraCue,()=>{
+    const shell=document.querySelector('.primary-demo .app-shell');
+    return shell?.querySelector<HTMLElement>(cameraCue==='unavailable'?'.main-unavailable-sheet':'.sheet')??null;
+  },{scale:1.13,duration:1400,clearance:40});
+  useReelProgress('main',!hidden && inView && !error,step,steps.length,0,steps.reduce((sum,s)=>sum+Math.round((s.wait??1800)*.85)+((s.selector||s.text)?650:0)+(s.type?Math.ceil(comment.length/3)*55:!s.view&&(s.selector||s.text)?180:0),0));
   useEffect(() => {
     const update = () => setHidden(document.hidden);
     document.addEventListener('visibilitychange', update);
@@ -87,6 +96,7 @@ export function DemoPlayer({ screen, setComment, comment, onExit, onReplay }: {
         if (current.type) {
           typing = window.setInterval(() => {
             typed.current = Math.min(comment.length, typed.current + 3);
+            soundRef.current('key');
             setComment(comment.slice(0, typed.current));
             if (typed.current === comment.length) { clearInterval(typing); setStep(value => value + 1); }
           }, 55);

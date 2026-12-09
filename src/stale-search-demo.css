@@ -20,11 +20,11 @@
 /* Motion belongs to the phone content; the bezel and system chrome stay fixed. */
 .stale-search-shell .stale-pointer{transition:opacity 180ms ease-out;will-change:left,top}
 .stale-search-shell .stale-pointer.is-scrolling{animation:none;opacity:.8}
-.stale-search-return .flight-results,.stale-search-confirm .ticket-details-screen,.stale-search-confirm .scroll-screen{animation:stale-page-forward 320ms cubic-bezier(.22,.7,.25,1) both}
-.stale-search-shell .sheet{animation:stale-sheet-up 360ms cubic-bezier(.22,.7,.25,1) both}
+.stale-search-return .flight-results,.stale-search-confirm .ticket-details-screen,.stale-search-confirm .scroll-screen{animation:stale-page-forward 600ms cubic-bezier(.4,0,.2,1) both}
+.stale-search-shell .sheet{animation:stale-sheet-up 1200ms cubic-bezier(.4,0,.2,1) both}
 .stale-search-shell>.flight-picker-screen{transition:filter 220ms ease-out}
 .stale-search-shell .screen-loader{animation:stale-loader-in 180ms ease-out both}
-@keyframes stale-page-forward{from{opacity:.35;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes stale-page-forward{from{opacity:.65}to{opacity:1}}
 @keyframes stale-sheet-up{from{opacity:.4;transform:translateY(48px)}to{opacity:1;transform:translateY(0)}}
 @keyframes stale-loader-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.stale-search-return .flight-results,.stale-search-confirm .ticket-details-screen,.stale-search-confirm .scroll-screen,.stale-search-shell .sheet,.stale-search-shell .screen-loader{animation:none}.stale-search-shell>.flight-picker-screen{transition:none}}

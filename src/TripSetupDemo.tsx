@@ -1,3 +1,4 @@
+import {RotateCcw} from 'lucide-react';
 import {RestartProgress} from './RestartProgress';
 import {useReelProgress} from './useReelProgress';
 import {useShowreelFocus} from './useShowreelFocus';
@@ -29,7 +30,7 @@ export function TripSetupDemo(){
  const [pointer,setPointer]=useState({left:200,top:450,tap:false});
  const {active,activate}=useShowreelFocus('trip-setup-demo',()=>reset(false));
  const reset=(play:boolean)=>{setHidePointer(false);setCamera('wide');setAuto(play);setRun(r=>r+1);setStep(0);setPointer({left:200,top:450,tap:false});};
- useReelProgress('trip-setup-demo',active&&auto&&visible,step,steps.length,run);
+ useReelProgress('trip-setup-demo',active&&auto&&visible,step,steps.length,run,steps.reduce((sum,s)=>sum+s.wait+(s.duration??(s.typing?90:s.camera==='field'?1900:s.camera==='dates'?1200:650))+(s.view?0:s.typing?60:220),0));
  const restart=(play:boolean)=>{activate();reset(play);};
  useEffect(()=>{const el=root.current;if(!el)return;const observer=new IntersectionObserver(([entry])=>{setVisible(entry.isIntersecting);el.dataset.visible=String(entry.isIntersecting);},{threshold:.3});observer.observe(el);return()=>observer.disconnect();},[]);
  useEffect(()=>{
@@ -59,6 +60,6 @@ export function TripSetupDemo(){
  },[active,auto,visible,step,run]);
  return <section onPointerDownCapture={activate} onKeyDownCapture={activate} data-playback-active={active&&auto} ref={root} className="booking-recovery setup-demo" id="trip-setup-demo" data-camera={auto?camera:'wide'} aria-label="Настройка поездки">
  <div className="recovery-story"><div className="showreel-heading"><h2>Куда и когда едем</h2><ShowreelMode auto={auto} onChange={restart}/></div><p>Выберите город, даты поездки и время, к которому нужно быть в офисе.</p></div>
- <div className="recovery-device-area"><button className="showreel-play-area" aria-label="Запустить автопоказ сценария" onClick={()=>restart(true)}/><button className="showreel-reload" onClick={()=>restart(auto)} aria-label="Начать заново"><RestartProgress id="trip-setup-demo" enabled={auto}/><img src={A+'trips-v2/5aee5.svg'} alt=""/></button><div className="recovery-device"><div className="recovery-shell setup-demo-shell"><TripApp key={run} setupOnly setupAutoplay={auto} demo onExit={noop} onReplay={noop} onStart={noop}/>{auto&&<div className="setup-demo-shield"/>}{active&&auto&&visible&&step<steps.length&&<span aria-hidden="true" className={'recovery-pointer'+(pointer.tap?' is-tapping':'')} style={{left:pointer.left,top:pointer.top,opacity:hidePointer?0:undefined}}/>}</div><img className="recovery-bezel" src={A+'iphone-18-pro-silver.png'} alt=""/></div></div>
+ <div className="recovery-device-area"><button className="showreel-play-area" aria-label="Запустить автопоказ сценария" onClick={()=>restart(true)}/><button className="showreel-reload" onClick={()=>restart(auto)} aria-label="Начать заново"><RestartProgress id="trip-setup-demo" enabled={auto}/><RotateCcw size={18}/></button><div className="recovery-device"><div className="recovery-shell setup-demo-shell"><TripApp key={run} setupOnly setupAutoplay={auto} demo onExit={noop} onReplay={noop} onStart={noop}/>{auto&&<div className="setup-demo-shield"/>}{active&&auto&&visible&&step<steps.length&&<span aria-hidden="true" className={'recovery-pointer'+(pointer.tap?' is-tapping':'')} style={{left:pointer.left,top:pointer.top,opacity:hidePointer?0:undefined}}/>}</div><img className="recovery-bezel" src={A+'iphone-18-pro-silver.png'} alt=""/></div></div>
  </section>;
 }

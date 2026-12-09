@@ -1,3 +1,4 @@
+import {useSetupSound} from './setupSound';
 import {ScreenLoader} from './ScreenLoader';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { StatusBar } from './StatusBar';
@@ -17,6 +18,13 @@ export function ChangeRequest({autoplay=false,ticket,hotel,allowance,onBack,onSu
  useEffect(()=>{if(view!=='loading')return;const timer=setTimeout(()=>setView('flights'),650);return()=>clearTimeout(timer);},[view]);
  const [notify,setNotify]=useState(true);
  const [messageCount,setMessageCount]=useState(1);
+ const playSound=useSetupSound();const chatSound=useRef(playSound);chatSound.current=playSound;
+ const announcedMessages=useRef(0);
+ useEffect(()=>{
+  if(view!=='chat'||messageCount<=announcedMessages.current)return;
+  announcedMessages.current=messageCount;
+  chatSound.current(messageCount===1||messageCount===3?'chatOut':'chatIn');
+ },[view,messageCount]);
  const chatScroll=useRef<HTMLElement>(null);
  useEffect(()=>{if(view!=='chat'||messageCount>=5)return;const timer=window.setTimeout(()=>setMessageCount(n=>n+1),850);return()=>window.clearTimeout(timer);},[view,messageCount]);
  useLayoutEffect(()=>{if(view!=='chat')return;const el=chatScroll.current;if(el)el.scrollTo({top:messageCount===1?0:el.scrollHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});},[messageCount,view]);

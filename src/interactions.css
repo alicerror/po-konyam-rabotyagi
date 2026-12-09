@@ -285,3 +285,10 @@ button.ticket-row { width:100%; background:transparent; color:inherit; text-alig
 /* Horizontal strips must let vertical gestures reach the phone's page. */
 .app-shell :is(.ticket-carousel,.hotel-recommendation-scroll,.room-scroll,.other-rooms,.home-trip-cards,.filters,.flight-filter-scroll,.flight-alternatives-scroll),
 .recovery-shell :is(.ticket-carousel,.hotel-recommendation-scroll,.room-scroll,.other-rooms,.home-trip-cards,.filters,.flight-filter-scroll,.flight-alternatives-scroll){overscroll-behavior-x:contain;overscroll-behavior-y:auto;touch-action:pan-x pan-y}
+
+/* Keep the approved embedded showreels on their original timings. */
+.primary-demo .app-shell[data-leaving] .sheet,
+.primary-demo .app-shell[data-leaving] .justify-panel,
+.primary-demo .app-shell[data-leaving] > .hotel-detail{animation:sheet-out 520ms cubic-bezier(.4,0,.2,1) both}
+.primary-demo .app-shell[data-leaving] .overlay{animation:overlay-out 520ms cubic-bezier(.4,0,.2,1) both}
+@media(prefers-reduced-motion:reduce){.primary-demo .app-shell[data-leaving] .sheet,.primary-demo .app-shell[data-leaving] .justify-panel,.primary-demo .app-shell[data-leaving] > .hotel-detail,.primary-demo .app-shell[data-leaving] .overlay{animation:none}}

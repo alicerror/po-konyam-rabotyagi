@@ -196,7 +196,7 @@ button:focus-visible { outline:2px solid var(--action); outline-offset:3px; }
 .over-sheet h3 { font-size:18px; line-height:24px; }
 .over-sheet .other-rooms { margin:20px 0 32px; overflow-x:auto; scrollbar-width:none; }
 .over-sheet .link-btn { margin-top:12px; }
-.justify-backdrop { position:absolute; inset:0; background:linear-gradient(#0009,#0009),url('../public/assets/375d5.png') center top / 402px auto; filter:blur(2px); }
+.justify-backdrop { position:absolute; inset:0; background:linear-gradient(#0009,#0009),url('/assets/375d5.png') center top / 402px auto; filter:blur(2px); }
 .justify-panel { position:absolute; top:62px; bottom:0; width:100%; background:#1c1c1e; border-radius:24px 24px 0 0; padding-top:8px; }
 .justify-header { padding:0 16px; }
 .justify-header button { font-size:18px; line-height:24px; padding:0; }
