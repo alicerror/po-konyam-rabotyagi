@@ -6,7 +6,6 @@ import portalUrl from './audio/author-portal.wav';
 import notificationUrl from './audio/incoming-notification.wav';
 import paperUrl from './audio/paper-slide-soft.wav';
 import tickUrl from './audio/author-tick.wav';
-import sheetUrl from './audio/author-sheet.wav';
 import keyAltUrl from './audio/screen-keyboard-alt.wav';
 import keyUrl from './audio/screen-keyboard.wav';
 export type SetupSound='camera'|'navigation'|'switch'|'tap'|'tick'|'key'|'keySpace'|'keyDelete'|'paper'|'sheet'|'notification'|'portal'|'chatIn'|'chatOut';
@@ -23,7 +22,7 @@ export function useSetupSoundEngine(active:boolean,scenarioId='default'){
  const samples=useRef<Partial<Record<'switch'|'tap'|'tick'|'key'|'keyAlt'|'paper'|'sheet'|'notification'|'portal'|'chatIn'|'chatOut',AudioBuffer>>>({});
  const [unlocked,setUnlocked]=useState(false);
  const [portalReady,setPortalReady]=useState(false);
- const lastSurface=useRef(-Infinity);
+ const voices=useRef(new Set<AudioBufferSourceNode>());
  const lastKey=useRef(-Infinity);
  const lastCamera=useRef(-Infinity);
  const allowed=useRef(false),lastTick=useRef(-1);
@@ -31,7 +30,7 @@ export function useSetupSoundEngine(active:boolean,scenarioId='default'){
  const prepare=()=>{
   if(context.current&&context.current.state!=='closed')return context.current;
   const ctx=new AudioContext();context.current=ctx;samples.current={};
-  for(const [name,url] of [['tick',tickUrl],['key',keyUrl],['paper',paperUrl],['sheet',sheetUrl],['keyAlt',keyAltUrl],['notification',notificationUrl],['portal',portalUrl],['chatIn',chatInUrl],['chatOut',chatOutUrl]] as const){
+  for(const [name,url] of [['tick',tickUrl],['key',keyUrl],['paper',paperUrl],['keyAlt',keyAltUrl],['notification',notificationUrl],['portal',portalUrl],['chatIn',chatInUrl],['chatOut',chatOutUrl]] as const){
    void fetch(url).then(r=>{if(!r.ok)throw new Error('Audio unavailable');return r.arrayBuffer();})
     .then(data=>ctx.decodeAudioData(data)).then(buffer=>{if(context.current===ctx){samples.current[name]=buffer;if(name==='portal')setPortalReady(true);}}).catch(()=>{if(name==='portal'&&context.current===ctx)setPortalReady(true);});
   }
@@ -42,6 +41,11 @@ export function useSetupSoundEngine(active:boolean,scenarioId='default'){
   try{prepare();}catch{setPortalReady(true);}
   return()=>{const ctx=context.current;context.current=null;void ctx?.close();};
  },[]);
+ // Keep one unlocked engine while the selected scene changes; stop old samples.
+ useEffect(()=>{
+  for(const source of voices.current){try{source.stop();}catch{}}
+  voices.current.clear();
+ },[scenarioId]);
  // The selected scenario owns audio; previews and the scene beneath the loader are silent.
  useEffect(()=>{
   if(!active){void context.current?.suspend();return;}
@@ -74,19 +78,15 @@ export function useSetupSoundEngine(active:boolean,scenarioId='default'){
    const source=ctx.createBufferSource(),gain=ctx.createGain();source.buffer=sample;
    gain.gain.value=(sound==='chatIn'||sound==='chatOut')?.5:sound==='portal'?.55:sound==='notification'?.65:sound==='paper'?.5:sound==='sheet'?.38:keyboard?.18:sound==='tick'?.3:.55;
    source.playbackRate.value=1;
-   source.connect(gain);gain.connect(ctx.destination);source.start(now);
-   source.onended=()=>{source.disconnect();gain.disconnect();};return;
+   source.connect(gain);gain.connect(ctx.destination);voices.current.add(source);source.start(now);
+   source.onended=()=>{voices.current.delete(source);source.disconnect();gain.disconnect();};return;
   }
   // No synthetic replacement: a missing sample stays silent.
  };
  const play=(sound:SetupSound)=>{
   if(!allowed.current||document.hidden)return;
   if(scenarioId==='loader'&&sound!=='portal')return;
-  if(sound==='tap')return; // Ordinary button presses are intentionally silent.
-  if(sound==='sheet'||sound==='paper'){
-   if(sound==='sheet'&&performance.now()-lastSurface.current<120)return;
-   lastSurface.current=performance.now();
-  }
+  if(sound==='tap'||sound==='sheet')return; // Buttons and sheet movement are intentionally silent.
   emit(sound);
  };
  // A first browser gesture can unlock audio even when it happens on the rail.

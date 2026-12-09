@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const states=[],refs=[],deps=[];let cursor=0,events=[],effects=[];
 const react={createContext:()=>({}),useContext:()=>{},useState:init=>{let i=cursor++;if(!(i in states))states[i]=typeof init==='function'?init():init;return [states[i],v=>states[i]=v]},useRef:init=>{let i=cursor++;return refs[i]??=( {current:init})},useEffect:(fn,d)=>{let i=cursor++;if(!deps[i]||d.some((v,k)=>v!==deps[i][k])){deps[i]=d;effects.push(fn)}}};
 let audioNow=1;
-class Audio{get currentTime(){return audioNow} constructor(){this.state='suspended';this.destination={}} resume(){this.state='running';return Promise.resolve()} suspend(){this.state='suspended';return Promise.resolve()} close(){this.state='closed';return Promise.resolve()} decodeAudioData(){return Promise.resolve({})}createBufferSource(){return {connect(){},disconnect(){},playbackRate:{},start:()=>events.push('sample')}}createGain(){return {gain:{},connect(){},disconnect(){}}}}
+class Audio{get currentTime(){return audioNow} constructor(){this.state='suspended';this.destination={}} resume(){this.state='running';return Promise.resolve()} suspend(){this.state='suspended';return Promise.resolve()} close(){this.state='closed';return Promise.resolve()} decodeAudioData(){return Promise.resolve({})}createBufferSource(){return {connect(){},disconnect(){},playbackRate:{},stop(){},start:()=>events.push('sample')}}createGain(){return {gain:{},connect(){},disconnect(){}}}}
 const sandbox={recordTap:()=>events.push('sample'),exports:{},require:n=>n==='react'?react:n,AudioContext:Audio,document:{hidden:false,addEventListener(){},removeEventListener(){}},location:{search:''},URLSearchParams,fetch:async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(1)}),setTimeout,clearTimeout,performance};
 vm.runInNewContext(strip(fs.readFileSync('src/setupSound.tsx','utf8')).replace(/^import \{playTypeUIFelt,playCameraMotion\} from '.\/typeuiTap';/m, 'const playTypeUIFelt=()=>recordTap(),playCameraMotion=()=>recordTap();').replace(/^import \{([^}]+)\} from 'react';/m, 'const {$1}=require("react");').replace(/^import (\w+) from '[^']+';/gm,'const $1="sample";').replace(/export /g,'')+'\nexports.useSetupSoundEngine=useSetupSoundEngine;',sandbox);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -12,7 +12,8 @@ function render(active=true,id='test'){cursor=0;let e=sandbox.exports.useSetupSo
 e.play('camera');e.play('camera');assert.equal(events.length,1,'camera cannot stack');events=[];
 e.play('switch');assert.equal(events.length,1,'one switch cue');events=[];
 e.play('navigation');assert.equal(events.length,1,'one navigation cue');events=[];
-e.pressTap();e.play('tap');assert.equal(events.length,0,'ordinary buttons stay silent');
+e.pressTap();e.play('tap');e.play('sheet');assert.equal(events.length,0,'ordinary buttons and sheets stay silent');
+e=render(true,'next-scenario');e.play('notification');assert.equal(events.length,1,'next scenario inherits unlocked engine');events=[];
 e.play('key');audioNow+=.055;e.play('key');assert.equal(events.length,1,'typing does not stack');events=[];
 e=render(false);e.unlock();e.play('notification');e.play('key');assert.equal(events.length,0,'inactive scenario silent');assert.equal(e.audible,false);
 e=render(true);await wait(10);e=render();e.play('notification');assert.equal(events.length,1,'selected again resumes audio');
