@@ -443,9 +443,9 @@ html:has(.is-thumbnail),body:has(.is-thumbnail),.filmstrip.is-thumbnail{backgrou
 .vinyl-music[aria-pressed=true] .vinyl-disc{animation-play-state:running}
 .vinyl-music:hover .vinyl-disc,.vinyl-music:focus-visible .vinyl-disc,.vinyl-music[aria-pressed=true] .vinyl-disc{filter:grayscale(0) brightness(1.08);opacity:1}
 @keyframes vinyl-spin{to{transform:rotate(360deg)}}
-@media(min-width:561px){.filmstrip .film-copy{top:max(254px,calc(50dvh - 120px))}}
+@media(min-width:561px){.filmstrip .film-copy{top:max(286px,calc(50dvh - 88px))}}
 @media(max-width:800px){.filmstrip>.vinyl-music{left:3vw;width:72px;height:72px}}
-@media(max-width:560px){.filmstrip>.vinyl-music{left:5vw;top:84px}.filmstrip .film-copy{top:184px}.filmstrip .deck-main,.filmstrip .film-rail-wrap{top:388px}}
+@media(max-width:560px){.filmstrip>.vinyl-music{left:5vw;top:84px}.filmstrip .film-copy{top:208px}.filmstrip .deck-main,.filmstrip .film-rail-wrap{top:412px}}
 @media(prefers-reduced-motion:reduce){.vinyl-disc{animation:none}}
 
 /* Keep the explicit music control reachable above the expanded viewer. */
