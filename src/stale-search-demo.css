@@ -1,0 +1,36 @@
+.stale-search-shell{position:relative}.stale-search-shell .screen{height:100%;min-height:0}.stale-search-panel{position:absolute;inset:115px 0 0;z-index:20;background:#1c1c1e;display:flex;flex-direction:column;animation:stale-panel-in 380ms cubic-bezier(.2,.7,.2,1)}
+.stale-search-art{flex:1;min-height:180px;display:grid;place-items:center;background:linear-gradient(#111,#151515 75%,#292929)}.stale-search-art img{width:208px;height:208px;object-fit:contain}
+.stale-search-copy{min-height:337px;padding:24px 20px 48px;display:flex;flex-direction:column;gap:24px}.stale-search-copy h2{margin:0;font:700 32px/36px var(--font-display)}.stale-search-copy p{margin:0;color:#fff;font:400 18px/22px var(--font-display)}.stale-search-copy .primary{margin-top:auto}
+.stale-search-updated .flight-results{animation:stale-panel-in 380ms ease-out}.stale-refresh-loading{position:absolute;inset:0;background:#1c1c1ecc;display:grid;place-items:center}.stale-pointer{transition:left 500ms ease-out,top 500ms ease-out;z-index:160!important;pointer-events:none}.stale-search-stale .flight-filter-scroll,.stale-search-refreshing .flight-filter-scroll{visibility:hidden}
+.recovery-shell .stale-search-shell small,.stale-search-shell .manual-flight-middle small{display:flex;justify-content:space-between;width:93px;font:400 13px/18px var(--font-display)}
+.scenario-gallery.scenario-gallery-three{grid-template-columns:repeat(3,minmax(0,1fr))}.scenario-gallery-three .showreel-heading{flex-wrap:wrap;gap:12px}.scenario-gallery.scenario-gallery-three .recovery-story{display:flex;flex-direction:column;align-items:stretch}.scenario-gallery-three .recovery-start{flex-wrap:wrap}.scenario-gallery-three .recovery-device-area{background:#383838}.scenario-gallery-three .stale-search-demo .recovery-device-area{background:#e7e7e7}
+@media(max-width:700px){.scenario-gallery.scenario-gallery-three{grid-template-columns:1fr}}
+@keyframes stale-panel-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.stale-search-panel,.stale-search-updated .flight-results{animation:none}.stale-pointer{transition:none}}
+
+.stale-search-shell .stale-search-panel{z-index:40}.scenario-gallery .stale-search-demo .showreel-reload{background:#0005}
+.stale-search-stale .flight-results,.stale-search-refreshing .flight-results{visibility:hidden}
+.stale-search-shell .stale-search-copy h2{font:700 32px/36px var(--font-display);letter-spacing:0}
+.stale-search-shell .stale-search-panel{isolation:isolate;background:#1c1c1e}
+
+.stale-search-shell .stale-search-panel{top:var(--stale-content-top,136px)}
+.stale-search-shell:has(.overlay)>.flight-picker-screen{filter:blur(4px);pointer-events:none}
+.stale-search-shell .overlay{z-index:110}
+.stale-search-shell .setup-scene{height:100%;min-height:0}
+/* Motion belongs to the phone content; the bezel and system chrome stay fixed. */
+.stale-search-shell .stale-pointer{transition:opacity 180ms ease-out;will-change:left,top}
+.stale-search-shell .stale-pointer.is-scrolling{animation:none;opacity:.8}
+.stale-search-return .flight-results,.stale-search-confirm .ticket-details-screen,.stale-search-confirm .scroll-screen{animation:stale-page-forward 320ms cubic-bezier(.22,.7,.25,1) both}
+.stale-search-shell .sheet{animation:stale-sheet-up 360ms cubic-bezier(.22,.7,.25,1) both}
+.stale-search-shell>.flight-picker-screen{transition:filter 220ms ease-out}
+.stale-search-shell .screen-loader{animation:stale-loader-in 180ms ease-out both}
+@keyframes stale-page-forward{from{opacity:.35;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes stale-sheet-up{from{opacity:.4;transform:translateY(48px)}to{opacity:1;transform:translateY(0)}}
+@keyframes stale-loader-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.stale-search-return .flight-results,.stale-search-confirm .ticket-details-screen,.stale-search-confirm .scroll-screen,.stale-search-shell .sheet,.stale-search-shell .screen-loader{animation:none}.stale-search-shell>.flight-picker-screen{transition:none}}
+
+/* No inherited cursor lag or idle bounce: the timeline owns its exact position. */
+#stale-search-demo .stale-pointer{animation:none;transform:none;transition:opacity 180ms ease-out;opacity:.75}
+#stale-search-demo .stale-pointer.is-tapping{animation:stale-deliberate-tap 460ms ease-in-out both}
+@keyframes stale-deliberate-tap{0%{transform:scale(1);opacity:.75}45%{transform:scale(.82);opacity:1}100%{transform:scale(1);opacity:.75}}
+@media(prefers-reduced-motion:reduce){#stale-search-demo .stale-pointer.is-tapping{animation:none}}

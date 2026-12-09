@@ -33,12 +33,13 @@ type Props = {
   ticketsDeclined: boolean; housingDeclined: boolean;
   onChooseTickets: () => void; onChooseHousing: () => void; onOpenTrip: () => void;
   directViewer?: boolean;
+  completedDesign?: boolean;
   onViewerClose?: () => void;
   chrome: ReactNode;
   message: (text: string) => void;
   renderSheet: (children: ReactNode, close: () => void) => ReactNode;
 };
-export function DocumentsScreen({ chrome, message, renderSheet, directViewer = false, onViewerClose, manualPair, ticketIndex, ticketsAvailable, hotelCancelled, housingSelected, submitted, ticketsDeclined, housingDeclined, onChooseTickets, onChooseHousing, onOpenTrip }: Props) {
+export function DocumentsScreen({ completedDesign = false, chrome, message, renderSheet, directViewer = false, onViewerClose, manualPair, ticketIndex, ticketsAvailable, hotelCancelled, housingSelected, submitted, ticketsDeclined, housingDeclined, onChooseTickets, onChooseHousing, onOpenTrip }: Props) {
   const receipt = ticketIndex === 0 && !manualPair ? sample : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ticketReceiptSvg(ticketIndex, manualPair));
   const filename = ticketIndex === 0 && !manualPair ? 'aviabilety-demo.png' : 'aviabilety-demo.svg';
   const root = useRef<HTMLDivElement>(null);
@@ -69,15 +70,15 @@ export function DocumentsScreen({ chrome, message, renderSheet, directViewer = f
     }
   }
   const state = {ticketsAvailable, hotelCancelled, housingSelected, submitted, ticketsDeclined, housingDeclined};
-  const subtitles = documentSubtitles(state);
+  const subtitles = completedDesign ? rows.map(row=>row[1]) : documentSubtitles(state);
   const actions = documentActions(state);
   const unavailable = () => message('Этот документ пока не добавлен');
-  return <div ref={root} className="screen documents-screen">
+  return <div ref={root} className={"screen documents-screen "+(completedDesign?"completed-documents":"")}>
     {chrome}
     <main className="documents-scroll" hidden={directViewer}>
       <div className="documents-page">
         <div className="documents-body" data-scroll="documents" data-local-edge="true" onScroll={event => { event.currentTarget.classList.toggle('is-scrolled', event.currentTarget.scrollTop > 2); }}>
-        <h1>Все важное под рукой</h1>
+        {!completedDesign&&<h1>Все важное под рукой</h1>}
         <section className="documents-card">
           <h2>Документы к поездке</h2>
           <div className="document-rows">{rows.map(([title, , icon], index) => {
@@ -86,7 +87,7 @@ export function DocumentsScreen({ chrome, message, renderSheet, directViewer = f
             const onClick = action === 'view' ? () => setViewer(true) : action === 'tickets' ? onChooseTickets : action === 'hotels' ? onChooseHousing : action === 'trip' ? onOpenTrip : action === 'unavailable' ? unavailable : undefined;
             return <Row className="document-row" key={title} onClick={onClick}>
             <span className="document-icon"><DocIcon file={icon} /></span>
-            <span className="document-copy"><span className="document-title">{title}{index === 0 && ticketsAvailable && <span className="document-issued-dot" aria-hidden="true" />}</span><Caption>{subtitles[index]}</Caption></span>
+            <span className="document-copy"><span className="document-title">{title}{!completedDesign && index === 0 && ticketsAvailable && <span className="document-issued-dot" aria-hidden="true" />}</span><Caption>{subtitles[index]}</Caption></span>
             {action !== 'none' && <DocIcon file={index === 0 ? 'f7137.svg' : '4fe93.svg'} />}
           </Row>;})}</div>
         </section>

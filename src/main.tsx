@@ -1,6 +1,8 @@
+import {SiteCursor} from './SiteCursor';
+import { NotificationPreview } from './Notification';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { App } from './App';
+import { Showcase } from './Showcase';
 import './styles.css';
 import './components.css';
 import './tokens.css';
@@ -9,6 +11,7 @@ import './headings.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <SiteCursor />
+    {new URLSearchParams(window.location.search).has('notifications') ? <NotificationPreview /> : <Showcase />}
   </React.StrictMode>,
 );

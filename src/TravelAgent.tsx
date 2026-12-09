@@ -1,0 +1,2 @@
+const A=import.meta.env.BASE_URL+'assets/';
+export function TravelAgent({onClick}:{onClick?:()=>void}) {const Tag=onClick?'button':'div';return <Tag className="card travel-agent" onClick={onClick}><img className="travel-agent-symbol" src={A+'travel-agent-symbol.png'} alt=""/><span>Ваш тревел-менеджер<small><img src={A+'travel-agent.png'} alt=""/>Инна Осипенко</small></span><span className="timeline-chat"><img src={A+'d17f4.svg'} alt=""/></span></Tag>;}

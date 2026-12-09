@@ -93,12 +93,7 @@ body:has(.guide-auto) .app-shell :focus-visible { outline:none; }
 @keyframes toast-out { to { opacity:0; transform:translateY(-8px); } }
 .home-grid { position:relative; }
 .home-grid .home-new-badge { left:auto; right:4px; top:-10px; padding:4px 8px; font:600 13px/18px var(--font-text); letter-spacing:-.08px; transform:rotate(4deg); white-space:nowrap; }
-.tap-cursor { position:absolute; z-index:200; visibility:hidden; width:44px; height:44px; transform:translate(-50%,-50%); pointer-events:none; }
-.tap-cursor span { display:block; width:44px; height:44px; background:rgba(255,255,255,.7); border:1px solid #fff; border-radius:50%; box-shadow:0 1px 6px #0003; }
-.tap-bounce { animation:tap-bounce 280ms ease-out; }
-@keyframes tap-bounce { 0% { transform:scale(1); } 25% { transform:scale(.82) translateX(-1px); } 45% { transform:scale(.9) translateX(1px); } 70% { transform:scale(1.06); } 100% { transform:scale(1); } }
-.tap-cursor { display:none; }
-@media (min-width:501px) and (hover:hover) and (pointer:fine) { .tap-cursor { display:block; } .app-shell,.app-shell * { cursor:none!important; } }
+
 
 .hotel-top-panel { position:relative; z-index:16; background:var(--sheet); border-radius:0 0 24px 24px; overflow:clip; }
 .hotels-screen .hotel-browser-scroll { margin-top:-20px; height:calc(100% - 176px); }
@@ -149,11 +144,11 @@ body:has(.guide-auto) .app-shell :focus-visible { outline:none; }
 .app-shell[data-leaving] { pointer-events:none; }
 .app-shell[data-leaving] .sheet,.app-shell[data-leaving] .justify-panel { animation:sheet-out 180ms ease-in both; }
 .app-shell[data-leaving] .overlay { animation:overlay-out 180ms ease-in both; }
-@keyframes sheet-in { 0% { transform:translateY(100%); } 78% { transform:translateY(-3px); } 100% { transform:translateY(0); } }
+@keyframes sheet-in { 0% { transform:translateY(100%); } 100% { transform:translateY(0); } }
 @keyframes sheet-out { from { transform:translateY(0); } to { transform:translateY(100%); } }
 @keyframes overlay-in { from { opacity:0; } to { opacity:1; } }
 @keyframes overlay-out { from { opacity:1; } to { opacity:0; } }
-@keyframes list-in { 0% { transform:translateY(24px); } 80% { transform:translateY(-2px); } 100% { transform:translateY(0); } }
+@keyframes list-in { 0% { transform:translateY(24px); } 100% { transform:translateY(0); } }
 @media (prefers-reduced-motion:reduce) { .overlay,.sheet,.justify-panel,.hotel-list,.app-shell[data-leaving] .sheet,.app-shell[data-leaving] .justify-panel,.app-shell[data-leaving] .overlay { animation:none; } }
 
 /* City/date navigation: 20 px below content, continuous 24 px bottom corners. */
@@ -272,3 +267,21 @@ body:has(.guide-auto) .app-shell :focus-visible { outline:none; }
 .screen.scroll-screen.submitted-trip > .trip-search-submitted + .screen-content { height:calc(100% - 158px); }
 .screen.scroll-screen:has(> .trip-search:not(.trip-search-submitted)):has(> .bottom-nav) > .screen-content { height:calc(100% - 248px); }
 .screen.scroll-screen:has(> .trip-search:not(.trip-search-submitted)):has(> .sticky-action) > .screen-content { height:calc(100% - 282px); }
+
+/* Keep the two review navigation actions at opposite edges, even without a title. */
+.topbar:has(> .documents-menu-button) { grid-template-columns:42px minmax(0,1fr) 44px; padding-right:16px; }
+.topbar > .documents-menu-button { grid-column:3; justify-self:end; }
+
+button.ticket-row { width:100%; background:transparent; color:inherit; text-align:left; border-radius:0; }
+
+/* Demo transitions must not become document scroll anchors. */
+.primary-demo{overflow-anchor:none}
+.app-shell [data-scroll],.app-shell .home-scroll,.app-shell .screen-content,.app-shell .sheet,.app-shell .room-scroll,.app-shell .ticket-carousel{overscroll-behavior:contain}
+
+/* Hotel details are presented vertically and dismiss back to the hotel list. */
+.app-shell[data-leaving] > .hotel-detail { animation:sheet-out 180ms ease-in both; }
+@media(prefers-reduced-motion:reduce){.app-shell[data-leaving] > .hotel-detail{animation:none}}
+
+/* Horizontal strips must let vertical gestures reach the phone's page. */
+.app-shell :is(.ticket-carousel,.hotel-recommendation-scroll,.room-scroll,.other-rooms,.home-trip-cards,.filters,.flight-filter-scroll,.flight-alternatives-scroll),
+.recovery-shell :is(.ticket-carousel,.hotel-recommendation-scroll,.room-scroll,.other-rooms,.home-trip-cards,.filters,.flight-filter-scroll,.flight-alternatives-scroll){overscroll-behavior-x:contain;overscroll-behavior-y:auto;touch-action:pan-x pan-y}

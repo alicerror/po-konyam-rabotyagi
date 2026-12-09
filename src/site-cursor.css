@@ -1,0 +1,14 @@
+.site-cursor{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none;will-change:transform}
+.site-cursor[hidden]{display:none}
+.site-cursor>span{position:absolute;left:-22px;top:-22px;display:block;width:44px;height:44px;pointer-events:none}
+.site-cursor-tap{position:absolute;inset:0;display:block;border-radius:50%;background:rgb(255 255 255 / 70%);border:1px solid #fff;box-shadow:0 1px 6px #0003;pointer-events:none}
+@media(any-hover:hover) and (any-pointer:fine){html.site-cursor-active,html.site-cursor-active *{cursor:none!important}}
+
+.site-cursor-tap,.site-cursor-horseshoe{transition:opacity 140ms ease-out}
+.site-cursor-horseshoe{position:absolute;left:-10.5px;top:2px;width:65px;height:40px;max-width:none;opacity:1;pointer-events:none}
+.site-cursor-tap{opacity:0}
+.site-cursor[data-mode=tap] .site-cursor-tap{opacity:1}
+.site-cursor[data-mode=tap] .site-cursor-horseshoe{opacity:0}
+@media(prefers-reduced-motion:reduce){.site-cursor-tap,.site-cursor-horseshoe{transition:none}}
+
+.site-cursor[data-pressed=true]>span{filter:brightness(.92)}

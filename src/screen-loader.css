@@ -1,0 +1,6 @@
+.screen-loader{position:absolute;inset:0;z-index:120;background:#1c1c1e;display:grid;place-items:center;pointer-events:auto;border-radius:inherit}
+.screen-loader .recovery-loading-ring{color:#ffdd2d;animation:screen-loader-turn 1.2s linear infinite}
+.screen-loader .recovery-loading-ring circle{stroke-dasharray:26 120;animation:screen-loader-arc 1.4s ease-in-out infinite}
+@keyframes screen-loader-turn{to{transform:rotate(360deg)}}
+@keyframes screen-loader-arc{0%,100%{stroke-dasharray:12 120;stroke-dashoffset:0}50%{stroke-dasharray:88 120;stroke-dashoffset:-24}100%{stroke-dashoffset:-119}}
+@media(prefers-reduced-motion:reduce){.screen-loader .recovery-loading-ring,.screen-loader .recovery-loading-ring circle{animation:none}}

@@ -1,0 +1,43 @@
+/* Body/S, SF Pro Medium. Uses the project's local SF Pro/system fallback. */
+.notification.notification {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:max-content; max-width:calc(100% - 32px); min-height:44px; height:auto; max-height:none;
+  box-sizing:border-box; padding:12px 24px; border:0; border-radius:24px;
+  background:#428bf9; color:#fff; box-shadow:none;
+  font:500 14px/20px var(--font-display); letter-spacing:0; text-align:center;
+}
+.notification.notification > span { flex:0 1 auto; min-width:0; white-space:normal; overflow-wrap:anywhere; }
+.notification.notification .notification-action {
+  display:flex; align-items:center; justify-content:center; gap:8px; min-width:0;
+  width:auto; height:auto; min-height:20px; margin:-12px -24px; padding:12px 24px;
+  border:0; border-radius:24px; background:transparent; color:inherit;
+  font:inherit; letter-spacing:inherit; text-align:center; cursor:pointer;
+}
+.notification-action span { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+.notification.notification .notification-action img { width:16px; height:16px; flex:0 0 16px; }
+.notification-action:focus-visible { outline:2px solid white; outline-offset:3px; }
+.notification.trial-refresh { left:0; right:0; margin-inline:auto; }
+.notification-preview { width:min(402px,100%); margin:32px auto; padding:0 0 32px; color:white; font-family:var(--font-display); }
+.notification-preview h1,.notification-preview > p,.notification-preview > a { margin:16px; }
+.notification-preview section { margin:24px 0; }
+.notification-preview h2 { margin:0 16px 12px; font:500 14px/20px var(--font-display); color:#9299a2; }
+.notification-preview .notification { margin-inline:auto; }
+.notification-preview a { color:#428bf9; }
+
+/* 48 px above the display edge or the visible bottom surface. */
+.notification.toast, .notification.trial-refresh {
+  top:auto; bottom:48px;
+  animation:notification-rise 360ms ease-out both;
+}
+.notification.toast {
+  animation:notification-rise 360ms ease-out both, notification-leave 220ms ease-in 2980ms forwards;
+}
+@keyframes notification-rise {
+  0% { opacity:0; transform:translateY(24px); }
+  72% { opacity:1; transform:translateY(-2px); }
+  100% { opacity:1; transform:translateY(0); }
+}
+@keyframes notification-leave { to { opacity:0; transform:translateY(8px); } }
+@media (prefers-reduced-motion:reduce) {
+  .notification.toast,.notification.trial-refresh { animation:none; }
+}

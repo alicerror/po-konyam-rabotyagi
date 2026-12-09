@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="fancy/medium/travel-bag">
+<path id="Vector" opacity="0.5" d="M13 2.5H15.5V5H15C13.8954 5 13 4.10457 13 3V2.5Z" fill="#367BE5"/>
+<path id="Vector_2" opacity="0.5" d="M8.5 2.5H11V5H10.5C9.39543 5 8.5 4.10457 8.5 3V2.5Z" fill="#367BE5"/>
+<path id="Vector_3" d="M7 0V0.5C7 1.60457 7.89543 2.5 9 2.5H15C16.1046 2.5 17 1.60457 17 0.5V0H7Z" fill="#367BE5"/>
+<path id="Vector_4" d="M11.75 18.799C11.3358 18.0816 11.5816 17.1642 12.299 16.75L17.0622 14L17.8122 15.299C18.2264 16.0165 17.9806 16.9339 17.2631 17.3481L12.5 20.0981L11.75 18.799Z" fill="url(#paint0_linear_0_11)"/>
+<path id="Vector_5" d="M17.5 23H4.5C6.15685 23 7.5 21.6569 7.5 20V5H17.5C19.1569 5 20.5 6.34315 20.5 8V20C20.5 21.6569 19.1569 23 17.5 23ZM12.299 16.75C11.5816 17.1642 11.3358 18.0816 11.75 18.799L12.5 20.0981L17.2631 17.3481C17.9806 16.9339 18.2264 16.0165 17.8122 15.299L17.0622 14L12.299 16.75ZM10.1984 8.75933C9.99621 8.42612 10.2361 7.99995 10.6259 7.99995H14.1885C14.5782 7.99995 14.8181 8.42612 14.6159 8.75933L12.8346 11.6949C12.64 12.0157 12.1744 12.0157 11.9797 11.6949L10.1984 8.75933Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint1_linear_0_11)"/>
+<path id="Vector_6" opacity="0.7" d="M3.5 8C3.5 6.34315 4.84315 5 6.5 5H7.5V20C7.5 21.6569 6.15685 23 4.5 23H3.5V8Z" fill="url(#paint2_linear_0_11)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_11" x1="12.5" y1="20" x2="17" y2="14" gradientUnits="userSpaceOnUse">
+<stop stop-color="#367BE5" stop-opacity="0.2"/>
+<stop offset="1" stop-color="#367BE5" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_11" x1="18.3667" y1="23" x2="18.3667" y2="5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#367BE5"/>
+<stop offset="1" stop-color="#367BE5" stop-opacity="0.7"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_11" x1="5.5" y1="5" x2="5.5" y2="23" gradientUnits="userSpaceOnUse">
+<stop stop-color="#367BE5" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#367BE5" stop-opacity="0.7"/>
+</linearGradient>
+</defs>
+</svg>

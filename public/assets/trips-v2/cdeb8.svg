@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="fancy/medium/pin-geo-favorite" clip-path="url(#clip0_0_419)">
+<path id="Vector" d="M12 24C7.98195 20.233 2.56494 16.6119 2.56494 10.5171C2.56494 5.3062 6.78918 1.00195 12 1.00195C17.2109 1.00195 21.4351 5.3062 21.4351 10.5171C21.4351 16.6119 16.0181 20.233 12 24ZM7.80217 12.026L12.0008 15.7417L12.0009 15.746L12.0032 15.7439L12.0055 15.7459L12.0056 15.7418L16.1991 12.0265C17.3022 11.0492 17.6365 9.46564 17.0227 8.12591C16.1205 6.15689 13.5321 5.6909 11.9999 7.22073C10.468 5.69042 7.87954 6.15617 6.97744 8.12507C6.36344 9.46514 6.69833 11.0491 7.80217 12.026Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_419)"/>
+<path id="Vector_2" opacity="0.2" d="M12.0008 15.7419L7.8022 12.0262C6.69835 11.0493 6.36347 9.46532 6.97746 8.12524C7.87957 6.15635 10.4681 5.6906 11.9999 7.22091C13.5321 5.69108 16.1205 6.15707 17.0227 8.12608C17.6365 9.46582 17.3022 11.0494 16.1992 12.0266L12.0056 15.7419L12.0055 15.7461L12.0032 15.7441L12.0009 15.7461L12.0008 15.7419Z" fill-rule="evenodd" clip-rule="evenodd" fill="#367BE5"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_419" x1="19.0764" y1="11.1211" x2="-0.444361" y2="16.2694" gradientUnits="userSpaceOnUse">
+<stop stop-color="#367BE5"/>
+<stop offset="1" stop-color="#367BE5" stop-opacity="0.8"/>
+</linearGradient>
+<clipPath id="clip0_0_419">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

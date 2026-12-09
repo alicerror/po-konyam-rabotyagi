@@ -1,0 +1,12 @@
+.phone-system-chrome{position:absolute;inset:0 0 auto;height:62px;z-index:150;pointer-events:none;isolation:isolate;filter:none;opacity:1}
+.phone-system-chrome .statusbar{position:relative;background:transparent!important;opacity:1;filter:none;animation:none!important}
+.phone-system-chrome .light-status{color:#fff}
+.phone-system-chrome .dark-status{color:#000}
+.system-chrome-spacer{visibility:hidden;pointer-events:none}
+.system-chrome-home-anchor{position:absolute;width:0;height:0;pointer-events:none}
+/* The companion belongs to the app, not the phone lock screen. */
+.recovery-stage-notification .phone-system-chrome .island-rider-track{visibility:hidden}
+/* Waking the lock screen is the only fade that includes system chrome. */
+#booking-recovery .recovery-stage-notification .phone-system-chrome{transition:opacity 1300ms ease-in-out}
+#booking-recovery[data-beat="0"] .recovery-stage-notification .phone-system-chrome{opacity:0}
+@media(prefers-reduced-motion:reduce){#booking-recovery .recovery-stage-notification .phone-system-chrome{transition:none}}

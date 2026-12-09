@@ -1,37 +1,28 @@
+import {ScreenLoader} from './ScreenLoader';
+import { Notification, RefreshNotice } from './Notification';
 import { createPortal } from 'react-dom';
-import { useLayoutEffect, useRef, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { flightDuration, type ticketBundles } from './tripData';
 import { Paragraph } from './Typography';
 import './booking-trial.css';
 const A=import.meta.env.BASE_URL+'assets/';
 let updated=Date.now();
+let searchRevision=0;
 const listeners=new Set<()=>void>();
 export const isSearchStale=()=>Date.now()-updated>=10*60*1000;
 function emit(){listeners.forEach(fn=>fn());}
-export function refreshSearch(){updated=Date.now();emit();}
+export function refreshSearch(){updated=Date.now();searchRevision+=1;emit();}
+export function useSearchRevision(){return useSyncExternalStore(fn=>{listeners.add(fn);return()=>{listeners.delete(fn);};},()=>searchRevision);}
 export function useSearchFreshness(){
  const stale=useSyncExternalStore(fn=>{listeners.add(fn);return()=>{listeners.delete(fn);};},isSearchStale);
  useEffect(()=>{const timer=setInterval(emit,1000);return()=>clearInterval(timer);},[]);
  return stale;
 }
-export function TrialControls(){if(!new URLSearchParams(window.location.search).has('qa'))return null;return <aside className="trial-controls"><span>Тестовая копия · поиск устаревает через 10 минут</span><button onClick={()=>{updated=0;emit();}}>Показать устаревший поиск</button></aside>;}
-export function SearchRefresh(){
+export function TrialControls(){return <aside className="trial-controls"><span>Тестовая копия · поиск устаревает через 10 минут</span><button onClick={()=>{updated=0;emit();}}>Показать устаревший поиск</button></aside>;}
+export function SearchRefresh({loadingLabel="Обновляем рейсы"}:{loadingLabel?:string}){
  const stale=useSearchFreshness(); const [loading,setLoading]=useState(false);
- const notice=useRef<HTMLDivElement>(null);
  const shell=document.querySelector('.app-shell');
- useLayoutEffect(()=>{
-  if(!stale||!shell||!notice.current)return;
-  const place=()=>{
-   const bounds=shell.getBoundingClientRect();
-   const scale=bounds.width/(shell as HTMLElement).offsetWidth;
-   const footers=Array.from(shell.querySelectorAll<HTMLElement>('.sticky-action, .bottom-nav')).filter(el=>!el.closest('[inert]')&&el.getBoundingClientRect().height>0);
-   const clearance=footers.map(el=>(bounds.bottom-el.getBoundingClientRect().top)/scale+12);
-   if(notice.current)notice.current.style.bottom=`${Math.max(32,...clearance)}px`;
-  };
-  place();const observer=new ResizeObserver(place);observer.observe(shell);
-  return()=>observer.disconnect();
- },[stale,shell]);
- return stale&&shell?createPortal(<div ref={notice} className="trial-refresh" role="status"><img src={A+'17e48.svg'} alt=""/><span>Поиск устарел</span><button onClick={()=>{if(loading)return;setLoading(true);window.setTimeout(()=>{refreshSearch();setLoading(false);},450);}}>{loading?'Обновляем…':'Обновить варианты'}</button></div>,shell):null;
+ return stale&&shell?createPortal(loading?<ScreenLoader label={loadingLabel}/>:<Notification className="trial-refresh"><RefreshNotice loading={false} onRefresh={()=>{if(loading)return;setLoading(true);window.setTimeout(()=>{refreshSearch();setLoading(false);},1200);}} /></Notification>,shell):null;
 }
 type Flight=typeof ticketBundles[number]['flights'][number];
 export function TrialBooking({flight,direction,chrome,onBack,onConfirm}:{flight:Flight;direction:'outbound'|'return';chrome:ReactNode;onBack:()=>void;onConfirm:()=>void}){

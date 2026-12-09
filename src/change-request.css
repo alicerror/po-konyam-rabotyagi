@@ -1,0 +1,86 @@
+.change-request{display:flex;flex-direction:column;overflow:hidden;background:#000}.change-request>.status-bar{flex:none}.change-request small{display:block;color:#9299a2;font:400 13px/18px var(--font-display)}.change-request p{margin:0;font:400 16px/20px var(--font-display);color:#9299a2}.travel-agent{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:20px}.travel-agent>span:nth-child(2){flex:1;font:400 18px/22px var(--font-display)}.travel-agent small{display:flex;gap:8px;align-items:center;color:#428bf9;font:400 14px/18px var(--font-display);margin-top:4px}.travel-agent small img{width:20px;height:20px;border-radius:50%}.travel-agent .timeline-chat img{width:16px;height:16px}.travel-agent .iconbox{width:42px;height:42px;flex:none}.travel-agent .iconbox img{width:24px;height:24px}.agent-chat-header{display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 16px;border-bottom:1px solid #ffffff33}.agent-chat-header button{padding:0;background:none;width:32px;height:40px}.agent-chat-header button img{width:24px}.chat-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}.agent-chat-header>.chat-avatar{width:32px;height:32px}.agent-chat-header>span{flex:1}.agent-chat-header b{font:600 16px/18px var(--font-display)}.agent-chat-header>img:last-child{width:24px}.agent-chat-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:24px 16px;display:flex;flex-direction:column;gap:16px;scrollbar-width:none}.chat-row{display:flex;gap:8px;align-items:flex-end}.chat-row.own{justify-content:flex-end}.chat-message{max-width:296px;padding:12px;border-radius:20px;background:#ffffff1a;font:400 18px/22px var(--font-display);flex:0 1 296px}.chat-row.own .chat-message{background:#428bf9}.chat-message small{text-align:right;font:400 11px/16px var(--font-display);color:#ffffffb3}.chat-replacement{margin:0 0 0 46px!important;padding:20px;flex:none}.chat-replacement h3{margin:0 0 12px;font:700 20px/24px var(--font-display)}.chat-replacement .ticket-row{padding:12px 0;gap:6px}.chat-replacement .ticket-row>img:first-child{width:24px;height:24px}.chat-replacement .ticket-row b{font-size:14px;line-height:18px}.chat-replacement .ticket-row .asset-icon{width:16px}.chat-replacement .primary{margin-top:16px;min-height:44px;font-size:16px}.chat-composer{margin:8px 16px 24px;padding:12px 16px;background:#ffffff1a;border-radius:24px;display:flex;align-items:center;justify-content:space-between;color:#9299a2}.chat-composer img{width:24px;height:24px}.change-flight-list,.change-review-content,.change-sent-content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:24px 16px;display:flex;flex-direction:column;gap:24px;scrollbar-width:none}.change-flight-list>*{flex:none}.change-flight-list .manual-flight-card{width:100%;margin-top:20px}.change-review-content>.card,.change-sent-content>.card{margin:0;flex:none}.change-review-content h1,.change-sent-content h1{font:700 28px/32px var(--font-display);margin:0}.change-request .sticky-action{position:static;flex:none}.change-request .ticket-row small{font-size:14px}.change-request .status-chip{align-self:flex-start}.change-sent-content{gap:24px}.change-sent-content .status-chip{margin-top:-12px}.change-sent-content .notify{margin:0;display:flex;gap:16px;align-items:center;font-size:18px}.change-sent-content .notify>span{flex:1}.change-sent-content .notify small{margin-top:4px}.flight-unavailable{display:flex;flex-direction:column;gap:24px}.flight-unavailable h2{font:700 28px/32px var(--font-display);margin:0}.flight-unavailable p{color:white;font:400 18px/24px var(--font-display)}.flight-unavailable .section-title button{background:none;color:#428bf9;font-size:16px;padding:0}.flight-unavailable .manual-flight-card{width:100%}.flight-unavailable .section-title h3{font-size:20px}.change-request [data-change-view]{animation:change-page 240ms ease-out}@keyframes change-page{from{opacity:.5;transform:translateX(20px)}to{opacity:1;transform:none}}.hotel-stale-screen{position:absolute;inset:0;z-index:20;background:#1c1c1e;display:flex;flex-direction:column}.hotel-stale-screen .stale-art{flex:1;min-height:160px;display:grid;place-items:center;background:linear-gradient(#121212,#111 75%,#2c2c2e)}.stale-art img{width:208px;height:208px;object-fit:contain}.hotel-stale-copy{padding:24px 20px 48px;display:flex;flex-direction:column;gap:24px}.hotel-stale-copy h2{font:700 32px/36px var(--font-display);margin:0}.hotel-stale-copy p{font:400 18px/24px var(--font-display);margin:0}.hotel-stale-copy .primary{margin-top:48px}.hotel-recommendations{padding:20px}.hotel-recommendations .section-title button{background:none;color:#428bf9;font-size:16px}.hotel-recommendation-scroll{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none}.hotel-recommendation-scroll .hotel-card{width:280px;flex:0 0 280px}.hotel-card .hotel-remaining{position:absolute;top:48px;left:16px;background:#ff7406;color:white;border-radius:12px;padding:4px 8px;font-size:14px}.chat-history-details{font:400 13px/18px var(--font-display);color:#9299a2;margin:8px 0 20px}.chat-history-details dt{color:white;margin-top:8px}.chat-history-details dd{margin:0}.change-request .timeline-entry.booking-entry{padding-top:8px;min-height:90px}.change-request .timeline-entry.booking-entry small{color:#9299a2}.change-request .approval-scroll{height:360px}
+@media(prefers-reduced-motion:reduce){.change-request *{animation:none!important;scroll-behavior:auto!important}}
+
+.change-request>main{animation:change-page 240ms ease-out}.change-chat .bottom-nav{position:static;flex:none}.change-chat .chat-composer{margin-bottom:12px;flex:none}.change-request .sent-actions .close{background:none;color:#428bf9;font:400 18px/24px var(--font-display)}.hotel-recommendation-scroll .hotel-card>img:not(.asset-icon){width:100%;height:160px}.hotel-recommendation-scroll .hotel-card{height:auto;min-height:260px}.hotel-recommendation-scroll .hotel-card h2{white-space:normal}.hotel-stale-screen .trip-search{flex:none}.hotel-stale-screen .status-bar{flex:none}
+
+.stale-art img{border-radius:50%}.change-request .ticket-row .airports{display:flex;justify-content:space-between;gap:24px}.hotel-stale-screen .trip-search{min-height:76px}
+
+.travel-agent>.travel-agent-symbol{width:42px;height:42px;flex:none}.sent-screen main>.travel-agent{margin:24px 0}.sent-screen main>.travel-agent+.stages{margin-top:0}.timeline-entry.booking-entry{padding-top:8px;min-height:90px}.timeline-entry.booking-entry>small{color:#9299a2;font:400 13px/18px var(--font-display);margin-top:4px}.meeting-change-demo .sent-screen{display:flex;flex-direction:column;padding:0}.meeting-change-demo .sent-screen main{flex:1;min-height:0;height:auto;padding:24px 16px}.meeting-change-demo .sent-screen>.sticky-action{display:none}.meeting-change-demo .sent-screen .sent-actions{flex:none}.meeting-change-demo .sent-screen h1{font:700 28px/32px var(--font-display);margin-bottom:12px}.meeting-change-demo .sent-copy{margin:24px 0}.meeting-change-demo .setup-scene{height:100%}.meeting-change-demo .screen{height:100%;min-height:0}.meeting-change-demo .recovery-device-area{background:#e7e7e7}
+
+.recovery-shell .travel-agent small{color:#428bf9;font:400 14px/18px var(--font-display)}.change-sent-content>*{flex-shrink:0}.meeting-change-demo .sent-screen .sent-actions .documents-menu-button{visibility:hidden}.meeting-change-demo .change-review .sticky-action{background:#000}
+
+/* Authored chat: content-sized bubbles, fixed chrome and agent-owned ticket card. */
+.recovery-shell .travel-agent small{display:flex;align-items:center;gap:8px;margin-top:2px;color:#428bf9;font:400 14px/18px var(--font-display)}
+.travel-agent small img{width:18px;height:18px;flex:none}
+.travel-agent>span:nth-child(2){min-width:0;font:400 18px/22px var(--font-display)}
+.agent-chat-header{flex:none}
+.chat-row{flex:none;animation:chat-message-in 220ms ease-out}
+.chat-message{flex:0 1 auto;width:fit-content;max-width:296px}
+.recovery-shell .chat-message small{display:block;margin-top:0;font:400 11px/16px var(--font-display);color:#9299a2}
+.recovery-shell .chat-row.own .chat-message small{color:#fff}
+.chat-row .chat-replacement{margin:0!important;width:296px;max-width:calc(100% - 46px);padding:20px;box-sizing:border-box}
+.chat-replacement-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chat-replacement-heading h3{margin:0}
+.recovery-shell .chat-replacement .ticket-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;padding:12px 0;background:none}
+.chat-replacement .ticket-row>.asset-icon{display:none}
+.recovery-shell .chat-replacement .ticket-row small{font:400 13px/18px var(--font-display)}
+.change-request .chat-replacement .ticket-row .airports{gap:8px}
+.chat-replacement .primary{border-radius:12px;font:400 16px/20px var(--font-display)}
+.change-chat .chat-composer{height:48px;box-sizing:border-box;padding:14px;gap:12px;font:400 18px/20px var(--font-display)}
+.chat-composer span{flex:1}
+.chat-composer img{width:16px;height:16px;flex:none}
+@keyframes chat-message-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Figma 459:55124: 402 × 519 sheet; 20 px side insets. */
+.sheet:has(.change-unavailable-sheet){padding:44px 20px 48px}
+.change-unavailable-sheet{display:flex;flex-direction:column;gap:32px}
+.unavailable-copy{display:flex;flex-direction:column;gap:12px}
+.change-unavailable-sheet h2{margin:0;font:700 24px/26px var(--font-display);letter-spacing:0}
+.change-unavailable-sheet p{margin:0;color:#9299a2;font:400 16px/18px var(--font-display);letter-spacing:0}
+.unavailable-options{margin-top:-8px;display:flex;flex-direction:column;gap:32px}
+.unavailable-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.unavailable-heading h3{margin:0;font:700 18px/22px var(--font-display)}
+.unavailable-heading button{padding:0;background:none;color:#428bf9;font:400 16px/22px var(--font-display);white-space:nowrap}
+.unavailable-carousel{display:flex;gap:12px;padding-left:5px;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;scroll-snap-type:x proximity}
+.recovery-shell .unavailable-carousel .manual-flight-card{flex:0 0 332px;max-width:calc(100% - 25px);background:#ffffff1a;min-height:143px;padding:20px;scroll-snap-align:start}
+.unavailable-carousel .manual-airline{font-weight:500}
+.unavailable-carousel .manual-flight-duration>.duration-arrow{margin-left:auto}
+.change-unavailable-sheet .unavailable-later{margin:0;min-height:56px;border-radius:16px;background:#ffffff1a;color:#428bf9;font:400 18px/20px var(--font-display)}
+
+.recovery-shell .unavailable-carousel .manual-flight-middle small{display:flex;justify-content:space-between;width:93px;font:400 13px/18px var(--font-display)}
+
+.approval-via-chat .timeline-history .sent-entry:before{background:#9299a2}
+.approval-via-chat .timeline-current>.timeline-track{display:none}
+.approval-via-chat .timeline-current>.sent-entry{min-height:82px}
+.approval-via-chat .timeline-current>.timeline-entry{position:relative}
+.approval-via-chat .timeline-current>.timeline-entry:before{content:'';position:absolute;left:-29px;top:12px;width:9px;height:9px;border:2px solid #9299a2;border-radius:50%;background:#9299a2;box-sizing:border-box;z-index:1}
+.approval-via-chat .timeline-current>.timeline-entry:after{content:'';position:absolute;left:-25px;top:26px;bottom:0;width:2px;background:#9299a2}
+.approval-via-chat .timeline-current>.sent-entry:before{border-color:#ffdd2d;background:#1c1c1e;width:12px;height:12px;left:-30px;top:11px}
+.approval-via-chat .timeline-current>.sent-entry:after{background:linear-gradient(#ffdd2d,#ff7406)}
+.approval-via-chat .timeline-current>.timeline-entry:nth-child(3):before{border-color:#ff7406;background:#ff7406}
+.approval-via-chat .timeline-current>.timeline-entry:nth-child(3):after{background:linear-gradient(#ff7406,#9299a2)}
+.approval-via-chat .timeline-current>.booking-entry:before{background:#1c1c1e;width:12px;height:12px;left:-30px;top:11px}
+.approval-via-chat .timeline-current>.booking-entry:after{background:linear-gradient(#9299a2,transparent)}
+
+.approval-scroll{margin-top:16px}.approval-scroll .approval-timeline{padding-top:0}.approval-scroll{mask-image:linear-gradient(#000,#000 calc(100% - 16px),transparent)}
+.hotel-recommendation-scroll{padding-top:16px;align-items:stretch}.hotel-recommendation-scroll .hotel-card{background:rgb(255 255 255 / 10%);border-radius:24px;overflow:hidden;margin:0;position:relative}.hotel-recommendation-scroll .hotel-card>div{background:transparent}.hotel-recommendations{padding-bottom:20px}
+/* Hotel Card: image starts at y=0; the Figma card has no outer image padding. */
+.hotel-recommendation-scroll .hotel-card{padding:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.hotel-recommendation-scroll .hotel-card>img:not(.asset-icon){display:block;flex:none;width:100%;height:208px;border-radius:24px;object-fit:cover;object-position:50% 85%}
+.hotel-recommendation-scroll .hotel-card>div{padding:20px 20px 16px;flex:none}
+.hotel-recommendation-scroll{overscroll-behavior:contain}
+
+/* Keep each airport directly under its corresponding flight time. */
+.change-request .ticket-row .change-ticket-times{display:grid;grid-template-columns:max-content 8px max-content;width:max-content;min-width:0}
+.change-request .ticket-row .change-ticket-times>b{display:grid;grid-template-columns:subgrid;grid-column:1/-1;letter-spacing:0}
+.change-request .ticket-row .change-ticket-times .airports{display:grid;grid-template-columns:subgrid;grid-column:1/-1;gap:0;justify-content:start;font-size:14px;letter-spacing:0}
+.change-ticket-times .airports>span:last-child{grid-column:3}
+#meeting-change-demo .recovery-device{transform-origin:50% 0;transform:scale(1);transition:transform 2000ms cubic-bezier(.45,0,.2,1)}
+#meeting-change-demo[data-camera=manager] .recovery-device{transform:scale(1.4)}
+#meeting-change-demo[data-camera=replace] .recovery-device{transform:translateY(-40%) scale(1.4)}
+#meeting-change-demo[data-camera=submit] .recovery-device{transform:scale(1)}
+#meeting-change-demo .recovery-pointer{animation:none;transition:left 600ms ease-in-out,top 600ms ease-in-out,opacity 180ms ease-out}
+#meeting-change-demo .recovery-pointer.is-tapping{animation:none;transform:none;opacity:1}
+.change-flight-enter{animation:meeting-flight-enter 420ms ease-out both}
+@keyframes meeting-flight-enter{from{opacity:0;translate:16px 0}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#meeting-change-demo .recovery-device,#meeting-change-demo .recovery-pointer{transition:none}.change-flight-enter{animation:none}}

@@ -1,0 +1,18 @@
+/* One shared approval result, regardless of the enclosing showreel. */
+.screen.sent-screen{display:flex;flex-direction:column;padding:0}
+.screen.sent-screen>.sticky-action{position:static;flex:none}
+main.approval-result.approval-result{flex:1;min-height:0;height:auto;display:flex;flex-direction:column;gap:24px;padding:24px 16px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:#000}
+main.approval-result.approval-result>*{flex-shrink:0}
+main.approval-result.approval-result>h1{margin:0;font:700 28px/32px var(--font-display);letter-spacing:.24px;color:#fff}
+main.approval-result.approval-result>.status-chip{align-self:flex-start;margin:-12px 0 0;font:600 14px/18px var(--font-display)}
+main.approval-result.approval-result>p{margin:0;font:400 16px/20px var(--font-display);color:#9299a2}
+main.approval-result.approval-result>.card{margin:0;padding:20px;border-radius:24px;background:rgb(255 255 255 / 10%)}
+main.approval-result.approval-result .timeline-toggle{font:700 20px/24px var(--font-display)}
+main.approval-result.approval-result .approval-scroll{height:360px;margin-top:16px}
+main.approval-result.approval-result .timeline-entry b{font:600 16px/20px var(--font-display)}
+main.approval-result.approval-result .timeline-person{font:400 14px/18px var(--font-display)}
+main.approval-result.approval-result .timeline-person small{font:400 13px/18px var(--font-display);white-space:normal}
+main.approval-result.approval-result .travel-agent small{display:flex;align-items:center;gap:8px;margin-top:4px;font:400 14px/18px var(--font-display);color:#428bf9}
+main.approval-result.approval-result .notify{display:flex;align-items:center;gap:16px;margin:0;padding:0;font:400 18px/22px var(--font-display)}
+main.approval-result.approval-result .notify>span{flex:1}
+main.approval-result.approval-result .notify small{display:block;margin-top:4px;color:#9299a2;font:400 14px/18px var(--font-display)}

@@ -66,7 +66,7 @@ function LivingField({active,paused}:{active:boolean;paused:boolean}) {
 export function PrototypeStage({children}:{children:ReactNode}) {
   const [paused,setPaused]=useState(false);
   const [scale,setScale]=useState(.86);
-  useEffect(()=>{const resize=()=>setScale(Math.max(.6,Math.min(.86,(innerHeight-100)/920)));resize();window.addEventListener('resize',resize);return()=>window.removeEventListener('resize',resize);},[]);
+  useEffect(()=>{const resize=()=>setScale(Math.max(.25,Math.min(.86,(innerHeight-100)/920,(innerWidth-48)/450)));resize();window.addEventListener('resize',resize);return()=>window.removeEventListener('resize',resize);},[]);
   return <div className={'prototype-stage universe-open'+(paused?' stage-paused':'')} style={{'--phone-scale':scale} as CSSProperties}>
     <div className="stage-scenery" aria-hidden="true">
       <div className="field-haze" />

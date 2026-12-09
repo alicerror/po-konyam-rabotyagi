@@ -1,0 +1,139 @@
+html:has(.filmstrip),body:has(.filmstrip){background:#171716}
+.filmstrip{background:#171716;color:#eeede8;--view-left:52vw;--view-right:4vw}
+.film-header{position:absolute;top:0;left:4vw;right:4vw;height:82px;border-bottom:1px solid #ffffff15;display:flex;align-items:center;justify-content:space-between;font:400 12px/18px var(--font-display);color:#8b8b87}.film-brand{font-size:20px;font-weight:600;color:#eeede8;letter-spacing:-.5px}
+.film-copy{position:absolute;top:31%;left:4vw;width:27vw;animation:copy-in .45s ease-out}.film-eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:10px;color:#ffdd2d}.film-copy h1{font:500 clamp(30px,3.8vw,64px)/1.04 var(--font-display);letter-spacing:-1.6px;margin:25px 0 20px;max-width:400px}.film-copy p{font:400 clamp(14px,1.2vw,19px)/1.5 var(--font-display);color:#aaa9a3;max-width:300px}.film-hint{display:flex;flex-direction:column;gap:5px;margin-top:52px;font-size:11px;line-height:16px;color:#73736e}.film-hint span:first-child{color:#c5c4be}
+.film-rail-wrap{position:absolute;top:104px;bottom:35px;left:34vw;width:14vw;max-width:220px;min-width:100px}.film-rail-label{display:flex;justify-content:space-between;font:400 10px/16px var(--font-display);text-transform:uppercase;letter-spacing:1px;color:#9a9992}.film-rail-label span{color:#ffdd2d}.film-rail{position:absolute;top:30px;bottom:58px;width:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;padding:calc((100dvh - 445px)/2) 10px;box-sizing:border-box;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}.film-rail::-webkit-scrollbar{display:none}.film-card{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;width:100%;height:224px;padding:12px 0;margin:0 0 28px;background:none;color:#9b9a94;scroll-snap-align:center;border-radius:12px;opacity:.4;transition:opacity .4s,transform .4s;transform:scale(.86)}.film-card:hover{opacity:.8}.film-card[aria-current]{opacity:1;transform:scale(1)}.film-card-image{display:block;position:relative;width:82px;height:168px;pointer-events:none}.film-card-image iframe{position:absolute;inset:0;width:450px;height:920px;transform:scale(.182);transform-origin:top left;border:0;pointer-events:none;background:none}.film-card-caption{display:flex;gap:8px;text-align:left;max-width:160px;font:500 11px/14px var(--font-display)}.film-card-caption>span{font-size:9px;color:#777}.film-card[aria-current] .film-card-caption{color:#ffdd2d}.film-card[aria-current]:after{content:'';position:absolute;width:4px;height:4px;border-radius:50%;background:#ffdd2d;right:0;top:90px}.film-arrows{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:8px}.film-arrows button{background:#ffffff08;color:#aaa;width:38px;height:38px;display:grid;place-items:center;border:1px solid #ffffff10;border-radius:50%}
+.film-view-label{position:absolute;top:111px;left:var(--view-left);right:var(--view-right);display:flex;justify-content:space-between;font-size:11px;color:#d1d0ca}.film-view-label span{color:#777770}
+.filmstrip .deck-main{inset:146px var(--view-right) 108px var(--view-left);border-radius:24px;background:#222221}.filmstrip .deck-main:before{display:none}.filmstrip .deck-main>.deck-scene{animation:viewer-in .5s cubic-bezier(.22,.61,.36,1) both}
+.filmstrip .showreel-mode,.filmstrip .guide-modes{left:calc(var(--view-left) + (100vw - var(--view-left) - var(--view-right))/2);bottom:42px;width:246px;height:44px;background:#2b2b29;border:1px solid #ffffff0c}.filmstrip .showreel-mode button,.filmstrip .guide-modes button{height:36px;color:#b2b1aa;font-size:12px}.filmstrip .showreel-mode button[aria-pressed=true]{color:#222}
+.filmstrip .showreel-reload,.filmstrip .deck-main-reload{top:162px;right:calc(var(--view-right) + 16px);bottom:auto;width:44px;height:44px;border-radius:50%;background:#2b2b29;color:#c9c8c0;border:1px solid #ffffff0c}.deck-main-reload span{display:none}.filmstrip .showreel-reload img{filter:none}
+.filmstrip .guide-panel{left:4vw;bottom:40px;width:25vw;pointer-events:none}.filmstrip .guide-person{display:none}.filmstrip .guide-caption{background:none;padding:0;border-radius:0;color:#a9a89f;max-width:260px}.filmstrip .guide-caption p{font-size:12px;line-height:18px}.filmstrip .guide-caption:after{display:none}.filmstrip .guide-modes{pointer-events:auto}
+@keyframes viewer-in{from{opacity:0;translate:12px 0}to{opacity:1;translate:0 0}}@keyframes copy-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.filmstrip.is-thumbnail .deck-main{inset:0;border-radius:0;background:transparent}.filmstrip.is-thumbnail .deck-scene{animation:none}.filmstrip.is-thumbnail{background:transparent}
+@media(max-width:800px){.filmstrip{--view-left:46vw;--view-right:2vw}.film-copy{left:3vw;width:23vw;top:28%}.film-copy h1{font-size:28px;letter-spacing:-.7px}.film-copy p{font-size:13px}.film-rail-wrap{left:29vw;width:14vw}.film-header{left:3vw;right:3vw}.film-header>span:last-child{font-size:10px}.film-view-label span{display:none}.filmstrip .showreel-mode,.filmstrip .guide-modes{width:200px;left:calc(var(--view-left) + (100vw - var(--view-left) - var(--view-right))/2)}.filmstrip .showreel-mode button,.filmstrip .guide-modes button{font-size:11px;padding:6px}.filmstrip .guide-panel{width:23vw;left:3vw}}
+@media(max-width:560px){.filmstrip{--view-left:28vw;--view-right:3vw}.film-header{height:56px}.film-brand{font-size:16px}.film-header>span:last-child{display:none}.film-copy{top:76px;left:5vw;width:90vw}.film-copy h1{font-size:24px;margin:8px 0}.film-copy p{font-size:12px;margin:0;max-width:90vw}.film-eyebrow{font-size:9px}.film-hint,.film-view-label{display:none}.film-rail-wrap{top:200px;bottom:22px;left:3vw;width:21vw;min-width:0}.film-rail-label{font-size:8px;letter-spacing:0}.film-card-caption{font-size:9px;line-height:12px}.film-rail{padding:calc((100dvh - 540px)/2) 2px}.filmstrip .deck-main{top:200px;bottom:88px}.filmstrip .showreel-mode,.filmstrip .guide-modes{bottom:23px;width:180px;left:calc(var(--view-left) + (100vw - var(--view-left) - var(--view-right))/2)}.filmstrip .showreel-reload,.filmstrip .deck-main-reload{top:216px;bottom:auto;width:44px;height:44px}.filmstrip .guide-caption{display:none}}
+@media(prefers-reduced-motion:reduce){.film-copy,.filmstrip .deck-main>.deck-scene{animation:none}.film-card{transition:none}}
+/* Keep viewport controls outside any transformed containing block. */
+@keyframes viewer-in{from{opacity:0}to{opacity:1}}
+
+.filmstrip .guide-caption,.filmstrip .guide-person{display:none!important}
+
+/* The two outer columns share a top edge; selection stays centered in the rail. */
+.filmstrip .film-copy{top:146px;animation:none}
+.film-what-if{font:400 clamp(24px,2.4vw,38px)/1.2 'Showreel Road Rage',sans-serif;color:#eeede8;margin:0 0 24px}
+.film-copy-content{animation:viewer-in .3s ease-out}
+.filmstrip .film-copy h1{margin:0 0 20px;overflow-wrap:break-word}
+.filmstrip .film-copy p{margin:0;max-width:310px}
+@media(max-width:560px){.filmstrip .film-copy{top:76px}.film-what-if{font-size:22px;margin-bottom:8px}.filmstrip .film-copy h1{font-size:22px;margin-bottom:8px}.filmstrip .film-copy p{max-width:90vw}.filmstrip .deck-main{top:240px}.film-rail-wrap{top:240px}.filmstrip .showreel-reload,.filmstrip .deck-main-reload{top:256px}}
+@media(prefers-reduced-motion:reduce){.film-copy-content{animation:none}}
+
+.filmstrip .film-copy{bottom:108px;display:flex;flex-direction:column}
+.filmstrip .film-what-if{flex:none;font-size:clamp(21px,2vw,32px);color:#ffdd2d;transform:rotate(-2deg);transform-origin:left center;margin:0}
+.filmstrip .film-copy-content{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%)}
+.filmstrip .film-copy h1{font-size:clamp(26px,3vw,48px);line-height:1.12;letter-spacing:-.8px;max-width:none;text-wrap:balance}
+.film-title-emoji{font-size:.7em;white-space:nowrap;vertical-align:baseline}
+@media(max-height:650px) and (min-width:561px){.filmstrip .film-copy-content{position:static;transform:none;margin:auto 0}.filmstrip .film-what-if{margin-bottom:32px}.filmstrip .film-copy h1{font-size:26px}}
+@media(max-width:560px){.filmstrip .film-copy{bottom:auto;display:block}.filmstrip .film-what-if{margin-bottom:14px}.filmstrip .film-copy-content{position:static;transform:none}.filmstrip .film-copy h1{font-size:20px}.filmstrip .deck-main{top:280px}.film-rail-wrap{top:280px}.filmstrip .showreel-reload,.filmstrip .deck-main-reload{top:296px}}
+
+/* One compact text group, centered beside the selected preview. */
+.filmstrip .film-copy{justify-content:center;gap:24px}
+.filmstrip .film-what-if{font-size:clamp(18px,1.6vw,26px);margin:0}
+.filmstrip .film-copy-content{position:static;transform:none}
+.filmstrip .film-copy h1{font-size:clamp(23px,2.6vw,41px);line-height:1.14;margin:0 0 16px}
+.filmstrip .film-copy p{font-size:clamp(12px,1.05vw,17px);line-height:1.5}
+@media(max-height:650px) and (min-width:561px){.filmstrip .film-copy-content{margin:0}.filmstrip .film-what-if{margin:0}.filmstrip .film-copy{gap:20px}}
+@media(max-width:560px){.filmstrip .film-what-if{margin-bottom:14px}.filmstrip .film-copy h1{font-size:19px}.filmstrip .film-copy p{font-size:12px}}
+
+/* Original team sprites walk through a clipped, seamless header lane. */
+.film-header .film-brand{flex:0 0 auto;display:flex;align-items:center;align-self:stretch;padding-right:32px;margin-right:0;border-right:1px solid #ffffff15;white-space:nowrap}
+.film-parade{flex:1;min-width:0;height:100%;overflow:hidden;contain:paint;pointer-events:none}
+.film-parade-track{display:flex;width:max-content;height:100%;animation:film-parade-travel 60s linear infinite;will-change:transform}
+.film-parade-group{display:flex;align-items:center;justify-content:space-around;flex:none;width:max(1568px,100vw)}
+.film-parade-slot{display:flex;justify-content:center;flex:1;min-width:112px}
+.film-parade-rider{display:block;width:64px;height:64px;background-size:200% 200%;background-repeat:no-repeat;image-rendering:pixelated;animation:island-walk .95s steps(1,end) infinite}
+@keyframes film-parade-travel{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:800px){.film-header .film-brand{font-size:16px;padding-right:24px}}
+@media(max-width:560px){.film-header .film-brand{font-size:14px;padding-right:16px}.film-parade-rider{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.film-parade-track,.film-parade-rider{animation:none}}
+
+.filmstrip .restart-progress{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0;transform:rotate(-90deg);transition:opacity .3s ease}
+.filmstrip .restart-progress circle{fill:none;stroke:#50a5ff;stroke-width:1.5;stroke-linecap:round;transition:stroke-dashoffset .5s linear}
+.filmstrip .restart-progress.is-playing{opacity:1}
+.filmstrip .restart-progress.is-complete{opacity:0;transition-delay:.6s}
+.filmstrip .film-copy h1,.filmstrip .film-copy p,.filmstrip .film-card-caption{hyphens:none;word-break:normal;overflow-wrap:normal}
+@media(prefers-reduced-motion:reduce){.filmstrip .restart-progress,.filmstrip .restart-progress circle{transition:none}}
+
+/* A small pixel landscape, scoped to the horse lane only. */
+.film-parade{position:relative;pointer-events:auto;--field-sky:#111f3d;--field-far:#263f46;--field-green:#355840;--field-blade:#527451;--field-dirt:#263d31;background:var(--field-sky);transition:background-color .22s ease-out}
+.film-parade.is-day{--field-sky:#b8dff2;--field-far:#94b978;--field-green:#789750;--field-blade:#b4c876;--field-dirt:#526e3c}
+.film-landscape{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.field-horizon{position:absolute;left:0;right:0;bottom:10px;height:18px;background:var(--field-far);clip-path:polygon(0 65%,8% 65%,8% 45%,14% 45%,14% 25%,23% 25%,23% 45%,31% 45%,31% 65%,44% 65%,44% 45%,50% 45%,50% 20%,58% 20%,58% 40%,66% 40%,66% 60%,78% 60%,78% 35%,87% 35%,87% 55%,100% 55%,100% 100%,0 100%)}
+.field-grass{position:absolute;bottom:0;left:0;right:0;height:12px;border-top:3px solid var(--field-blade);background:repeating-linear-gradient(90deg,transparent 0 28px,var(--field-blade) 28px 31px,transparent 31px 63px) 0 2px/100% 3px no-repeat,repeating-linear-gradient(90deg,transparent 0 48px,var(--field-dirt) 48px 54px,transparent 54px 89px) 0 7px/100% 3px no-repeat,var(--field-green)}
+.field-cloud{position:absolute;top:18px;width:35px;height:6px;background:#f3f7ee;box-shadow:6px -6px #f3f7ee,14px -12px 0 -1px #f3f7ee,24px -6px #f3f7ee,30px 0 #f3f7ee;opacity:.85}
+.cloud-one{left:17%}.cloud-two{left:65%;top:24px;transform:scale(.7)}
+.is-night .field-cloud{opacity:0}
+.field-stars{position:absolute;left:8%;top:12px;width:2px;height:2px;background:#c9d6ed;box-shadow:48px 16px #c9d6ed,117px -5px #c9d6ed,215px 7px #c9d6ed,340px -2px #c9d6ed,440px 19px #c9d6ed,570px 1px #c9d6ed,690px 15px #c9d6ed,820px -4px #c9d6ed,970px 8px #c9d6ed,1110px 1px #c9d6ed}
+.is-day .field-stars{opacity:0}
+.film-parade-track{position:relative;pointer-events:none}
+.field-time-switch{position:absolute;z-index:2;right:6px;top:2px;width:76px;height:44px;display:flex;align-items:center;justify-content:space-around;gap:0;padding:0 6px;border:0;background:transparent;color:#a8b9cf;cursor:pointer;isolation:isolate}
+.field-time-switch:before{content:'';position:absolute;inset:8px 0;background:#0b1529;border:1px solid #ffffff24;border-radius:16px;z-index:-2}
+.field-time-thumb{position:absolute;left:4px;top:11px;width:32px;height:22px;border-radius:12px;background:#dbe5ed;transform:translateX(36px);transition:transform .22s ease-out;z-index:-1}
+.is-day .field-time-thumb{transform:translateX(0);background:#fff5c7}
+.is-day .field-time-switch:before{background:#8fbdd5;border-color:#527c9540}
+
+.is-day .field-time-switch svg{color:#456f86}.is-day .field-time-switch svg:nth-last-child(2){color:#95711d}
+.field-time-switch:focus-visible{outline:2px solid #ffdd2d;outline-offset:1px;border-radius:18px}
+@media(max-width:560px){.field-grass{height:7px}.field-horizon{bottom:7px;height:12px}.field-time-switch{transform:scale(.85);transform-origin:top right;right:2px;top:0}}
+@media(prefers-reduced-motion:reduce){.film-parade,.field-time-thumb{transition:none}}
+
+.filmstrip img.bank-icon{display:inline-block;width:24px;height:24px;min-width:24px;object-fit:contain;filter:none;flex-shrink:0}
+.filmstrip img.film-title-icon{vertical-align:-2px;margin-left:2px}
+.filmstrip .showreel-reload,.filmstrip .deck-main-reload{padding:9px}
+.filmstrip .field-time-thumb{height:28px;top:8px}
+.filmstrip .field-time-switch:before{inset:5px 0}
+
+/* Full-width masthead; the parade ends inside the castle, before the controls. */
+.filmstrip .film-header{left:0;right:0}
+.filmstrip .film-header .film-brand{padding-left:4vw}
+.film-parade-lane{position:absolute;inset:0 114px 0 0;overflow:hidden;pointer-events:none}
+.field-castle{position:absolute;right:64px;bottom:8px;width:100px;height:76px;pointer-events:none}
+.filmstrip .field-time-switch{top:3px;right:12px;width:44px;height:76px;flex-direction:column;padding:5px 0;transform:none}
+.filmstrip .field-time-switch:before{inset:0 3px;border-radius:20px}
+.filmstrip .field-time-thumb{top:4px;left:7px;width:30px;height:32px;transform:translateY(36px);border-radius:16px}
+.filmstrip .is-day .field-time-thumb{transform:translateY(0)}
+.filmstrip img.film-title-icon{margin-left:0;margin-right:5px}
+@media(max-width:800px){.filmstrip .film-header .film-brand{padding-left:3vw}}
+@media(max-width:560px){.film-parade-lane{right:84px}.field-castle{right:44px;width:80px;height:54px;bottom:4px}.filmstrip .field-time-switch{right:2px;top:0;width:40px;height:56px;padding:3px 0}.filmstrip .field-time-thumb{left:7px;top:3px;width:26px;height:24px;transform:translateY(26px)}.filmstrip .is-day .field-time-thumb{transform:translateY(0)}}
+
+/* Riders cross the open portal in front of its interior, then pass its far jamb. */
+.film-parade-lane{right:96px;z-index:1}
+.film-parade-group{align-items:flex-end;padding-bottom:10px;box-sizing:border-box}
+.film-parade-rider{width:48px;height:48px}
+.field-castle{width:120px;height:76px;z-index:0}
+.field-castle-front{z-index:2}
+.filmstrip .field-time-switch{z-index:3}
+@media(max-width:560px){.film-parade-lane{right:66px}.film-parade-rider{width:32px;height:32px}.film-parade-group{padding-bottom:5px}.field-castle{width:80px;height:54px}}
+
+/* Separated full-width masthead with the control beyond the castle. */
+.filmstrip .film-header{left:0;right:0;display:flex;height:82px;border-bottom:1px solid #ffffff15;gap:0}
+.filmstrip .film-header .film-brand{position:static;align-self:stretch;display:flex;align-items:center;padding:0 32px 0 4vw;border-right:1px solid #ffffff15;font:600 20px/1.2 var(--font-display);letter-spacing:-.5px;color:#eeede8;white-space:nowrap;flex:none}
+.filmstrip .film-parade{height:100%;width:auto;flex:1;min-width:0;border-radius:0}
+.film-parade-group{width:1232px;justify-content:flex-start}
+.film-parade-slot{min-width:88px;flex:0 0 88px}
+.film-parade-track{animation-duration:47.14s}
+.film-parade-lane{right:102px}
+.field-castle{right:64px;bottom:2px}
+.filmstrip .field-time-switch{position:absolute;top:50%;right:10px;display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff24;border-radius:50%;padding:0;background:#252524;color:#c9c8c0;transform:translateY(-50%)}
+.filmstrip .field-time-switch:before{display:none}
+.filmstrip .field-time-switch svg{color:inherit}
+.filmstrip .field-time-switch[aria-checked=false]{color:#ffdd2d}
+.filmstrip img.film-title-icon{margin-left:4px;margin-right:0}
+@media(max-width:800px){.filmstrip .film-header .film-brand{padding:0 24px 0 3vw;font-size:16px}}
+@media(max-width:560px){.filmstrip .film-header{height:56px}.filmstrip .film-header .film-brand{padding:0 12px;font-size:14px}.film-parade-lane{right:86px}.field-castle{right:60px;bottom:0}.filmstrip .field-time-switch{right:8px;width:44px;height:44px;top:50%}}
+
+/* Full-width field; a high-contrast switch remains beyond the portal. */
+.filmstrip .film-parade-rider{width:56px;height:56px}
+.filmstrip .field-time-switch svg{color:#eeede8;stroke:currentColor}
+.filmstrip .field-time-switch[aria-checked=false] svg{color:#ffdd2d}
+.filmstrip .field-time-switch:hover{background:#343432;border-color:#ffffff70}
+@media(max-width:560px){.filmstrip .film-parade-rider{width:38px;height:38px}}

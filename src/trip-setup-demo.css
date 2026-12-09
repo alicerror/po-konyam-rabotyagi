@@ -1,0 +1,10 @@
+.setup-demo-shell .setup-scene{height:100%;position:relative;overflow:hidden}.setup-demo-shell .screen{height:100%;min-height:0}.setup-demo-shell .home-screen{overflow:hidden}.setup-demo-shell .sheet-overlay{position:absolute}.setup-demo-shell .setup-scene.is-leaving .sheet{animation:setup-exit 180ms ease-out both}.setup-demo-shield{position:absolute;inset:0;z-index:150}.setup-demo-shell .recovery-pointer{z-index:160;pointer-events:none;transition:left 500ms cubic-bezier(.2,.7,.2,1),top 500ms cubic-bezier(.2,.7,.2,1)}
+@keyframes setup-exit{to{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.setup-demo-shell .recovery-pointer{transition:none}.setup-demo-shell .setup-scene.is-leaving .sheet{animation:none}}
+
+#trip-setup-demo .recovery-device{transform-origin:50% 0;transform:scale(1);transition:transform 1900ms cubic-bezier(.45,0,.2,1)}
+#trip-setup-demo[data-camera=field] .recovery-device,#trip-setup-demo[data-camera=time] .recovery-device{transform:translateY(-32%) scale(1.32)}
+#trip-setup-demo[data-camera=dates] .recovery-device{transform:translateY(-38%) scale(1.38)}
+#trip-setup-demo .recovery-pointer{animation:none;transition:left 380ms ease-in-out,top 380ms ease-in-out,opacity 180ms ease-out}
+#trip-setup-demo .recovery-pointer.is-tapping{animation:none;transform:none;opacity:1;background:rgb(255 255 255 / 65%);border-color:#fff}
+@media(prefers-reduced-motion:reduce){#trip-setup-demo .recovery-device,#trip-setup-demo .recovery-pointer{transition:none}}

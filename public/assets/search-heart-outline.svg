@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="fancy/medium/heart-outline">
+<path id="Vector" d="M20.6703 15.302C22.9486 13.2841 23.6393 10.0135 22.3712 7.24676C20.5079 3.18155 15.1633 2.21988 11.9999 5.3794C12 5.3793 11.9998 5.3795 11.9999 5.3794C8.8373 2.21857 3.49197 3.17998 1.62881 7.24506C0.360398 10.0125 1.05212 13.284 3.33217 15.3011L12.0007 22.9701L12.0014 22.9793L12.0064 22.9752L12.0111 22.9793L12.0118 22.9705L20.6703 15.302ZM12.0054 19.2358L5.18747 13.204C3.83113 12.0041 3.41965 10.058 4.17419 8.41169C5.22446 6.12019 8.2375 5.57839 10.0203 7.36015L11.999 9.33783L13.9784 7.3607C15.7619 5.57923 18.7753 6.1214 19.8258 8.41339C20.5802 10.0595 20.1694 12.0053 18.8138 13.2059L12.0054 19.2358Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_34)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_34" x1="11.9927" y1="9.62487" x2="13.4951" y2="22.6124" gradientUnits="userSpaceOnUse">
+<stop stop-color="#367BE5"/>
+<stop offset="1" stop-color="#367BE5" stop-opacity="0.8"/>
+</linearGradient>
+</defs>
+</svg>

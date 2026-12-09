@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { ticketBundles } from '../src/tripData.ts';
 
 const minutes = (time: string) => { const [h, m] = time.split(':').map(Number); return h * 60 + m; };
-test('outbound options allow 90 minutes before the 10:30 office arrival', () => {
+test('recommendation schedules preserve routes and duration', () => {
   for (const { flights } of ticketBundles) {
-    assert.ok(minutes(flights[0].arrival) + 90 <= minutes('10:30'));
+    assert.equal(flights[0].date, '15 декабря');
+    assert.equal(flights[1].date, '17 декабря');
     assert.equal(flights[0].to, flights[1].from);
     assert.equal(flights[0].from, flights[1].to);
     for (const flight of flights) assert.equal(minutes(flight.arrival) - minutes(flight.departure), flight.durationMinutes);

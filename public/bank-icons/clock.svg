@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="fancy/medium/clock">
+<path id="Vector" d="M1 12C1 5.92487 5.92487 1 12 1C18.0751 1 23 5.92487 23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12ZM10.5 6H11C12.1046 6 13 6.89543 13 8V12.4073L15.2202 13.4426C16.2213 13.9095 16.6544 15.0994 16.1876 16.1005L15.9763 16.5537L10.5 14V6Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_6)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_6" x1="5" y1="5" x2="19" y2="19" gradientUnits="userSpaceOnUse">
+<stop stop-color="#367BE5" stop-opacity="0.95"/>
+<stop offset="1" stop-color="#367BE5" stop-opacity="0.65"/>
+</linearGradient>
+</defs>
+</svg>

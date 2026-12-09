@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="pragmatic/small/clock-circle" clip-path="url(#clip0_0_318)">
+<path id="Vector" d="M6 12C9.31373 12 12 9.31373 12 6C12 2.68629 9.31373 0 6 0C2.68629 0 0 2.68629 0 6C0 9.31373 2.68629 12 6 12ZM5.25 3.23438H5.625C6.24632 3.23438 6.75 3.73805 6.75 4.35938V5.79451L7.41105 6.10277C7.97415 6.36535 8.21775 7.0347 7.95518 7.5978L7.79685 7.9374L5.25054 6.75L5.25 3.23438ZM10.5 6C10.5 8.48528 8.48528 10.5 6 10.5C3.51472 10.5 1.5 8.48528 1.5 6C1.5 3.51472 3.51472 1.5 6 1.5C8.48528 1.5 10.5 3.51472 10.5 6Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_318">
+<rect width="12" height="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

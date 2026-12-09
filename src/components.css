@@ -196,7 +196,7 @@ button:focus-visible { outline:2px solid var(--action); outline-offset:3px; }
 .over-sheet h3 { font-size:18px; line-height:24px; }
 .over-sheet .other-rooms { margin:20px 0 32px; overflow-x:auto; scrollbar-width:none; }
 .over-sheet .link-btn { margin-top:12px; }
-.justify-backdrop { position:absolute; inset:0; background:linear-gradient(#0009,#0009),url('/assets/375d5.png') center top / 402px auto; filter:blur(2px); }
+.justify-backdrop { position:absolute; inset:0; background:linear-gradient(#0009,#0009),url('../public/assets/375d5.png') center top / 402px auto; filter:blur(2px); }
 .justify-panel { position:absolute; top:62px; bottom:0; width:100%; background:#1c1c1e; border-radius:24px 24px 0 0; padding-top:8px; }
 .justify-header { padding:0 16px; }
 .justify-header button { font-size:18px; line-height:24px; padding:0; }
@@ -214,3 +214,14 @@ button:focus-visible { outline:2px solid var(--action); outline-offset:3px; }
 
 /* Reserve the bottom action once on every submission confirmation. */
 .sent-screen main, .sent-lux main { height:calc(100% - 240px); padding-bottom:24px; }
+
+.sheet.main-unavailable-modal{padding:44px 20px 48px}.main-unavailable-sheet{display:flex;flex-direction:column;gap:24px}.main-unavailable-sheet h2{font:700 24px/26px var(--font-display);margin:0}.main-unavailable-sheet p{font:400 16px/18px var(--font-display);color:#9299a2;margin:12px 0 0}.main-unavailable-sheet .section-title{margin:0 0 20px}.main-unavailable-sheet .link-btn{margin:0;font-size:16px}.main-unavailable-sheet .ticket-carousel{margin:0 -20px;padding:12px 20px 0}.main-unavailable-sheet .secondary{color:#428bf9;margin-top:8px;min-height:56px}
+
+/* Use the existing non-shrinking recommendation cards inside this sheet. */
+.main-unavailable-sheet>section{min-width:0}
+.main-unavailable-sheet .section-title{gap:12px}
+.main-unavailable-sheet .section-title h3{font:600 18px/22px var(--font-display);letter-spacing:.18px;margin:0;min-width:0}
+.main-unavailable-sheet .section-title .link-btn{width:auto;min-height:0;padding:0;flex:none;white-space:nowrap;font:500 16px/22px var(--font-display)}
+.main-unavailable-sheet .ticket-carousel .ticket-card{flex:0 0 332px;width:332px;min-width:332px}
+
+.primary-demo{position:relative}
