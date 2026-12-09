@@ -24,6 +24,7 @@ import { Caption, Paragraph } from './Typography';
 import { ScrollEffects, Toast } from './ScrollEffects';
 import { rooms, getRoom, ticketBundles, flightDuration, type RoomId } from './tripData';
 import { DeviceFrame } from './DeviceFrame';
+import { DocumentHub } from './DocumentHub';
 import { DocumentsScreen } from './DocumentsScreen';
 import { DocumentsHint } from './DocumentsHint';
 import { DemoPlayer, GuidePanel } from './DemoPlayer';
@@ -37,6 +38,7 @@ type Screen =
   | 'savedTrip'
   | 'changeRequest'
   | 'submittedTrip'
+  | 'documentHub'
   | 'documents'
   | 'flightDocuments'
   | 'home'
@@ -96,12 +98,12 @@ function IconBox({ children, blue = false }: { children: React.ReactNode; blue?:
   return <span className={`iconbox ${blue ? 'blue' : ''}`}>{children}</span>;
 }
 
-function BottomNav({ home = false, chat = false }: { home?: boolean; chat?:boolean }) {
+function BottomNav({ home = false, chat = false, documents = false }: { home?: boolean; chat?:boolean; documents?:boolean }) {
   const { go, submitted } = useFlow();
-  const items = [[home ? 'f2350.svg' : 'efd57.svg', 'Главная'], [home ? 'd4311.svg' : 'b7770.svg', 'Поездки'], ['53e45.svg', 'Документы'], ['22fa1.svg', 'Чат'], ['e043f.svg', 'Профиль']];
+  const items = [[home ? 'f2350.svg' : 'efd57.svg', 'Главная'], [home || documents ? 'd4311.svg' : 'b7770.svg', 'Поездки'], [documents ? 'document-hub/e7e94.svg' : '53e45.svg', 'Документы'], ['22fa1.svg', 'Чат'], ['e043f.svg', 'Профиль']];
   return <nav className="bottom-nav home-nav" aria-label="Основная навигация">{items.map(([icon, label], index) =>
-    <button key={label} disabled={index === 4 || (index === 3 && !submitted)} onClick={index === 0 ? () => go('home') : index === 1 ? () => go('trips') : index === 2 ? () => go('documents') : index === 3 && submitted ? () => go('changeRequest') : undefined} className={index === (chat ? 3 : home ? 0 : 1) ? 'active' : ''} aria-current={index === (chat ? 3 : home ? 0 : 1) ? 'page' : undefined}>
-      <span className="nav-icon"><AssetIcon file={icon} />{index === (home ? 2 : 1) && <i>1</i>}</span><Caption>{label}</Caption>
+    <button key={label} disabled={index === 4 || (index === 3 && !submitted)} onClick={index === 0 ? () => go('home') : index === 1 ? () => go('trips') : index === 2 ? () => go('documentHub') : index === 3 && submitted ? () => go('changeRequest') : undefined} className={index === (documents ? 2 : chat ? 3 : home ? 0 : 1) ? 'active' : ''} aria-current={index === (documents ? 2 : chat ? 3 : home ? 0 : 1) ? 'page' : undefined}>
+      <span className="nav-icon"><AssetIcon file={icon} />{index === (home || documents ? 2 : 1) && <i>{home || documents ? 2 : 1}</i>}</span><Caption>{label}</Caption>
     </button>)}
   </nav>;
 }
@@ -235,7 +237,7 @@ function HomeScreen({ go }: { go: (s: Screen) => void }) {
       <main className="home-main">
         <div className="home-grid">
           <article><button className="home-tile-link" aria-label="Командировки на согласовании" onClick={()=>go('pendingTrips')}/><b>Командировки<br />на согласовании</b><img src={`${A}8de0f.png`} alt="" /></article>
-          <article><b>Документы<br />и отчеты</b><img src={`${A}652c5.png`} alt="" /></article>
+          <article><button className="home-tile-link" aria-label="Документы и отчеты" onClick={()=>go('documentHub')}/><b>Документы<br />и отчеты</b><img src={`${A}652c5.png`} alt="" /></article>
           <em className="home-new-badge">2 новых</em>
         </div>
         <div className="home-services">
@@ -558,7 +560,7 @@ export function TripApp({ demo, onExit, onReplay, onStart, setupOnly = false, se
   const [availabilityChecked, setAvailabilityChecked] = useState(false);
   const [ticketsConfirmed, setTicketsConfirmed] = useState(changeScenario || saved?.ticketsConfirmed === true);
   const [documentsHintPending, setDocumentsHintPending] = useState(saved?.documentsHintPending === true);
-  const validScreens: Screen[] = ['submittedTrip','documents','flightDocuments','home','newTrip','ticketsOnly','tickets','ticketDetails','flightsOutbound','flightsReturn','trip','housingReminder','withoutHotel','reviewNoHotel','sentNoHotel','hotels','hotel','reviewStandard','sentStandard','overLimit','justify','reviewLux','sentLux'];
+  const validScreens: Screen[] = ['documentHub','submittedTrip','documents','flightDocuments','home','newTrip','ticketsOnly','tickets','ticketDetails','flightsOutbound','flightsReturn','trip','housingReminder','withoutHotel','reviewNoHotel','sentNoHotel','hotels','hotel','reviewStandard','sentStandard','overLimit','justify','reviewLux','sentLux'];
   // Every new viewing session starts on the home screen, including local preview URLs.
   const [screen, setScreen] = useState<Screen>(changeScenario?'sentLux':searchPair?'ticketDetails':setupOnly&&setupAutoplay?'newTrip':'home');
   const [documentsReturn, setDocumentsReturn] = useState<Screen>(validScreens.includes(saved?.documentsReturn) && saved.documentsReturn !== 'documents' ? saved.documentsReturn : 'trip');
@@ -669,6 +671,7 @@ export function TripApp({ demo, onExit, onReplay, onStart, setupOnly = false, se
     submittedTrip: <SubmittedTrip go={go} />,
     flightDocuments: <DocumentsScreen ticketsDeclined={hasTrip && !options.tickets} housingDeclined={housing === 'declined'} onOpenTrip={resume} onChooseTickets={() => go('flightsOutbound')} onChooseHousing={() => go('hotels')} manualPair={manualPair} ticketIndex={ticketIndex} ticketsAvailable={false} hotelCancelled={!!hotelRequest} housingSelected={housing === 'standard' || housing === 'lux'} submitted={submitted} directViewer onViewerClose={() => go(documentsReturn)} chrome={<><StatusBar /><BackHeader onBack={() => go(documentsReturn)} /></>} message={setToast} renderSheet={(children, close) => <Sheet className="document-viewer" label="Ваши авиабилеты" hideGrabber onClose={close}>{children}</Sheet>} />,
     documents: <DocumentsScreen ticketsDeclined={hasTrip && !options.tickets} housingDeclined={housing === 'declined'} onOpenTrip={resume} onChooseTickets={() => go('flightsOutbound')} onChooseHousing={() => go('hotels')} manualPair={manualPair} ticketIndex={ticketIndex} ticketsAvailable={false} hotelCancelled={!!hotelRequest} housingSelected={housing === 'standard' || housing === 'lux'} submitted={submitted} chrome={<><StatusBar /><BackHeader onBack={() => go(documentsReturn)} /></>} message={setToast} renderSheet={(children, close) => <Sheet className="document-viewer" label="Ваши авиабилеты" hideGrabber onClose={close}>{children}</Sheet>} />,
+    documentHub: <DocumentHub chrome={<><StatusBar/><header className="topbar"><button aria-label="Назад" onClick={()=>go('home')}><AssetIcon file="document-hub/459f7.svg"/></button><b>Документы</b><span><AssetIcon file="document-hub/ded21.svg"/></span></header></>} navigation={<BottomNav documents/>} message={setToast} renderSheet={(children,close)=><Sheet label="Просмотр документа" onClose={close}>{children}</Sheet>}/>,
     home: <HomeScreen go={go} />,
     newTrip: <NewTrip go={go} />,
     ticketsOnly: <TicketsOnly go={go} />,
