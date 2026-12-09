@@ -16,20 +16,18 @@ export const SetupSoundContext=createContext<(sound:SetupSound,duration?:number)
 export const useSetupSound=()=>useContext(SetupSoundContext);
 
 /** Reference-recording samples, synchronized to values rather than animation frames. */
-const scenarioPreferences=new Map<string,boolean>();
 // One portal sound per page load, even if the loader mounts again.
 let loaderPortalPlayed=false;
 export function useSetupSoundEngine(active:boolean,scenarioId='default'){
  const context=useRef<AudioContext|null>(null);
  const samples=useRef<Partial<Record<'switch'|'tap'|'tick'|'key'|'keyAlt'|'paper'|'sheet'|'notification'|'portal'|'chatIn'|'chatOut',AudioBuffer>>>({});
- const [enabled,setEnabled]=useState(()=>scenarioPreferences.get(scenarioId)??(scenarioId==='loader')),[unlocked,setUnlocked]=useState(false);
+ const [unlocked,setUnlocked]=useState(false);
  const [portalReady,setPortalReady]=useState(false);
  const lastSurface=useRef(-Infinity);
  const lastKey=useRef(-Infinity);
  const lastCamera=useRef(-Infinity);
  const allowed=useRef(false),lastTick=useRef(-1);
- allowed.current=active&&enabled;
- useEffect(()=>{scenarioPreferences.set(scenarioId,enabled);},[scenarioId,enabled]);
+ allowed.current=active;
  const prepare=()=>{
   if(context.current&&context.current.state!=='closed')return context.current;
   const ctx=new AudioContext();context.current=ctx;samples.current={};
@@ -44,16 +42,15 @@ export function useSetupSoundEngine(active:boolean,scenarioId='default'){
   try{prepare();}catch{setPortalReady(true);}
   return()=>{const ctx=context.current;context.current=null;void ctx?.close();};
  },[]);
- // Restore an explicit sound choice after fullscreen/restart remounts.
- // A fresh scenario stays muted; this never grants permission on its own.
+ // The selected scenario owns audio; previews and the scene beneath the loader are silent.
  useEffect(()=>{
-  if(!active||!enabled){if(scenarioId==='loader')void context.current?.suspend();return;}
+  if(!active){void context.current?.suspend();return;}
   let alive=true;
   try{const ctx=prepare();void ctx.resume().then(()=>{if(alive)setUnlocked(ctx.state==='running');}).catch(()=>{});}catch{}
   return()=>{alive=false;};
- },[active,enabled]);
+ },[active]);
  const unlock=()=>{
-  if(!active||!enabled)return;
+  if(!active)return;
   try{const ctx=prepare();void ctx.resume().then(()=>setUnlocked(ctx.state==='running')).catch(()=>{});}catch{}
  };
  const emit=(sound:SetupSound)=>{
@@ -92,10 +89,14 @@ export function useSetupSoundEngine(active:boolean,scenarioId='default'){
   }
   emit(sound);
  };
- const toggle=()=>{
-  if(enabled&&unlocked){allowed.current=false;setEnabled(false);void context.current?.suspend();}
-  else{setEnabled(true);try{const ctx=prepare();void ctx.resume().then(()=>setUnlocked(ctx.state==='running')).catch(()=>{});}catch{}}
- };
+ // A first browser gesture can unlock audio even when it happens on the rail.
+ useEffect(()=>{
+  if(!active)return;
+  const gesture=()=>unlock();
+  document.addEventListener('pointerdown',gesture);
+  document.addEventListener('keydown',gesture);
+  return()=>{document.removeEventListener('pointerdown',gesture);document.removeEventListener('keydown',gesture);};
+ },[active]);
  const pressTap=()=>{};
- return {play,pressTap,unlock,toggle,portalReady,audible:enabled&&unlocked};
+ return {play,pressTap,unlock,portalReady,audible:active&&unlocked};
 }

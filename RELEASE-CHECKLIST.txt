@@ -69,3 +69,10 @@
     модели; все их комбинации отдельно вручную не проходились.
 [!] Проверка на реальных iPhone/Android и во всех браузерах не выполнена.
 [!] Контраст спорных чипов из DESIGN-GUIDE.md не переопределялся.
+
+Update: selected-scenario audio and vinyl fullscreen behavior
+- Replaces the earlier per-container mute policy: only the selected mounted scenario has audio; thumbnails remain silent. Browser autoplay restrictions still apply.
+- Removed container mute buttons. Portal, rail ticks and explicit vinyl playback remain independent.
+- Vinyl continues in fullscreen, fades from 0.16 to 0.065, and restores volume on collapse. Pause control stays available. Browser checked play → expand → pause → collapse.
+- Sound-engine checks updated for active/inactive scenarios and restart; rail checks and all 15 model tests pass.
+- Figma ticket detail 118:6590 / bundle 118:6680 verified: restored 16px top padding, 20/12px row side padding, 68px rows and 1px divider. Width stays 370px.

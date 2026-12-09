@@ -56,13 +56,13 @@ export function Showcase(){
  useEffect(()=>{
   if(!expanded)return;
   const panel=area.current!;
-  const siblings=Array.from(panel.parentElement!.children).filter(el=>el!==panel && !el.classList.contains('viewer-backdrop')) as HTMLElement[];
+  const siblings=Array.from(panel.parentElement!.children).filter(el=>el!==panel && !el.classList.contains('viewer-backdrop') && !el.classList.contains('vinyl-music')) as HTMLElement[];
   siblings.forEach(el=>el.inert=true);
   panel.querySelector<HTMLButtonElement>('.viewer-expand')?.focus();
   const handle=(e:KeyboardEvent)=>{
    if(e.key==='Escape'){e.preventDefault();setViewer(false);}
    if(e.key==='Tab'){
-    const buttons=Array.from(panel.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],input,select,textarea,[tabindex="0"]')).filter(el=>el.getClientRects().length>0);
+    const buttons=Array.from(panel.parentElement!.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],input,select,textarea,[tabindex="0"]')).filter(el=>el.getClientRects().length>0&&!el.closest('[inert]'));
     const first=buttons[0],last=buttons[buttons.length-1];
     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
@@ -85,7 +85,7 @@ export function Showcase(){
   timer.current=setTimeout(()=>{setIndex(best);setDemo(true);},180);
  };
  const go=(next:number)=>{railSound.arm();const el=rail.current;if(!el||next<0||next>=scenes.length)return;const card=el.children[next] as HTMLElement;el.scrollTo({top:card.offsetTop-(el.clientHeight-card.clientHeight)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
- const paradeMusic=useParadeMusic(!thumbnail&&pageReady&&!expanded);
+ const paradeMusic=useParadeMusic(!thumbnail&&pageReady,expanded);
  const content=index===0?<div className="primary-demo" id="main-scenario"><TripApp key={String(demo)+run} demo={demo} onExit={()=>setDemo(false)} onReplay={()=>setRun(v=>v+1)} onStart={()=>setDemo(true)}/><button className="deck-main-reload" aria-label="Начать заново" title="Заново" onClick={()=>setRun(v=>v+1)}><RestartProgress id="main" enabled={demo}/><RotateCcw size={18}/><span>Заново</span></button></div>:index===1?<StaleSearchDemo/>:index===2?<MeetingChangeDemo/>:index===3?<BookingRecovery chrome={<StatusBar/>}/>:index===4?<TripSetupDemo/>:<ReadyDocumentsDemo chrome={<StatusBar/>}/>;
  return <div className={'showcase filmstrip'+(thumbnail?' is-thumbnail':'')+(night?' theme-night':' theme-day')+(expanded?' is-expanded':'')+(closing?' is-closing':'')} style={{'--deck-scale':scale} as CSSProperties}>
  {!thumbnail&&<><header className="film-header">

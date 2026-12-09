@@ -1,5 +1,4 @@
 import {useContext,type ReactNode} from 'react';
-import {Volume2,VolumeX} from 'lucide-react';
 import {ScenarioAudioReadyContext,SetupSoundContext,useSetupSoundEngine} from './setupSound';
 
 const ordinaryButton=(target:EventTarget|null)=>{
@@ -14,7 +13,7 @@ export function ScenarioSound({enabled,children,scenarioId}:{enabled:boolean;chi
  const pageReady=useContext(ScenarioAudioReadyContext);
  const sound=useSetupSoundEngine(enabled&&pageReady,scenarioId);
  return <SetupSoundContext.Provider value={sound.play}><div style={{display:'contents'}}
- onPointerDownCapture={event=>{if(!(event.target as HTMLElement).closest('.scenario-sound-toggle')){sound.unlock();if(event.button===0){const button=ordinaryButton(event.target);if(button?.closest('.bottom-nav'))sound.play('navigation');else if(button)sound.pressTap();}}}}
+ onPointerDownCapture={event=>{sound.unlock();if(event.button===0){const button=ordinaryButton(event.target);if(button?.closest('.bottom-nav'))sound.play('navigation');else if(button)sound.pressTap();}}}
  onKeyDownCapture={()=>sound.unlock()}
  onTransitionRun={event=>{
   // Listen to existing camera transitions, never to sheets, cards or pointers.
@@ -42,6 +41,5 @@ export function ScenarioSound({enabled,children,scenarioId}:{enabled:boolean;chi
   else if(!event.nativeEvent.isTrusted&&ordinaryButton(target))sound.play(target.closest('.bottom-nav')?'navigation':'tap'); // Autoplay has no pointer-down. Real clicks already sounded on press.
  }}>
  {children}
- {enabled&&<button className="scenario-sound-toggle" onClick={sound.toggle} aria-label={sound.audible?'Выключить звук':'Включить звук'} aria-pressed={sound.audible}>{sound.audible?<Volume2 size={20}/>:<VolumeX size={20}/>}</button>}
  </div></SetupSoundContext.Provider>;
 }

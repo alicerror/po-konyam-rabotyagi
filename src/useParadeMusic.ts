@@ -2,11 +2,12 @@ import {useEffect,useRef,useState} from 'react';
 import musicUrl from './audio/komandirovka-recording-163543.m4a';
 
 /** Explicit play/pause, with a single persistent track and soft fades. */
-export function useParadeMusic(enabled:boolean){
+export function useParadeMusic(enabled:boolean,quiet=false){
  const audio=useRef<HTMLAudioElement|null>(null);
  const requested=useRef(false);
  const [playing,setPlaying]=useState(false);
  const allowed=useRef(enabled);allowed.current=enabled;
+ const targetVolume=useRef(.16);targetVolume.current=quiet?.065:.16;
  const frame=useRef(0);
  const generation=useRef(0);
  const fade=(volume:number)=>{
@@ -28,7 +29,7 @@ export function useParadeMusic(enabled:boolean){
   if(!audio.current){const player=new Audio(musicUrl);player.loop=true;player.volume=0;player.preload='metadata';audio.current=player;}
   cancelAnimationFrame(frame.current);
   void audio.current.play().then(()=>{
-   if(attempt===generation.current&&requested.current&&allowed.current)fade(.16);
+   if(attempt===generation.current&&requested.current&&allowed.current)fade(targetVolume.current);
   }).catch(()=>{if(attempt===generation.current){requested.current=false;setPlaying(false);}});
  };
  const pause=()=>{requested.current=false;setPlaying(false);++generation.current;fade(0);};
@@ -39,5 +40,6 @@ export function useParadeMusic(enabled:boolean){
   return()=>{document.removeEventListener('visibilitychange',hide);++generation.current;cancelAnimationFrame(frame.current);audio.current?.pause();};
  },[]);
  useEffect(()=>{if(!enabled)actions.current.pause();},[enabled]);
+ useEffect(()=>{if(requested.current&&audio.current&&!audio.current.paused)fade(targetVolume.current);},[quiet]);
  return {playing,toggle:()=>requested.current?pause():start()};
 }
