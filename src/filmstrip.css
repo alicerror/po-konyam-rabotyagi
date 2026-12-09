@@ -438,15 +438,15 @@ html:has(.is-thumbnail),body:has(.is-thumbnail),.filmstrip.is-thumbnail{backgrou
 
 
 /* Independent music control above the scenario copy. */
-.filmstrip>.vinyl-music{position:absolute;top:146px;left:4vw;z-index:5;width:68px;height:68px;border:0;border-radius:50%;padding:0;background:none;color:#9299a2;display:grid;place-items:center}
-.vinyl-disc{position:absolute;inset:0;border-radius:50%;background:url('./images/vinyl-record.png') center/contain no-repeat;animation:vinyl-spin 6s linear infinite;animation-play-state:paused;filter:grayscale(1);opacity:.32;transition:filter 220ms ease,opacity 220ms ease}
+.filmstrip>.vinyl-music{position:absolute;top:146px;left:4vw;z-index:5;width:88px;height:88px;border:0;border-radius:50%;padding:0;background:none;color:#9299a2;display:grid;place-items:center}
+.vinyl-disc{position:absolute;inset:0;border-radius:50%;background:url('./images/vinyl-record.png') center/contain no-repeat;animation:vinyl-spin 6s linear infinite;animation-play-state:paused;filter:grayscale(1) brightness(1.5) drop-shadow(0 0 1px #ffffff60);opacity:.8;transition:filter 220ms ease,opacity 220ms ease}
 .vinyl-music[aria-pressed=true] .vinyl-disc{animation-play-state:running}
-.vinyl-music:hover .vinyl-disc,.vinyl-music:focus-visible .vinyl-disc,.vinyl-music[aria-pressed=true] .vinyl-disc{filter:grayscale(0);opacity:1}
+.vinyl-music:hover .vinyl-disc,.vinyl-music:focus-visible .vinyl-disc,.vinyl-music[aria-pressed=true] .vinyl-disc{filter:grayscale(0) brightness(1.08) drop-shadow(0 0 7px #ffdd2d38);opacity:1}
 @keyframes vinyl-spin{to{transform:rotate(360deg)}}
-@media(min-width:561px){.filmstrip .film-copy{top:max(222px,calc(50dvh - 120px))}}
-@media(max-width:800px){.filmstrip>.vinyl-music{left:3vw;width:56px;height:56px}}
-@media(max-width:560px){.filmstrip>.vinyl-music{left:5vw;top:84px}.filmstrip .film-copy{top:160px}.filmstrip .deck-main,.filmstrip .film-rail-wrap{top:364px}}
+@media(min-width:561px){.filmstrip .film-copy{top:max(254px,calc(50dvh - 120px))}}
+@media(max-width:800px){.filmstrip>.vinyl-music{left:3vw;width:72px;height:72px}}
+@media(max-width:560px){.filmstrip>.vinyl-music{left:5vw;top:84px}.filmstrip .film-copy{top:184px}.filmstrip .deck-main,.filmstrip .film-rail-wrap{top:388px}}
 @media(prefers-reduced-motion:reduce){.vinyl-disc{animation:none}}
 
 /* Keep the explicit music control reachable above the expanded viewer. */
-.filmstrip.is-expanded>.vinyl-music{position:fixed;top:12px;left:16px;z-index:430;width:44px;height:44px}
+.filmstrip.is-expanded>.vinyl-music{position:fixed;top:12px;left:16px;z-index:430;width:56px;height:56px}
