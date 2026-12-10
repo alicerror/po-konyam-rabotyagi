@@ -17,8 +17,9 @@ import {selectShowreel} from './useShowreelFocus';
 import './showcase.css';
 import './filmstrip.css';
 import './finale.css';
+import {MobileShowcase} from './MobileShowcase';
 const finaleImage=import.meta.env.BASE_URL+'assets/finale/vse.png';
-const scenes=[
+export const scenes=[
  {id:'main',title:'Собрать командировку без проживания',short:'Собрать командировку',group:0,caption:'Можем отправить так или добавить жилье позже'},
  {id:'stale-search-demo',title:'Поиск устарел, а обратный билет недоступен',short:'Поиск устарел',group:1,caption:'Можем обновить поиск и заменить обратный билет.'},
  {id:'meeting-change-demo',title:'Заявка отправлена, но в Казани вас ждут в другое время',short:'Изменилось время встречи',group:1,caption:'Можем изменить рейс туда через чат с тревел-менеджером.'},
@@ -36,6 +37,11 @@ const captionLines:Record<string,string[]>={
 const typeset=(text:string)=>text.replace(/(^|\s)(а|и|но|в|во|на|с|со|к|ко|у|о|об|от|до|из|за|по|не|без) (?=\S)/gi,'$1$2\u00a0').replace(/(^|\s)(а|и|но|в|во|на|с|со|к|ко|у|о|об|от|до|из|за|по|не|без) (?=\S)/gi,'$1$2\u00a0').replace(/ — /g,'\u00a0— ').replace(/тревел-/g,'тревел‑');
 const thumbnail=new URLSearchParams(location.search).has('thumbnail');
 export function Showcase(){
+ const [mobile,setMobile]=useState(()=>matchMedia('(max-width: 800px)').matches);
+ useEffect(()=>{const media=matchMedia('(max-width: 800px)');const update=()=>setMobile(media.matches);media.addEventListener('change',update);return()=>media.removeEventListener('change',update);},[]);
+ return mobile&&!thumbnail?<MobileShowcase/>:<DesktopShowcase/>;
+}
+function DesktopShowcase(){
  const night=true;
  const pageReady=useContext(ScenarioAudioReadyContext);
  const railSound=useRailSound(!thumbnail&&pageReady);

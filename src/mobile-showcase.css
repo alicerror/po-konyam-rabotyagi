@@ -1,0 +1,21 @@
+/* A vertical, autoplay-only mobile presentation. Desktop reels are untouched. */
+.mobile-showcase { background:#171716; color:#eeede8; overflow-y:auto; overflow-x:hidden; overscroll-behavior-y:contain; padding:24px 12px calc(32px + env(safe-area-inset-bottom)); }
+.mobile-brand { font:28px/1.1 'Road Rage',var(--font-display); color:#9299a2; opacity:.4; text-align:center; padding:8px 8px 32px; }
+.mobile-scene { margin:0 auto 64px; max-width:520px; }
+.mobile-copy { padding:0 8px 24px; }
+.mobile-copy h1 { font:600 clamp(25px,6.5vw,34px)/1.12 var(--font-display); letter-spacing:-.6px; margin:0 0 14px; }
+.mobile-copy p { font:400 16px/1.4 var(--font-display); color:#aaa9a3; margin:0; }
+.mobile-playback { position:relative; width:calc(450px * var(--deck-scale)); height:calc(920px * var(--deck-scale)); margin:auto; background:transparent; pointer-events:none; overflow:hidden; }
+.mobile-preview { display:block; border:0; width:450px; height:920px; transform:scale(var(--deck-scale)); transform-origin:top left; pointer-events:none; }
+.mobile-showcase .showreel-mode,.mobile-showcase .guide-panel,.mobile-showcase .showreel-reload,.mobile-showcase .showreel-play-area,.mobile-showcase .setup-sound-toggle,.mobile-showcase .recovery-story { display:none!important; }
+.mobile-showcase .recovery-device,.mobile-showcase .stage-phone,.mobile-showcase .autoplay-camera { transform:none!important; translate:none!important; transition:none!important; }
+.mobile-showcase .device-frame .app-shell { overflow:hidden; }
+.mobile-showcase .mobile-finale { margin-top:-24px; margin-bottom:0; }
+.mobile-finale .mobile-playback { width:100%; height:auto; aspect-ratio:1.4; }
+.mobile-finale-art { width:100%; height:100%; object-fit:contain; }
+@media(prefers-reduced-motion:reduce) { .mobile-showcase * { scroll-behavior:auto!important; } }
+/* Never let the old manual-guide viewport rule resize the artboard mid-reel. */
+body .mobile-showcase .device-frame > .app-shell,
+body .mobile-showcase .app-shell .screen,
+body .mobile-showcase .recovery-shell { height:874px!important; min-height:874px!important; max-height:874px!important; }
+.mobile-showcase .mobile-brand { font-family:'Showreel Road Rage',var(--font-display); }
