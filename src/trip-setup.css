@@ -15,7 +15,10 @@
 @media(prefers-reduced-motion:reduce){.trip-setup,.trip-setup.setup-leaving{animation:none;transition:none;transform:none}.setup-field,.setup-days button span{transition:none}}.setup-header{position:relative;grid-template-columns:1fr 1fr}.setup-header>b{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}.setup-header>button:last-child,.setup-header>span{grid-column:2}.setup-date-summary>div{justify-content:center;text-align:left}.setup-date-summary>div.is-empty span{font-size:18px;line-height:24px;color:#9299a2}.setup-days .in-range{background:linear-gradient(90deg,#198fff40,#198fff28);animation:setup-range-in 350ms ease-out}.setup-days .range-start:before,.setup-days .range-end:before{animation:setup-range-in 350ms ease-out}.trip-setup{animation:none}.setup-demo-shell .sheet:has(.trip-setup){overflow:hidden;will-change:height}.setup-header button:focus:not(:focus-visible){outline:none}
 @keyframes setup-range-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.setup-days .in-range,.setup-days .range-start:before,.setup-days .range-end:before{animation:none}}
-.setup-demo-shell button:focus,.setup-demo-shell button:focus-visible,.setup-demo-shell [role=listbox]:focus,.setup-demo-shell [role=listbox]:focus-visible{outline:none;box-shadow:none}
+/* Synthetic showreel clicks must not look like desktop keyboard selection.
+   Keep the ordinary focus-visible treatment available in manual mode. */
+.showcase #trip-setup-demo[data-playback-active="true"] .setup-demo-shell :is(button,[role="listbox"]):focus,
+.showcase #trip-setup-demo[data-playback-active="true"] .setup-demo-shell :is(button,[role="listbox"]):focus-visible { outline:none; box-shadow:none; }
 
 /* 499:77764 — exact authored column positions and row geometry. */
 .setup-wheels{position:relative;isolation:isolate;width:207px;height:224px;margin:0 auto;flex:none}
